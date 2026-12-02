@@ -2070,12 +2070,50 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
       const cur = await driver.readCurrentPage();
       startPage = cur && cur.page != null ? cur.page : null;
       attempts.push('pagina-inicial=' + (startPage != null ? startPage : 'indefinida'));
+      // 7.4 (aprovada): o Beta FECHA o overlay do sumário após a 1ª navegação —
+      // reabrir (padrão readPearsonTocFromPage) e confirmar a disponibilidade da
+      // entrada ANTES do clique; navegação de fronteira só vale com confirmação
+      // observável (input/URL), nunca a página corrente stale.
       if (boundary.index < toc.length && toc[boundary.index] && toc[boundary.index].summaryItemIndex != null) {
-        await driver.clickTocEntry(reader, toc[boundary.index].summaryItemIndex);
-        await driver.waitFor(2000);
-        const end = await driver.readCurrentPage();
-        endPage = end && end.page != null ? end.page : null;
-        attempts.push('fronteira=' + (endPage != null ? endPage : 'indefinida'));
+        const bIdx = toc[boundary.index].summaryItemIndex;
+        const nav0 = await driver.readNavState();
+        // readPagePath é opcional no contrato do driver (drivers antigos/fakes
+        // não o têm); null = sem sinal de URL — confirmação fica só no input.
+        const readPath = async () => (driver.readPagePath ? await driver.readPagePath() : null);
+        const base = { input: nav0 ? nav0.input : null, path: await readPath() };
+        const navFronteira = async () => {
+          // disponibilidade = RETORNO do clique (elemento existe no overlay)
+          if (!(await driver.clickTocEntry('beta', bIdx))) return { confirmed: false, reason: 'clique-falhou' };
+          const deadline = Date.now() + Math.max(pageWaitMs, 2000);
+          while (Date.now() < deadline) {
+            await driver.waitFor(500);
+            const st = await driver.readNavState();
+            const path = await readPath();
+            if ((st && st.input != null && base.input != null && st.input !== base.input)
+              || (path != null && base.path != null && path !== base.path)) {
+              return { confirmed: true, page: st && st.input != null ? Number(st.input) : path };
+            }
+          }
+          return { confirmed: false, reason: 'timeout-sem-mudanca' };
+        };
+        // 7.4: o Beta FECHA o overlay após a navegação do alvo — reabrir antes
+        // do 1º clique; falha → UMA recuperação (reabrir + reclique, aprovado).
+        await driver.readToc(true);
+        let nav = await navFronteira();
+        if (!nav.confirmed) {
+          attempts.push('fronteira-1a-tentativa-falhou motivo=' + (nav.reason || 'indefinido'));
+          await driver.readToc(true); // recuperação única (7.4)
+          nav = await navFronteira();
+        }
+        if (nav.confirmed) {
+          endPage = nav.page != null ? Number(nav.page) : null;
+          attempts.push('fronteira=' + (endPage != null ? endPage : 'indefinida') + ' navegacao-confirmada');
+        } else {
+          // 7.4: fronteira não confirmada NUNCA vira a página atual (stale) —
+          // janela indefinida aqui; com pageRange do AVA o fim vem dele (§2).
+          endPage = null;
+          attempts.push('fronteira-nao-navegavel motivo=' + (nav.reason || 'indefinido'));
+        }
       }
     } else {
       startPage = entry.dataPagina != null ? entry.dataPagina : null;
@@ -2449,6 +2487,12 @@ async function tryPearsonAutomation({ app, win, expected = {}, opts = {} }) {
         const ex = document.getElementById('ExibicaoAtual');
         const s = ex ? parseInt((ex.textContent || '').replace(/\D+/g, ''), 10) : NaN;
         return { input: Number.isFinite(v) ? v : null, shown: Number.isFinite(s) ? s : null };
+      }).catch(() => null),
+      // 7.4: sinal observável de navegação independente do input programático —
+      // página corrente na URL /pdf/N (navegação por sumário é dirigida por URL).
+      readPagePath: () => activeWin.evaluate(() => {
+        const m = (location.pathname || '').match(/\/pdf\/(\d+)/);
+        return m ? parseInt(m[1], 10) : null;
       }).catch(() => null),
       readPageAlts: () => activeWin.evaluate(() => Array.from(document.querySelectorAll('img[class^="PdfImageView_pageImage"]')).map((i) => i.getAttribute('alt') || '')).catch(() => []),
       // XHR /Leitor/pagination com proteções (auditoria §4): timeout fixo 15s +

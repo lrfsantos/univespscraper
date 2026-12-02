@@ -52,6 +52,7 @@ const suites = [
   { name: 'poc/test-coverage-m3.js', out: 'COVERAGE_RESULTS.json' },
   { name: 'poc/test-pdfflow-m3.js', out: 'PDFFLOW_RESULTS.json' },
   { name: 'poc/test-integrity-m3.js', out: 'INTEGRITY_RESULTS.json' },
+  { name: 'poc/test-frente7-fronteira-m3.js', out: 'FRENTE7_FRONTEIRA_RESULTS.json' },
 ];
 
 let failed = 0;

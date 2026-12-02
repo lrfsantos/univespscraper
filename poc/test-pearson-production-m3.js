@@ -18,20 +18,24 @@ const ok = (c) => (c ? 'PASS' : 'FAIL');
 const TXT = (n) => `Pagina ${n}: empreendedorismo e gestão sustentável exigem planejamento cuidadoso do ciclo de inovação nas organizações contemporâneas, com foco no empreendedor social e local.`;
 
 // Driver Beta falso: sumário (ids), páginas por índice, navegação com estado.
+// 7.4: como no leitor REAL, o clique no sumário NAVEGA e o leitor atualiza o
+// input (estado observável via readNavState) — a fronteira só é aceita com
+// mudança confirmada de input/URL.
 function betaDriver({ toc, entryPages, failNavFrom, repeatFrom, blankFrom, unconfirmedFrom }) {
   let currentIdx = null;
   let requested = null;
+  let readerInput = null; // input do leitor (atualizado por clique no sumário e pelo walk)
   return {
     selectReader: async (name) => (name === 'beta' ? 'id:pdf-novo' : false),
     waitFor: async () => {},
     handleDialog: async () => 'pagina-atual',
     readToc: async () => toc.map((label, i) => ({ id: 'summary-item-' + i, text: label, aria: label, active: false })),
-    clickTocEntry: async (reader, n) => { currentIdx = entryPages[n] != null ? n : null; requested = null; return true; },
+    clickTocEntry: async (reader, n) => { currentIdx = entryPages[n] != null ? n : null; requested = null; readerInput = currentIdx != null ? entryPages[currentIdx] : null; return true; },
     readCurrentPage: async () => (currentIdx != null ? { page: entryPages[currentIdx], source: 'input' } : null),
-    navigateToPage: async (p) => { if (failNavFrom != null && p >= failNavFrom) return false; requested = p; return true; },
+    navigateToPage: async (p) => { if (failNavFrom != null && p >= failNavFrom) return false; requested = p; readerInput = p; return true; },
     readNavState: async () => {
       if (unconfirmedFrom != null && requested >= unconfirmedFrom) return { input: requested + 1, shown: requested + 1 };
-      return requested != null ? { input: requested, shown: requested } : null;
+      return readerInput != null ? { input: readerInput, shown: readerInput } : null;
     },
     readPageAlts: async () => {
       if (requested == null) return [];
@@ -283,9 +287,12 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
     const toc = ['Unidade 1: Fundamentos', 'Unidade 2: Prática'];
     const d = betaDriver({ toc, entryPages: { 0: 3, 1: 40 } });
     let lastReq = null;
+    const baseNav = d.readNavState;
     const origNav = d.navigateToPage;
     d.navigateToPage = async (p) => { lastReq = p; return origNav(p); };
-    d.readNavState = async () => ({ input: lastReq, shown: lastReq != null && lastReq > 3 ? lastReq - 1 : null }); // shown defasado
+    d.readNavState = async () => (lastReq != null
+      ? { input: lastReq, shown: lastReq > 3 ? lastReq - 1 : null } // shown defasado no walk
+      : baseNav()); // fronteira: comportamento real (clique no sumário atualiza o input)
     d.readPageAlts = async () => (lastReq != null ? [TXT(lastReq)] : []); // conteúdo REAL atualizou
     const r = await books.extractPearsonViaDriver(d, { chapter: 1 }, { maxPages: 20, format: 'pdf' });
     const good = r.status === 'partial' && r.stoppedBy === 'pagina-nao-confirmada'
@@ -369,10 +376,11 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
     const toc = ['Unidade 1: Fundamentos', 'Unidade 2: Prática'];
     const d = betaDriver({ toc, entryPages: { 0: 3, 1: 8 } });
     let beforeClick = true;
-    let req = 3;
+    let req = null;
+    const baseNav26 = d.readNavState;
     const origToc = d.clickTocEntry;
     d.clickTocEntry = async (reader, n) => { beforeClick = false; return origToc(reader, n); };
-    d.readNavState = async () => ({ input: req, shown: null });
+    d.readNavState = async () => (req != null ? { input: req, shown: null } : baseNav26()); // walk: input programático; fronteira: real
     // Depois da 1ª página, o conteúdo precisa acompanhar a página solicitada.
     const origNav = d.navigateToPage;
     d.navigateToPage = async (p) => { req = p; return origNav(p); };
