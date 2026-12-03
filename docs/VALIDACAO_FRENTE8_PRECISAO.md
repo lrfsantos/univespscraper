@@ -122,3 +122,24 @@ Testes novos: F8-7 (fail-closed), F8-7b (limitado com pageRange), F8-8 (última 
 - **21 falhas, todas com attempts logados** (poc): 12 `pageid|no-text` + 6 `reader-auth` (Minha Biblioteca — canal externo, limitação declarada) + 3 `destino-sem-texto-consultavel` (YouTube sem texto consultável).
 - **Limpeza de janelas não interfere no recurso seguinte**: `janelas=2` constante em TODAS as 57 extrações (sem acúmulo); S1 integral 56.358 chars seguido de S2 integral na mesma corrida (sem contaminação cruzada).
 - Partials Pearson S3 (3.545 chars) e S5 (29.097 chars): pousaram no leitor clássico (`ExibicaoAtual`); walk limitado por design fail-closed — attempts agora logados também em partial (run10 de verificação semana 1-3).
+
+## 13. Providências da auditoria final (2026-12-03, tarde)
+
+**Auditoria final do auditor: todas as correções APROVADAS** (63716c0 aprovado, run9 aprovada como validação operacional). Três providências pedidas — status:
+
+### Providência 1 — Duplicação S1/S2 da amostra: ESCLARECIDA E CORRIGIDA
+Os dois arquivos vieram de uma corrida de produção ANTERIOR à F8 (15/11/2026, extrator 1.0.0, EPUB). Ambos contêm EXATAMENTE os mesmos **45.326 chars** começando em `[DOC Text/chapter01.xhtml]` (Capítulo 1 de EPUB) gravados nos arquivos dos recursos posteriores (263483 "Live com facilitador" — sessão ao vivo, não tem capítulo — e 263487 Chiavenato Cap 2). É a corrida de captura pré-F8 (buffer stale do livro anterior) que a F8 eliminou (assinatura posicional, assentamento fail-closed, limpeza de janelas). Arquivos removidos da amostra (`26a6907`); substituídos por amostras Beta pós-F8.
+
+### Providência 2 — Partials S3/S5 do run9: VERIFICADOS
+- **S3 "Leia a Unidade 4"** (partial, 3.545 chars): `pagina-inicial=126 | fronteira=128 | paginas-extraidas=2 | parada=fim-do-capitulo | sequencia=ausentes=0,duplicadas=false | fronteira=alcancada | fronteira-ambigua-item-sem-numeracao` — walk completo na PRÓPRIA unidade, partial só pela fronteira sem numeração inequívoca no sumário do leitor clássico (fail-closed honesto).
+- **S5 "unidade 3, páginas 79-110"** (partial, 29.097 chars): `pagina-inicial=78 | fronteira=94 | janela-intervalo-ava=79..93 | paginas-extraidas=15 | parada=fim-do-capitulo | fronteira=alcancada | fronteira-ambigua-item-sem-numeracao` — as 15 páginas da janela declarada pelo AVA (79..93) extraídas na íntegra, parada na fronteira confirmada 94.
+- Em ambos: nenhum texto de outra unidade incorporado; conteúdo conferido (S3: Quadro 3.15, texto coerente da unidade). A limitação do leitor clássico está registrada na tag.
+
+### Providência 3 — Amostra nova do texto Beta pós-F8: ENTREGUE
+`audit-temp/amostra-qualidade/amostra-beta-adm270-s1-unidade1.md` (integral 56.358 chars) e `amostra-beta-adm270-s2-unidade2.md` (integral 83.893 chars) — captura PDF walk F8, leitor Beta novo, extrator commit 136a356, corrida run12, rastreabilidade completa nos cabeçalhos.
+
+### Defeitos encontrados e corrigidos durante as verificações
+- **Persistência de livro integral vetoada** (run8/run9): a heurística F5 de iframes (`deveGravarConteudo`) bloqueava a gravação do livro integral 56.358 chars (leitor novo sem iframes) — o texto validado pelo extractBook não era escrito em disco. Corrigido (`136a356`): conteúdo validado pelo extractBook não pode ser vetoado pela F5; run11 prova (livro gravado, 58.351 bytes).
+- **Flake de leitura de página** (run13 S3 "Em síntese" 0 chars): leitura 3ms pós-navegação, sem esperar render Moodle. Corrigido (`4c37d3f`): espera por texto não-vazio (até 6s).
+
+Runs de verificação: run10/12 (semanas 1-3), run13 (semanas 1-5), run14 (demonstração do fix da flake).
