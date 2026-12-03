@@ -1,0 +1,201 @@
+# Relatório de Extração
+
+- Disciplina: Empreendedorismo e Inovação Turma 002 (ADM270)
+
+## Resumo: 34 integral, 2 parcial, 91 inacessível, 24 não encontrado, 29 não suportado, 0 vídeo com transcrição, 2 vídeo sem transcrição (pendência).
+
+## Semana 1
+- [unsupported] Contrair Expandir: https://ava.univesp.br/#coursecontentcollapseid99675
+- [unsupported] Semana 1: https://ava.univesp.br/course/section.php?id=99675
+- [integral] S1 - Início Página: https://ava.univesp.br/mod/page/view.php?id=263473
+- [video-registrado] https://www.youtube.com/embed/PV-Olf7BZ98: https://www.youtube.com/embed/PV-Olf7BZ98 — sem transcrição (pendência)
+- [inaccessible] https://www.youtube.com/embed/LUr2QeynCFY: https://www.youtube.com/embed/LUr2QeynCFY — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\LUr2QeynCFY.txt'
+- [inaccessible] https://www.youtube.com/embed/ItIwmoQoN04: https://www.youtube.com/embed/ItIwmoQoN04 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\ItIwmoQoN04.txt'
+- [integral] S1 - Videoaulas Página: https://ava.univesp.br/mod/page/view.php?id=263474
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s1_slides_videoaula1.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s1_slides_videoaula2.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s1_slides_videoaula3.pdf
+- [inaccessible] https://www.youtube.com/embed/CgzDy1T6cKc?si=X19jNRYcgwTfXmPV: https://www.youtube.com/embed/CgzDy1T6cKc?si=X19jNRYcgwTfXmPV — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\CgzDy1T6cKc?si=X19jNRYcgwTfXmPV
+- [inaccessible] https://www.youtube.com/embed/PVk2ns85VUs?si=Jw7bN99Uv6yBnqfT: https://www.youtube.com/embed/PVk2ns85VUs?si=Jw7bN99Uv6yBnqfT — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\PVk2ns85VUs?si=Jw7bN99Uv6yBnqfT
+- [inaccessible] https://www.youtube.com/embed/Is3lNDvryfE?si=t1oWD24i8P-fYeOj: https://www.youtube.com/embed/Is3lNDvryfE?si=t1oWD24i8P-fYeOj — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\Is3lNDvryfE?si=t1oWD24i8P-fYeOj
+- [inaccessible] S1 - Texto-base - Empreendedorismo (Leia a Unidade 1 “Empreendedorismo”) | Teresa Cristina Lopes Fabrete Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263475 — conteudo-em-canvas/DRM-nao-extraivel
+- [inaccessible] S1 - Texto-base - Empreendedorismo: dando asas ao espírito empreendedor (Leia o Capítulo 1 “Espírito empreendedor”) | Idalberto Chiavenato Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263476 — conteudo-em-canvas/DRM-nao-extraivel
+- [inaccessible] S1 - Texto-base - Empreendedorismo (leia o capítulo 1 "O empreendedorismo e a mentalidade empreendedora") | Robert D. Hisrich, Michael P. Peters e Dean A. Shepherd Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263477 — conteudo-em-canvas/DRM-nao-extraivel
+- [integral] S1 - Vídeo-base - Palestra empreendedorismo e seus reflexos para o Brasil (Veja até 25min) URL: https://ava.univesp.br/mod/url/view.php?id=263478
+- [inaccessible] S1 - Vídeo-base - Palestra empreendedorismo e seus reflexos para o Brasil (Veja até 25min): https://www.youtube.com/watch?v=x7gcg1OE7nM&list=PLQwiY9M0W4pXQO2ZEb2eJPhGeRD8dreiV&index=2 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\watch?v=x7gcg1OE7nM&list=PLQwiY9M0W4p
+- [unsupported] S1 - Fórum temático: https://ava.univesp.br/mod/forum/view.php?id=263479
+- [unsupported] S1 - Atividade Avaliativa Questionário: https://ava.univesp.br/mod/quiz/view.php?id=263480
+- [integral] S1 - Aprofundando o tema Página: https://ava.univesp.br/mod/page/view.php?id=263481
+- [inaccessible] https://www.youtube.com/embed/Jz3SNBtMcKE: https://www.youtube.com/embed/Jz3SNBtMcKE — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\Jz3SNBtMcKE.txt'
+- [inaccessible] https://www.youtube.com/embed/DODlc8bfAxs: https://www.youtube.com/embed/DODlc8bfAxs — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\DODlc8bfAxs.txt'
+- [inaccessible] https://www.youtube.com/embed/wT54OJWT50A: https://www.youtube.com/embed/wT54OJWT50A — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\wT54OJWT50A.txt'
+- [inaccessible] https://www.youtube.com/embed/Ap9bPji12ak: https://www.youtube.com/embed/Ap9bPji12ak — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_1\videos\https:\www.youtube.com\embed\Ap9bPji12ak.txt'
+- [integral] S1 - Em síntese Página: https://ava.univesp.br/mod/page/view.php?id=263482
+- [partial] S1 - Live com facilitador Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263483
+
+## Semana 2
+- [unsupported] Contrair Expandir: https://ava.univesp.br/#coursecontentcollapseid99676
+- [unsupported] Semana 2: https://ava.univesp.br/course/section.php?id=99676
+- [integral] S2 - Início Página: https://ava.univesp.br/mod/page/view.php?id=263484
+- [inaccessible] Gestão da inovação (leia os subtítulos "Inovação incremental" e "Inovação radical") | Hélio Gomes de Carvalho, Dálcio Roberto dos Reis e Márcia Beatriz Cavalcante: https://repositorio.utfpr.edu.br/jspui/bitstream/1/2057/1/gestaoinovacao.pdf#page=35
+- [inaccessible] https://www.youtube.com/embed/gUP0Up5DPOU: https://www.youtube.com/embed/gUP0Up5DPOU — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_2\videos\https:\www.youtube.com\embed\gUP0Up5DPOU.txt'
+- [inaccessible] https://www.youtube.com/embed/DHwbxvnHG-Q: https://www.youtube.com/embed/DHwbxvnHG-Q — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_2\videos\https:\www.youtube.com\embed\DHwbxvnHG-Q.txt'
+- [inaccessible] https://www.youtube.com/embed/ydcUqCAU65A: https://www.youtube.com/embed/ydcUqCAU65A — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_2\videos\https:\www.youtube.com\embed\ydcUqCAU65A.txt'
+- [integral] S2 - Videoaulas Página: https://ava.univesp.br/mod/page/view.php?id=263485
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s2_slides_videoaula4.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s2_slides_videoaula5.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s2_slides_videoaula6.pdf
+- [inaccessible] https://www.youtube.com/embed/uom74npnY9w?si=7cADXa7bznuXoVUw: https://www.youtube.com/embed/uom74npnY9w?si=7cADXa7bznuXoVUw — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_2\videos\https:\www.youtube.com\embed\uom74npnY9w?si=7cADXa7bznuXoVUw
+- [inaccessible] https://www.youtube.com/embed/4Vl2no-xoIA?si=4QzfneVSqhiBZhy_: https://www.youtube.com/embed/4Vl2no-xoIA?si=4QzfneVSqhiBZhy_ — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_2\videos\https:\www.youtube.com\embed\4Vl2no-xoIA?si=4QzfneVSqhiBZhy_
+- [inaccessible] https://www.youtube.com/embed/2VQy7EEpyqI?si=PjeTfZqKopHqL68F: https://www.youtube.com/embed/2VQy7EEpyqI?si=PjeTfZqKopHqL68F — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_2\videos\https:\www.youtube.com\embed\2VQy7EEpyqI?si=PjeTfZqKopHqL68F
+- [partial] S2 - Texto-base - Empreendedorismo (Leia a Unidade 2) | Teresa Cristina Lopes Fabrete Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263486
+- [not_found] S2 - Texto-base - Empreendedorismo: dando asas ao espírito empreendedor (Leia o Capítulo 2) | Idalberto Chiavenato Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263487
+- [integral] S2 - Texto-base - Entenda quais são os tipos de empresa para abrir no Brasil URL: https://ava.univesp.br/mod/url/view.php?id=263488
+- [integral] S2 - Texto-base - Manual de Oslo: diretrizes para coleta e interpretação de dados sobre inovação (leia o intertítulo 3.3 "Tipos de inovação") | OCDE - Organização para a Cooperação e Desenvolvimento E: https://ava.univesp.br/mod/url/view.php?id=263489
+- [inaccessible] S2 - Texto-base - Manual de Oslo: diretrizes para coleta e interpretação de dados sobre inovação (leia o intertítulo 3.3 "Tipos de inovação") | OCDE - Organização para a Cooperação e Desenvolvimento Econômico: http://www.finep.gov.br/images/apoio-e-financiamento/manualoslo.pdf#page=23
+- [integral] S2- Texto-base - Manual de Oslo: diretrizes para coleta e interpretação de dados sobre inovação (subtítulos 3 "Principal tipo de inovação" e 4 "Distinção entre os tipos de inovação") | OCDE - Organiza: https://ava.univesp.br/mod/url/view.php?id=263490
+- [not_found] S2 - Texto-base - Introdução ao Empreendedorismo: construindo uma atitude empreendedora (Leia as páginas 59-66) | Cesar Simões Salim e Nelson Caldas Silva Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263491
+- [unsupported] S2 - Fórum temático: https://ava.univesp.br/mod/forum/view.php?id=263492
+- [unsupported] S2 - Atividade Avaliativa Questionário: https://ava.univesp.br/mod/quiz/view.php?id=263493
+- [integral] S2 - Aprofundando o tema Página: https://ava.univesp.br/mod/page/view.php?id=263494
+- [integral] S2 - Em síntese Página: https://ava.univesp.br/mod/page/view.php?id=263495
+- [not_found] S2 - Live com facilitador Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263496
+
+## Semana 3
+- [unsupported] Contrair Expandir: https://ava.univesp.br/#coursecontentcollapseid99677
+- [unsupported] Semana 3: https://ava.univesp.br/course/section.php?id=99677
+- [integral] S3 - Início Página: https://ava.univesp.br/mod/page/view.php?id=291910
+- [inaccessible] Criando uma cultura organizacional voltada para o empreendedorismo corporativo e inovação: estudo de caso na Brasilata S/A: https://sistema.emprad.org.br/8/anais/arquivos/32.pdf
+- [inaccessible] https://www.youtube.com/embed/wEWxlWQA4jk?si=XyDEC0U4dw9II5wL: https://www.youtube.com/embed/wEWxlWQA4jk?si=XyDEC0U4dw9II5wL — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\wEWxlWQA4jk?si=XyDEC0U4dw9II5wL
+- [integral] S3 - Videoaulas Página: https://ava.univesp.br/mod/page/view.php?id=291911
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s3_slides_videoaula7.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s3_slides_videoaula8.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s3_slides_videoaula9.pdf
+- [inaccessible] https://www.youtube.com/embed/X0ecQhW8AEE?si=9DRX5HlgzUab8Rl5: https://www.youtube.com/embed/X0ecQhW8AEE?si=9DRX5HlgzUab8Rl5 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\X0ecQhW8AEE?si=9DRX5HlgzUab8Rl5
+- [inaccessible] https://www.youtube.com/embed/3ybSs14iklc?si=03I-pgVArp2JkiEp: https://www.youtube.com/embed/3ybSs14iklc?si=03I-pgVArp2JkiEp — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\3ybSs14iklc?si=03I-pgVArp2JkiEp
+- [inaccessible] https://www.youtube.com/embed/DmsCrlEkoAk?si=wPw2EYYQn2B0cFvQ: https://www.youtube.com/embed/DmsCrlEkoAk?si=wPw2EYYQn2B0cFvQ — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\DmsCrlEkoAk?si=wPw2EYYQn2B0cFvQ
+- [not_found] S3 - Texto-base - Empreendedorismo (Leia a Unidade 4) | Teresa Cristina Lopes Fabrete Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=291912
+- [not_found] S3 - Texto-base - Empreendedorismo corporativo (Leia o Capítulo 6 ) | José Dornelas Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=291913
+- [not_found] S3 - Texto-base - Empreendedorismo: dando asas ao espírito empreendedor (Leia o Capítulo 7) | Idalberto Chiavenato Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=291914
+- [not_found] S3 - Texto-base - Empreendedorismo: dando asas ao espírito empreendedor (Leia as seções 12.3 e 12.4 ) | Idalberto Chiavenato Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=291915
+- [unsupported] S3 - Fórum temático: https://ava.univesp.br/mod/forum/view.php?id=291916
+- [unsupported] S3 - Atividade Avaliativa Questionário: https://ava.univesp.br/mod/quiz/view.php?id=263504
+- [integral] S3 - Aprofundando o tema Página: https://ava.univesp.br/mod/page/view.php?id=291917
+- [inaccessible] https://www.youtube.com/embed/B9P5GI-Mdyk?si=EGS7XUd22Yi-C8P6: https://www.youtube.com/embed/B9P5GI-Mdyk?si=EGS7XUd22Yi-C8P6 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\B9P5GI-Mdyk?si=EGS7XUd22Yi-C8P6
+- [inaccessible] https://www.youtube.com/embed/Aj1iVA3GMk4?si=6ISFoEDp0rWBQ7HW: https://www.youtube.com/embed/Aj1iVA3GMk4?si=6ISFoEDp0rWBQ7HW — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\Aj1iVA3GMk4?si=6ISFoEDp0rWBQ7HW
+- [inaccessible] https://www.youtube.com/embed/ue7S-WHV5DQ?si=_ZeMyw1K5oA-f4GK: https://www.youtube.com/embed/ue7S-WHV5DQ?si=_ZeMyw1K5oA-f4GK — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\ue7S-WHV5DQ?si=_ZeMyw1K5oA-f4GK
+- [inaccessible] https://www.youtube.com/embed/0VpRElKJdhU?si=oNbWo33V3OuXNroh: https://www.youtube.com/embed/0VpRElKJdhU?si=oNbWo33V3OuXNroh — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\0VpRElKJdhU?si=oNbWo33V3OuXNroh
+- [inaccessible] https://www.youtube.com/embed/WOmte71KZjQ?si=xRp7qMzAMDK7gcve: https://www.youtube.com/embed/WOmte71KZjQ?si=xRp7qMzAMDK7gcve — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\WOmte71KZjQ?si=xRp7qMzAMDK7gcve
+- [inaccessible] https://www.youtube.com/embed/2jMMctwgQtI?si=TasvYX7d1k6oDa4x: https://www.youtube.com/embed/2jMMctwgQtI?si=TasvYX7d1k6oDa4x — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_3\videos\https:\www.youtube.com\embed\2jMMctwgQtI?si=TasvYX7d1k6oDa4x
+- [video-registrado] https://www.youtube.com/embed/sdGakTF4Zkw?si=AmfTEOaohm_TbqDp: https://www.youtube.com/embed/sdGakTF4Zkw?si=AmfTEOaohm_TbqDp — sem transcrição (pendência)
+- [integral] S3 - Em síntese Página: https://ava.univesp.br/mod/page/view.php?id=291918
+- [not_found] S3 - Live com facilitador Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=291919
+
+## Semana 4
+- [unsupported] Contrair Expandir: https://ava.univesp.br/#coursecontentcollapseid99678
+- [unsupported] Semana 4: https://ava.univesp.br/course/section.php?id=99678
+- [integral] S4 - Início Página: https://ava.univesp.br/mod/page/view.php?id=292514
+- [inaccessible] https://www.youtube.com/embed/D2ljz7rZ3lM?si=V8FimdFsCpXpSX6U: https://www.youtube.com/embed/D2ljz7rZ3lM?si=V8FimdFsCpXpSX6U — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\D2ljz7rZ3lM?si=V8FimdFsCpXpSX6U
+- [inaccessible] https://www.youtube.com/embed/W6UFCEMHYmI?si=KMB67W1BMMr9Qlpe: https://www.youtube.com/embed/W6UFCEMHYmI?si=KMB67W1BMMr9Qlpe — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\W6UFCEMHYmI?si=KMB67W1BMMr9Qlpe
+- [integral] S4 - Videoaulas Página: https://ava.univesp.br/mod/page/view.php?id=292515
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s4_slides_videoaula10.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s4_slides_videoaula11.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s4_slides_videoaula12.pdf
+- [inaccessible] https://www.youtube.com/embed/cLwWxodpWSM?si=mrr-ELBBYdT7n5i9: https://www.youtube.com/embed/cLwWxodpWSM?si=mrr-ELBBYdT7n5i9 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\cLwWxodpWSM?si=mrr-ELBBYdT7n5i9
+- [inaccessible] https://www.youtube.com/embed/cYEKptjkWP0?si=Y2zdzL8cfWobl5E_: https://www.youtube.com/embed/cYEKptjkWP0?si=Y2zdzL8cfWobl5E_ — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\cYEKptjkWP0?si=Y2zdzL8cfWobl5E_
+- [inaccessible] https://www.youtube.com/embed/hdbbfRNp1jI?si=BJEpKg4d4Wdo7Umj: https://www.youtube.com/embed/hdbbfRNp1jI?si=BJEpKg4d4Wdo7Umj — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\hdbbfRNp1jI?si=BJEpKg4d4Wdo7Umj
+- [not_found] S4 - Texto-base - Empreendedorismo (Leia o Capítulo 7 )| Robert D. Hisrich, Michael P. Peters e Dean A. Shepherd Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292516
+- [not_found] S4 - Texto-base - Empreendedorismo corporativo (Leia o Capítulo 8) | José Dornelas Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292517
+- [not_found] S4 - Texto-base - Plano de negócios: exemplos práticos (Leia o Capítulo 1) | José Dornelas Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292518
+- [integral] S4 - Vídeo-base - Como fazer um plano de negócios | Modelo Sebrae URL: https://ava.univesp.br/mod/url/view.php?id=292519
+- [inaccessible] S4 - Vídeo-base - Como fazer um plano de negócios | Modelo Sebrae: https://www.youtube.com/watch?v=0DcKKjDJQ9M — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\watch?v=0DcKKjDJQ9M.txt'
+- [integral] S4 - Vídeo-base - Planejamento estratégico de negócios: planejamento de recursos humanos URL: https://ava.univesp.br/mod/url/view.php?id=292520
+- [inaccessible] S4 - Vídeo-base - Planejamento estratégico de negócios: planejamento de recursos humanos: https://www.youtube.com/watch?v=hew-S2diLj4 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\watch?v=hew-S2diLj4.txt'
+- [unsupported] S4 - Atividade Avaliativa Questionário: https://ava.univesp.br/mod/quiz/view.php?id=263515
+- [unsupported] S4 - Fórum temático: https://ava.univesp.br/mod/forum/view.php?id=292521
+- [integral] S4 - Aprofundando o tema Página: https://ava.univesp.br/mod/page/view.php?id=292522
+- [inaccessible] https://www.youtube.com/embed/VzbTUUqmwp0?si=CO8Z9MYiTUnqZjpM: https://www.youtube.com/embed/VzbTUUqmwp0?si=CO8Z9MYiTUnqZjpM — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\VzbTUUqmwp0?si=CO8Z9MYiTUnqZjpM
+- [inaccessible] https://www.youtube.com/embed/Q9lRPucp6JM?si=kQqbdibw-VoKh1op: https://www.youtube.com/embed/Q9lRPucp6JM?si=kQqbdibw-VoKh1op — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\Q9lRPucp6JM?si=kQqbdibw-VoKh1op
+- [inaccessible] https://www.youtube.com/embed/baQq8eUnp2s?si=0wUZFGTup6Pyb4N0: https://www.youtube.com/embed/baQq8eUnp2s?si=0wUZFGTup6Pyb4N0 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_4\videos\https:\www.youtube.com\embed\baQq8eUnp2s?si=0wUZFGTup6Pyb4N0
+- [integral] S4 - Em síntese Página: https://ava.univesp.br/mod/page/view.php?id=292523
+- [not_found] S4 - Live com facilitador Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292524
+
+## Semana 5
+- [unsupported] Contrair Expandir: https://ava.univesp.br/#coursecontentcollapseid99679
+- [unsupported] Semana 5: https://ava.univesp.br/course/section.php?id=99679
+- [integral] S5 - Início Página: https://ava.univesp.br/mod/page/view.php?id=292906
+- [inaccessible] Como elaborar um plano de negócios (leia o capítulo 2 "Análise de mercado" e o capítulo 3 "Plano de marketing") | Sebrae: https://assets.univesp.br/disciplinas/ADM270/pdf/s5_texto_apoio_revisitando_conhecimento_como_elaborar_um_plano_de_negocios_leia_o_capitulo_2_analise_de_mercado_e_o_capitulo_3_plano_de_marketing.pdf
+- [inaccessible] O que é análise de mercado: fatores, como fazer e exemplos: https://www.fca.unesp.br/Home/Instituicao/Departamentos/Gestaoetecnologia/analise-de-mercado.pdf
+- [inaccessible] https://www.youtube.com/embed/OAZ-DJm2Qpw?si=TDr362oZw35_CW9i: https://www.youtube.com/embed/OAZ-DJm2Qpw?si=TDr362oZw35_CW9i — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_5\videos\https:\www.youtube.com\embed\OAZ-DJm2Qpw?si=TDr362oZw35_CW9i
+- [integral] S5 - Videoaulas Página: https://ava.univesp.br/mod/page/view.php?id=292907
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s5_slides_videoaula13.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s5_slides_videoaula14.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s5_slides_videoaula15.pdf
+- [inaccessible] https://www.youtube.com/embed/AdSTJYlfvDc?si=k0B455sBS2YLg8FA: https://www.youtube.com/embed/AdSTJYlfvDc?si=k0B455sBS2YLg8FA — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_5\videos\https:\www.youtube.com\embed\AdSTJYlfvDc?si=k0B455sBS2YLg8FA
+- [inaccessible] https://www.youtube.com/embed/dnL5x2RuAd4?si=c3HNPWU2BLvIdop1: https://www.youtube.com/embed/dnL5x2RuAd4?si=c3HNPWU2BLvIdop1 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_5\videos\https:\www.youtube.com\embed\dnL5x2RuAd4?si=c3HNPWU2BLvIdop1
+- [inaccessible] https://www.youtube.com/embed/AYZWYzTaT2I?si=zjClwEEQJCmKzbYh: https://www.youtube.com/embed/AYZWYzTaT2I?si=zjClwEEQJCmKzbYh — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_5\videos\https:\www.youtube.com\embed\AYZWYzTaT2I?si=zjClwEEQJCmKzbYh
+- [not_found] S5 - Texto-base - Empreendedorismo: dando asas ao espírito empreendedor (Leia o Capítulo 2 )| Idalberto Chiavenato Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292909
+- [not_found] S5 - Texto-base - Empreendedorismo (Leia a unidade 3, páginas 79-110) | Teresa Cristina Lopes Fabrete Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292910
+- [not_found] S5 - Texto-base - Plano de negócios: seu guia definitivo (Leia o subtítulo "2. Mercado e competidores", páginas 34-50) | José Dornelas Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292912
+- [not_found] S5 - Texto-base - Plano de negócios: seu guia definitivo (leia o subtítulo "4. Produtos e serviços", páginas 57-62)| José Dornelas Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292914
+- [not_found] S5 - Texto-base - Plano de negócios: seu guia definitivo (leia os subtítulos "6. Marketing e vendas" e "7. Estratégia de crescimento", páginas 69-81) | José Dornelas Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292921
+- [unsupported] S5 - Fórum temático: https://ava.univesp.br/mod/forum/view.php?id=292922
+- [unsupported] S5 - Atividade Avaliativa Questionário: https://ava.univesp.br/mod/quiz/view.php?id=263528
+- [inaccessible] S5 - Aprofundando o tema Página: https://ava.univesp.br/mod/page/view.php?id=292923
+- [integral] S5 - Em síntese Página: https://ava.univesp.br/mod/page/view.php?id=292924
+- [not_found] S5 - Live com facilitador Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=292925
+
+## Semana 6
+- [unsupported] Contrair Expandir: https://ava.univesp.br/#coursecontentcollapseid99680
+- [unsupported] Semana 6: https://ava.univesp.br/course/section.php?id=99680
+- [integral] S6 - Início Página: https://ava.univesp.br/mod/page/view.php?id=263532
+- [inaccessible] Como elaborar um plano de negócios (leia o leia o capítulo 4 "Plano operacional") | Sebrae: https://assets.univesp.br/disciplinas/ADM270/pdf/s6_texto_apoio_revisitando_conhecimento_como_elaborar_um_plano_de_negocios_leia_o_leia_o_capitulo_4_plano_operacional.pdf
+- [inaccessible] https://www.youtube.com/embed/EyR_jVWZyNE?si=R5twmVzwxbcQlyWF: https://www.youtube.com/embed/EyR_jVWZyNE?si=R5twmVzwxbcQlyWF — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\EyR_jVWZyNE?si=R5twmVzwxbcQlyWF
+- [inaccessible] https://www.youtube.com/embed/5TkUJ0DkdUc?si=RBzbEYRpJfrvXDeK: https://www.youtube.com/embed/5TkUJ0DkdUc?si=RBzbEYRpJfrvXDeK — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\5TkUJ0DkdUc?si=RBzbEYRpJfrvXDeK
+- [inaccessible] https://www.youtube.com/embed/31bznPLSUag?si=qRuAyhz96MJMVHSL: https://www.youtube.com/embed/31bznPLSUag?si=qRuAyhz96MJMVHSL — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\31bznPLSUag?si=qRuAyhz96MJMVHSL
+- [integral] S6 - Videoaulas Página: https://ava.univesp.br/mod/page/view.php?id=263533
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s6_slides_videoaula16.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s6_slides_videoaula17.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s6_slides_videoaula18.pdf
+- [inaccessible] https://www.youtube.com/embed/1swJDQcBkf0?si=OFHrU-FSLviLD5SK: https://www.youtube.com/embed/1swJDQcBkf0?si=OFHrU-FSLviLD5SK — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\1swJDQcBkf0?si=OFHrU-FSLviLD5SK
+- [inaccessible] https://www.youtube.com/embed/QaePsFCi6gU?si=kl9_ENXrCbkJrcBE: https://www.youtube.com/embed/QaePsFCi6gU?si=kl9_ENXrCbkJrcBE — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\QaePsFCi6gU?si=kl9_ENXrCbkJrcBE
+- [inaccessible] https://www.youtube.com/embed/-ELwiH09c6c?si=vZ3IkRtbR_R6LRFz: https://www.youtube.com/embed/-ELwiH09c6c?si=vZ3IkRtbR_R6LRFz — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\-ELwiH09c6c?si=vZ3IkRtbR_R6LRFz
+- [not_found] S6 - Texto-base - Empreendedorismo: dando asas ao espírito empreendedor (leia o capítulo 9 "Gestão da produção") | Idalberto Chiavenato Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263534
+- [not_found] S6 - Texto-base - Como elaborar o plano de negócios (leia o capítulo 7 "Plano operacional") | Luiz Arnaldo Biagio Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263535
+- [integral] S6 - Vídeo-base - Planejamento Estratégico de TI (PETI): passo a passo para uma análise completa URL: https://ava.univesp.br/mod/url/view.php?id=263536
+- [inaccessible] S6 - Vídeo-base - Planejamento Estratégico de TI (PETI): passo a passo para uma análise completa: https://www.youtube.com/watch?v=lnFflE3xB60 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\watch?v=lnFflE3xB60.txt'
+- [unsupported] S6 - Atividade Avaliativa Questionário: https://ava.univesp.br/mod/quiz/view.php?id=263537
+- [unsupported] S6 - Fórum temático: https://ava.univesp.br/mod/forum/view.php?id=263538
+- [integral] S6 - Aprofundando o tema Página: https://ava.univesp.br/mod/page/view.php?id=263539
+- [inaccessible] https://www.youtube.com/embed/XpP7ebpUgjc?si=DEEIYtgJck2g-5Jd: https://www.youtube.com/embed/XpP7ebpUgjc?si=DEEIYtgJck2g-5Jd — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\XpP7ebpUgjc?si=DEEIYtgJck2g-5Jd
+- [inaccessible] https://www.youtube.com/embed/Q_uafLixVWY?si=y6uvjFUc3s5C9U2u: https://www.youtube.com/embed/Q_uafLixVWY?si=y6uvjFUc3s5C9U2u — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\Q_uafLixVWY?si=y6uvjFUc3s5C9U2u
+- [inaccessible] https://www.youtube.com/embed/89FQRamNF3U?si=zNeebLQY1Og-AE-y: https://www.youtube.com/embed/89FQRamNF3U?si=zNeebLQY1Og-AE-y — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\89FQRamNF3U?si=zNeebLQY1Og-AE-y
+- [inaccessible] https://www.youtube.com/embed/2VCJIKkcWHs?si=MXIy6zBXnNCgNQ0v: https://www.youtube.com/embed/2VCJIKkcWHs?si=MXIy6zBXnNCgNQ0v — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_6\videos\https:\www.youtube.com\embed\2VCJIKkcWHs?si=MXIy6zBXnNCgNQ0v
+- [integral] S6 - Em síntese Página: https://ava.univesp.br/mod/page/view.php?id=263540
+- [not_found] S6 - Live com facilitador Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263541
+
+## Semana 7
+- [unsupported] Contrair Expandir: https://ava.univesp.br/#coursecontentcollapseid99681
+- [unsupported] Semana 7: https://ava.univesp.br/course/section.php?id=99681
+- [integral] S7 - Início Página: https://ava.univesp.br/mod/page/view.php?id=263542
+- [integral] S7 - Videoaulas Página: https://ava.univesp.br/mod/page/view.php?id=263543
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s7_slides_videoaula19.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s7_slides_videoaula20.pdf
+- [inaccessible] Slides de Apoio: https://assets.univesp.br/disciplinas/ADM270/pdf/s7_slides_videoaula21.pdf
+- [inaccessible] https://www.youtube.com/embed/_FofjMxMtvA?si=iCZrpXF5pdrvTZSu: https://www.youtube.com/embed/_FofjMxMtvA?si=iCZrpXF5pdrvTZSu — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\_FofjMxMtvA?si=iCZrpXF5pdrvTZSu
+- [inaccessible] https://www.youtube.com/embed/brIYUsWCAyw?si=fQ3t87ADOXT2GHDu: https://www.youtube.com/embed/brIYUsWCAyw?si=fQ3t87ADOXT2GHDu — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\brIYUsWCAyw?si=fQ3t87ADOXT2GHDu
+- [inaccessible] https://www.youtube.com/embed/o-YfeLsdfCM?si=OXk1gUzGGbQISS-Z: https://www.youtube.com/embed/o-YfeLsdfCM?si=OXk1gUzGGbQISS-Z — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\o-YfeLsdfCM?si=OXk1gUzGGbQISS-Z
+- [not_found] S7 - Texto-base - Empreendedorismo: dando asas ao espírito empreendedor (Leia o Capítulo 11) | Idalberto Chiavenato Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263544
+- [not_found] S7 - Texto-base - Como elaborar o plano de negócios (Leia o Capítulo 8 ) | Luiz Arnaldo Biagio Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263545
+- [unsupported] S7 - Fórum temático: https://ava.univesp.br/mod/forum/view.php?id=263546
+- [unsupported] S7 - Atividade Avaliativa Questionário: https://ava.univesp.br/mod/quiz/view.php?id=263547
+- [integral] S7 - Aprofundando o tema Página: https://ava.univesp.br/mod/page/view.php?id=263548
+- [inaccessible] https://www.youtube.com/embed/5_taXdhw_fY?si=aQujvmue8YHeYiaE: https://www.youtube.com/embed/5_taXdhw_fY?si=aQujvmue8YHeYiaE — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\5_taXdhw_fY?si=aQujvmue8YHeYiaE
+- [inaccessible] https://www.youtube.com/embed/0EoOhE-z_D0?si=ifrLMBtcQj_rHg5w: https://www.youtube.com/embed/0EoOhE-z_D0?si=ifrLMBtcQj_rHg5w — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\0EoOhE-z_D0?si=ifrLMBtcQj_rHg5w
+- [inaccessible] https://www.youtube.com/embed/X1hRP2dX61g?si=f618inl9FUUa92G7: https://www.youtube.com/embed/X1hRP2dX61g?si=f618inl9FUUa92G7 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\X1hRP2dX61g?si=f618inl9FUUa92G7
+- [inaccessible] https://www.youtube.com/embed/f6HRXyj2oNc?si=XHTvLXFGBJLr1629: https://www.youtube.com/embed/f6HRXyj2oNc?si=XHTvLXFGBJLr1629 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\f6HRXyj2oNc?si=XHTvLXFGBJLr1629
+- [inaccessible] https://www.youtube.com/embed/ctHGseRyxTg?si=nRlSaqc1OBBknLQP: https://www.youtube.com/embed/ctHGseRyxTg?si=nRlSaqc1OBBknLQP — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\ctHGseRyxTg?si=nRlSaqc1OBBknLQP
+- [inaccessible] https://www.youtube.com/embed/cbeIf7IFjYQ?si=rIt_bytTt9EbeJA5: https://www.youtube.com/embed/cbeIf7IFjYQ?si=rIt_bytTt9EbeJA5 — falha-durante-extracao: ENOENT: no such file or directory, open 'C:\Users\luiza\AppData\Local\Temp\univesp-work-1794770892881-ef5134c3\saida\ADM270\Semana_7\videos\https:\www.youtube.com\embed\cbeIf7IFjYQ?si=rIt_bytTt9EbeJA5
+- [unsupported] S7 - Pesquisa: https://ava.univesp.br/mod/feedback/view.php?id=263549
+- [integral] S7 - Em síntese Página: https://ava.univesp.br/mod/page/view.php?id=263550
+- [not_found] S7 - Live com facilitador Ferramenta externa: https://ava.univesp.br/mod/lti/view.php?id=263551
