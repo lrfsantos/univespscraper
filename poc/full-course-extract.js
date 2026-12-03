@@ -178,26 +178,17 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
       const expected = discovery.parseExpectedFromResource({ text: r.text, url: r.url });
       // Aprendizado: se uma sessão anterior ensinou que o Clássico funciona
       // para este tipo de leitor, tenta ele antes do Beta.
-      const opts = { observeTimeoutMs: 5000, waitTimeoutMs: 8000, pageWaitMs: 6000 };
+      // observeTimeoutMs 30s: leitores pageid/epub carregam iframe com atraso —
+      // 5s gerava falso leitor-nao-carregou (achado run4/run5).
+      const opts = { observeTimeoutMs: 30000, waitTimeoutMs: 8000, pageWaitMs: 6000 };
       if (Object.values((state && state.preferencias) || {}).includes('classic')) opts.preferred = 'classic';
-      // Frente 4: somente em bvirtual, seguir tela de escolha/prompt Beta
-      // condicionalmente; sem confirmação, falha honesta sem arquivo.
+      // Frente 4 REMOVIDA do caminho bvirtual: seguirBvirtual clicava nas telas
+      // do leitor ANTES do extractBook, deixando a tela num estado que o
+      // tryPearsonAutomation não reconhece (hint-sem-botoes /
+      // reader-selection-required — achado run5). A automação Pearson dentro do
+      // extractBook (prova v8/v9/v10: integral) trata seleção e diálogo sozinha.
       let bloqueado = false;
       let navInfo = '';
-      if (/bvirtual|bibliotecavirtual/i.test(String(r.url || ''))) {
-        const nav = await seguirBvirtual(win);
-        if (nav.acao !== 'nenhuma') {
-          navInfo = ` navegacao=${nav.acao}:${nav.motivo || 'ok'}`;
-          if (nav.confirmado) opts.jaAberto = true; // extrair no leitor já selecionado
-        }
-        if (nav.pageid != null) navInfo += ` pageid=${nav.pageid}`;
-        if (nav.status === 'inaccessible') {
-          out.status = 'inaccessible';
-          out.detail = `formato=bv falha=${nav.motivo}${navInfo}`;
-          out.chars = 0; out.file = null;
-          bloqueado = true;
-        }
-      }
       // Frente 5: reunir evidências reais (DOM + frames) antes de classificar.
       // Falha ao ler qualquer evidência => inconclusivo, nunca "sem autorização".
       let clsLeitor = null;
