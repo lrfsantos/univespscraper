@@ -195,9 +195,11 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
     record({ id: 'P11', title: 'Ambos leitores falham -> causa real registrada', status: ok(good), detail: `failureType=${r.failureType}` });
   }
 
-  // P12 — §6: TOC com título duplicado -> ambíguo, nunca a primeira silenciosa.
+  // P12 — §6: TOC com mesmo NÚMERO mas rótulos DIFERENTES -> ambíguo, nunca a
+  // primeira silenciosa. (Rótulos IDÊNTICOS não são ambiguidade: o leitor real
+  // divide unidades em partes — evidência 2026-12-03, caso P27.)
   {
-    const toc12 = ['Unidade 2: Prática', 'Unidade 2: Prática'];
+    const toc12 = ['Unidade 2: Prática', 'Unidade 2: Teoria'];
     const d = betaDriver({ toc: toc12, entryPages: {} });
     d.selectReader = async () => 'id:falso';
     d.readToc = async (isBeta) => toc12.map((label, i) => (isBeta
@@ -206,7 +208,7 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
     const r = await books.extractPearsonViaDriver(d, { chapter: 2 }, { preferred: 'beta', format: 'pdf' });
     const good = r.ok === false && r.failureType === 'pearson-falhou-locate'
       && r.locAmbiguous === true && r.tocEntries === 2;
-    record({ id: 'P12', title: 'TOC duplicado -> ambiguo, sem escolha arbitraria', status: ok(good), detail: `failureType=${r.failureType} ambiguo=${r.locAmbiguous}` });
+    record({ id: 'P12', title: 'TOC mesmo numero, rotulos diferentes -> ambiguo, sem escolha arbitraria', status: ok(good), detail: `failureType=${r.failureType} ambiguo=${r.locAmbiguous}` });
   }
 
   // P13 — Beta: navegação falha -> 'falha-de-navegacao' (não 'limite-de-paginas').
@@ -391,6 +393,45 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
     const good = r.status === 'integral' && r.pagesExtracted === 5
       && (r.text || '').includes('Pagina 3:') && (r.text || '').includes('Pagina 7:');
     record({ id: 'P26', title: 'Primeira pagina com conteudo realmente atualizado -> aceita', status: ok(good), detail: `status=${r.status} pages=${r.pagesExtracted}` });
+  }
+
+  // P27 — EVIDÊNCIA REAL (2026-12-03, cliques medidos no leitor bvirtual Beta):
+  // unidades divididas em partes repetem o rótulo IDÊNTICO com destinos
+  // distintos ("Unidade 2" → p.29 e p.41; "Unidade 3" → p.67 e p.79) e o item
+  // atual carrega o sufixo ", seção atual" na aria. Rótulos idênticos = mesma
+  // unidade → começa na PRIMEIRA parte (o walk segue página a página); NÃO é
+  // ambiguidade de conteúdo.
+  {
+    const toc = [
+      'Unidade 2: Identificar e Validar o Futuro Empreendimento',
+      'Unidade 2: Identificar e Validar o Futuro Empreendimento, seção atual',
+      'Unidade 3: Gestão de Marcas, Produtos e Serviços',
+    ];
+    const d = betaDriver({ toc, entryPages: { 0: 29, 1: 41, 2: 67 } });
+    const r = await books.extractPearsonViaDriver(d, { chapter: 2, chapterKind: 'unidade' }, { maxPages: 4, format: 'pdf' });
+    const good = r.pageStart === 29
+      && r.attempts.some((a) => a.startsWith('localizar=unidade-dividida-no-sumario inicio=primeira (partes=2)'))
+      && (r.text || '').includes('Pagina 29:') && (r.text || '').includes('Pagina 32:');
+    record({ id: 'P27', title: 'Unidade dividida (rotulos identicos + secao atual) -> primeira parte', status: ok(good), detail: `loc=${(r.attempts.find((a) => a.startsWith('localizar=unidade-dividida')) || '')} start=${r.pageStart} status=${r.status}` });
+  }
+
+  // P28 — o sufixo de posição ", seção atual" NÃO faz parte do rótulo: única
+  // entrada restante é reconhecida normalmente (unidade-numerica). Sem
+  // fronteira navegável (última unidade), a referência da 1ª página é o
+  // conteúdo PRÉ-salto — o pouso (41) é capturado, não rejeitado.
+  {
+    const toc = ['Unidade 2: Identificar e Validar o Futuro Empreendimento, seção atual'];
+    const d = betaDriver({ toc, entryPages: { 0: 41 } });
+    let clicou = false;
+    const origToc28 = d.clickTocEntry;
+    d.clickTocEntry = async (reader, n) => { clicou = true; return origToc28(reader, n); };
+    d.readPageAlts = async () => (clicou ? [TXT(41)] : [TXT(2)]); // pré-salto: leitor estava na pág. 2
+    const r = await books.extractPearsonViaDriver(d, { chapter: 2, chapterKind: 'unidade' }, { maxPages: 3, format: 'pdf' });
+    const good = r.pageStart === 41 && r.pagesExtracted >= 1
+      && r.attempts.some((a) => a === 'localizar=unidade-numerica')
+      && r.attempts.some((a) => a === 'referencia-pre-salto=ok')
+      && (r.text || '').includes('Pagina 41:');
+    record({ id: 'P28', title: 'Sufixo "seção atual" na aria não impede; 1ª página usa referência pré-salto', status: ok(good), detail: `loc=${(r.attempts.find((a) => a.startsWith('localizar=')) || '')} start=${r.pageStart} pages=${r.pagesExtracted} stoppedBy=${r.stoppedBy}` });
   }
 
   const fails = results.filter((r) => r.status !== 'PASS').length;

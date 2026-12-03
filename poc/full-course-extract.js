@@ -251,7 +251,9 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
       }
       if (!bloqueado) {
         // 300s: o walk F8 (assentamento por página) precisa de mais que 30s.
-        const res = await withTimeout(books.extractBook({ app, win, launchUrl: r.url, expected, opts }), 300000, 'book');
+        // jaAberto: a janela foi aberta pelo clique e JÁ contém o recurso —
+        // re-goto destruiria o estado do leitor (achado do diagnóstico real v4).
+        const res = await withTimeout(books.extractBook({ app, win, launchUrl: r.url, expected, opts: { ...opts, jaAberto: true } }), 300000, 'book');
         const text = String(res && (res.text || '') || '');
         out.chars = text.length;
         out.status = res && res.status === 'integral' ? 'integral' : 'partial';

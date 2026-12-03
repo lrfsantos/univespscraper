@@ -2060,6 +2060,15 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
     // INÍCIO DO WALK (abaixo) — após a navegação de fronteira, que é o estado
     // real de partida. A página da fronteira nunca pode ser capturada como
     // conteúdo do capítulo (corrida constatada na expansão Beta).
+    // F8 (real 2026-12-03): no ramo sem fronteira navegável (última unidade do
+    // livro), o walk parte da PRÓPRIA página de pouso — a referência de
+    // diferença da 1ª página é o conteúdo PRÉ-salto (capturado aqui, antes do
+    // clique no alvo); indisponível → cai para o walkStart (comportamento antigo).
+    let preJumpAlts = null;
+    if (reader === 'beta') {
+      try { preJumpAlts = await driver.readPageAlts(); } catch { preJumpAlts = null; }
+      attempts.push('referencia-pre-salto=' + (Array.isArray(preJumpAlts) && preJumpAlts.length ? 'ok' : 'indisponivel'));
+    }
     const clickedTarget = await driver.clickTocEntry(reader, reader === 'beta' ? entry.summaryItemIndex : entry.dataPagina);
     attempts.push('navegar-sumario=' + (clickedTarget ? 'ok' : 'nao'));
     await driver.waitFor(2000);
@@ -2179,6 +2188,10 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
           attempts.push('assentamento-fronteira-nao-concluido');
           stoppedBy = stoppedBy || 'assentamento-fronteira';
         }
+        // Referência da 1ª página: conteúdo PRÉ-salto (o pouso É a 1ª página —
+        // exigir diferença do próprio pouso rejeitaria sempre, ramo sem
+        // fronteira); indisponível → walkStart (comportamento anterior).
+        const refPrimeira = preJumpAlts && preJumpAlts.length ? preJumpAlts : walkStartAlts;
         // Beta: navega pelo campo de página; a página só é aceita quando o
         // ESTADO do leitor confirma a navegação (valor do input == página
         // solicitada; #ExibicaoAtual quando presente) e o conteúdo é DISTINTO
@@ -2203,7 +2216,7 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
             if (st && st.shown == null && st.ariaPage == null && st.input === p) {
               const altsNow = await driver.readPageAlts();
               const sigNow = sigOf(altsNow);
-              const refSig = prevAlts !== null ? sigOf(prevAlts) : sigOf(walkStartAlts);
+              const refSig = prevAlts !== null ? sigOf(prevAlts) : sigOf(refPrimeira);
               if (sigNow !== '<vazio>' && sigNow !== refSig) { confirmed = true; break; }
             }
           }
@@ -2215,7 +2228,7 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
           // estáveis por 2 leituras consecutivas e DIFERENTES das suas
           // referências posicionais (início do walk / página anterior).
           // Timeout NUNCA é aprovação: sem assentamento, nada é capturado.
-          const refAlts = prevAlts !== null ? prevAlts : walkStartAlts;
+          const refAlts = prevAlts !== null ? prevAlts : refPrimeira;
           let alts = await driver.readPageAlts();
           let sig = sigOf(alts);
           let settled = false;

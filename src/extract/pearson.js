@@ -112,7 +112,10 @@ function parseTocFromSummaryItems(items) {
   for (const it of items || []) {
     const id = String((it && it.id) || '');
     const m = id.match(/^summary-item-(\d+)$/);
-    const label = String((it && (it.aria || it.text)) || '').replace(/\s+/g, ' ').trim();
+    // Marcador de posição do leitor real ("Unidade 2: ..., seção atual") NÃO é
+    // parte do rótulo (descoberta real 2026-12-03) — removê-lo, senão a mesma
+    // entrada parece um rótulo diferente na desambiguação.
+    const label = String((it && (it.aria || it.text)) || '').replace(/\s+/g, ' ').replace(/,\s*se[çc][ãa]o atual\s*$/i, '').trim();
     if (!m || !label) continue;
     entries.push({ label, summaryItemIndex: parseInt(m[1], 10), active: !!(it && it.active), normalized: normalizeHeading(label) });
   }
@@ -245,7 +248,17 @@ function locateInToc(toc, expected = {}) {
     if (wantUni) {
       const byUnidade = toc.filter((t) => new RegExp('^unidade\\s+' + num + '\\b', 'i').test(t.label));
       if (byUnidade.length === 1) return { found: true, entry: byUnidade[0], reason: 'unidade-numerica' };
-      if (byUnidade.length > 1) return ambiguous('unidade-duplicada-no-sumario', byUnidade.length);
+      if (byUnidade.length > 1) {
+        // Sumário real do Beta (descoberta 2026-12-03, item clicado): unidades
+        // divididas em partes repetem o RÓTULO IDÊNTICO com destinos distintos
+        // ("Unidade 2" → p.29 e p.41). Rótulos idênticos = mesma unidade →
+        // começa na PRIMEIRA parte (o walk segue página a página; a fronteira
+        // de nível igual já ignora os repetidos). Rótulos DIFERENTES continuam
+        // ambíguos (fail-closed).
+        const mesma = byUnidade.every((t) => t.normalized === byUnidade[0].normalized);
+        if (mesma) return { found: true, entry: byUnidade[0], reason: 'unidade-dividida-no-sumario inicio=primeira (partes=' + byUnidade.length + ')' };
+        return ambiguous('unidade-duplicada-no-sumario', byUnidade.length);
+      }
     }
   }
   if (chapterLabel) {
