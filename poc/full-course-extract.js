@@ -178,7 +178,7 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
       const expected = discovery.parseExpectedFromResource({ text: r.text, url: r.url });
       // Aprendizado: se uma sessão anterior ensinou que o Clássico funciona
       // para este tipo de leitor, tenta ele antes do Beta.
-      const opts = { observeTimeoutMs: 5000, waitTimeoutMs: 8000 };
+      const opts = { observeTimeoutMs: 5000, waitTimeoutMs: 8000, pageWaitMs: 6000 };
       if (Object.values((state && state.preferencias) || {}).includes('classic')) opts.preferred = 'classic';
       // Frente 4: somente em bvirtual, seguir tela de escolha/prompt Beta
       // condicionalmente; sem confirmação, falha honesta sem arquivo.
