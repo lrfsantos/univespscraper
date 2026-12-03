@@ -81,5 +81,14 @@ Mocks da suíte pearson-production corrigidos (2 artefatos): `readPageAlts` agor
 
 ## 10. Validação em leitor real (autorizada pelo responsável — login automatizado via `login.env`, 2026-12-03)
 
-Execuções reais do curso ADM270 (id 19942) com `poc/full-course-extract.js`. Resultados e comparação old-vs-new registrados quando da conclusão (seção a complementar).
+Execuções reais do curso ADM270 (id 19942) com `poc/full-course-extract.js`. Diagnóstico em 7 sondas reais (`audit-temp/F8_diag_real*.js`) — achados:
+
+1. **Os livros-texto da ADM270 são bvirtual, não Pearson** (`plataforma.bvirtual.com.br/Leitor/Experimente`) — mas a tela de seleção é a MESMA automatizada pela F7/F8 (`#pdf-novo`/`#pdf`, sumário `summary-item-N`).
+2. **O re-goto destrutivo** (`extractBook` fazia `goto(launchUrl)` com o leitor já aberto pelo clique) matava o estado do leitor — corrigido com `opts.jaAberto: true` no `electron/flow.js` e no poc (commit `bb27ffc`).
+3. **O sumário real do Beta divide unidades em PARTES**: rótulos IDÊNTICOS com destinos distintos, medidos por clique ("Unidade 2" → p.29 e p.41; "Unidade 3" → p.67 e p.79). O item atual carrega o sufixo `", seção atual"` na aria. `locateInToc` classificava como `unidade-duplicada-no-sumario (ambiguo:2)` → **0 livros extraídos**. Corrigido (`f29a94f`): rótulos idênticos = mesma unidade → primeira parte; rótulos diferentes segue ambíguo (fail-closed); sufixo de posição removido do rótulo.
+4. **Ramo sem fronteira navegável (última unidade)**: o walk parte da própria página de pouso — a referência de diferença da 1ª página passou a ser o conteúdo PRÉ-salto (`3668cc1`); o ramo com fronteira confirmada mantém a regra aprovada (walkStart = página da fronteira; F8-4 fail-closed preservado).
+
+**Resultado end-to-end no leitor real** (sonda v8, recurso 263486 "Leia a Unidade 2"): **status=integral, 83.893 chars, 38 páginas (29–66), fronteira p.67 navegada e confirmada, sequência completa, 0 warnings** — de 0 chars antes dos fixes. Attempts reais: `selecionar-beta → diálogo página-atual → sumário 22 entradas → unidade-dividida inicio=primeira (partes=2) → fronteira=67 navegacao-confirmada → fim-do-capitulo`.
+
+Bateria pós-fix: **42 suítes, 602 casos, 0 falhas** (`audit-temp/npmtest_posfix2.log`). Corrida completa do curso (57 recursos) em andamento — números finais a complementar.
 
