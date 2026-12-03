@@ -227,15 +227,31 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
         });
         clsLeitor = avaliacao.classificacao;
         const decisaoLeitor = decidirExtracaoLeitor({ classificacao: clsLeitor, leituraOk: leituraEvidentiasOk });
-        if (!decisaoLeitor.extrair) {
+        // F8: o leitor Pearson Beta/Clássico roda DENTRO da janela institucional
+        // (sem host externo) — o classificador de hosts externos nunca o alcança
+        // ("inconclusivo"). Nesse caso a decisão passa ao extractBook (produção),
+        // que falha fechado por si só; bloqueios de leitores EXTERNOS (seleção,
+        // iframe, autorização) permanecem.
+        const leitorInstitucional = avaliacao.hostExterno == null;
+        if (!decisaoLeitor.extrair && !leitorInstitucional) {
           out.status = 'inaccessible';
           out.detail = `formato=${(clsLeitor && clsLeitor.leitor) || 'unknown'} falha=${decisaoLeitor.bloqueio}`;
           out.chars = 0; out.file = null;
           bloqueado = true;
+        } else if (leitorInstitucional) {
+          // O leitor carrega após o redirecionamento LTI — esperar a tela de
+          // seleção/leitor existir antes de extrair (tentativa honesta, sem inventar).
+          const dl = Date.now() + 30000;
+          while (Date.now() < dl) {
+            const tem = await win.evaluate(() => !!(document.getElementById('pdf-novo') || document.getElementById('pdf'))).catch(() => false);
+            if (tem) break;
+            await win.waitForTimeout(1500);
+          }
         }
       }
       if (!bloqueado) {
-        const res = await withTimeout(books.extractBook({ app, win, launchUrl: r.url, expected, opts }), 30000, 'book');
+        // 300s: o walk F8 (assentamento por página) precisa de mais que 30s.
+        const res = await withTimeout(books.extractBook({ app, win, launchUrl: r.url, expected, opts }), 300000, 'book');
         const text = String(res && (res.text || '') || '');
         out.chars = text.length;
         out.status = res && res.status === 'integral' ? 'integral' : 'partial';
