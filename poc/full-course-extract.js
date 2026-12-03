@@ -254,6 +254,13 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
         // jaAberto: a janela foi aberta pelo clique e JÁ contém o recurso —
         // re-goto destruiria o estado do leitor (achado do diagnóstico real v4).
         const res = await withTimeout(books.extractBook({ app, win, launchUrl: r.url, expected, opts: { ...opts, jaAberto: true } }), 300000, 'book');
+        // Diagnóstico: attempts sanitizados em TODA falha de livro (sem isso,
+        // corridas completas não deixam rastro do walk — achado run3/run4).
+        if (!res || res.status === 'inaccessible' || res.status === 'failed' || !(res.text || '').trim()) {
+          const sanA = (res.attempts || []).map(String)
+            .filter((x) => !/(code=|token|senha|password|wantsurl|login_hint)/i.test(x));
+          log(`    attempts id=${r.id} ` + sanA.join(' | '));
+        }
         const text = String(res && (res.text || '') || '');
         out.chars = text.length;
         out.status = res && res.status === 'integral' ? 'integral' : 'partial';
