@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-03T12:32:51.174Z",
+  "date": "2026-12-03T14:36:07.571Z",
   "summary": {
-    "total": 26,
-    "passed": 26,
+    "total": 28,
+    "passed": 28,
     "failed": 0
   },
   "results": [
@@ -74,7 +74,7 @@
     },
     {
       "id": "P12",
-      "title": "TOC duplicado -> ambiguo, sem escolha arbitraria",
+      "title": "TOC mesmo numero, rotulos diferentes -> ambiguo, sem escolha arbitraria",
       "status": "PASS",
       "detail": "failureType=pearson-falhou-locate ambiguo=true"
     },
@@ -161,6 +161,18 @@
       "title": "Primeira pagina com conteudo realmente atualizado -> aceita",
       "status": "PASS",
       "detail": "status=integral pages=5"
+    },
+    {
+      "id": "P27",
+      "title": "Unidade dividida (rotulos identicos + secao atual) -> primeira parte",
+      "status": "PASS",
+      "detail": "loc=localizar=unidade-dividida-no-sumario inicio=primeira (partes=2) start=29 status=partial"
+    },
+    {
+      "id": "P28",
+      "title": "Sufixo \"seção atual\" na aria não impede; 1ª página usa referência pré-salto",
+      "status": "PASS",
+      "detail": "loc=localizar=unidade-numerica start=41 pages=1 stoppedBy=sem-fronteira"
     }
   ]
 }

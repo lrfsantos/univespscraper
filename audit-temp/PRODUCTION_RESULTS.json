@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-03T12:30:09.782Z",
+  "ts": "2026-12-03T14:33:28.553Z",
   "results": [
     {
       "id": "S-ncx",
@@ -11,13 +11,13 @@
       "id": "S-nav3",
       "title": "EPUB 3 (nav.xhtml): só toc, hierarquia, fragmento removido, landmarks ignorados",
       "status": "PASS",
-      "detail": "nav=[{\"l\":\"Capítulo 1\",\"d\":0,\"h\":\"<TEMP>\\\\epubp-DUFs14\\\\Text\\\\ch01.xhtml\"},{\"l\":\"1.1 Subcapítulo\",\"d\":1,\"h\":\"<TEMP>\\\\epubp-DUFs14\\\\Text\\\\ch01.xhtml\"},{\"l\":\"Capítulo 2\",\"d\":0,\"h\":\"<TEMP>\\\\epubp-DUFs14\\\\Text\\\\ch02.xhtml\"}]"
+      "detail": "nav=[{\"l\":\"Capítulo 1\",\"d\":0,\"h\":\"<TEMP>\\\\epubp-iU4ig5\\\\Text\\\\ch01.xhtml\"},{\"l\":\"1.1 Subcapítulo\",\"d\":1,\"h\":\"<TEMP>\\\\epubp-iU4ig5\\\\Text\\\\ch01.xhtml\"},{\"l\":\"Capítulo 2\",\"d\":0,\"h\":\"<TEMP>\\\\epubp-iU4ig5\\\\Text\\\\ch02.xhtml\"}]"
     },
     {
       "id": "S-sub",
       "title": "Caminhos relativos em subdiretórios resolvidos corretamente",
       "status": "PASS",
-      "detail": "nav0.href=<TEMP>\\epubp-r0dIqT\\chapters\\part1\\c01.xhtml"
+      "detail": "nav0.href=<TEMP>\\epubp-1nkMKB\\chapters\\part1\\c01.xhtml"
     },
     {
       "id": "S-bad",

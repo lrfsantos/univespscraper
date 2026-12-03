@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-03T12:32:04.110Z",
+  "ts": "2026-12-03T14:35:20.607Z",
   "results": [
     {
       "id": "B-1",
@@ -62,6 +62,12 @@
       "detail": ""
     },
     {
+      "id": "B-12",
+      "title": "5: not_found com conteúdo → corpo preservado com rótulo de capítulo não confirmado",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
       "id": "B-11",
       "title": "5: popups do leitor fechados ao terminar; janela principal/preexistente preservada",
       "status": "PASS",
@@ -69,8 +75,8 @@
     }
   ],
   "summary": {
-    "total": 11,
-    "passed": 11,
+    "total": 12,
+    "passed": 12,
     "failed": 0
   }
 }
