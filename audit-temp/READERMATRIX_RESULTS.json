@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-03T00:16:41.844Z",
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "matrix": [
+    {
+      "tipo": "pearson-classic",
+      "classe": "extraível",
+      "motivos": [],
+      "origemEvidencia": "fixture-sintetica",
+      "paginas": 3,
+      "comTexto": 3,
+      "semTexto": 0,
+      "chars": 410,
+      "inicio": 1,
+      "fim": 3,
+      "inicioEsperado": 1,
+      "fimEsperado": 3,
+      "lacunas": null,
+      "evidencia": "[DOC Text/ch01a.xhtml]\nCapítulo 1 — O empreendedor"
+    },
+    {
+      "tipo": "pearson-beta",
+      "classe": "parcialmente extraível",
+      "motivos": [
+        "paginas-sem-texto=2",
+        "lacunas=2,3"
+      ],
+      "origemEvidencia": "fixture-sintetica",
+      "paginas": 3,
+      "comTexto": 1,
+      "semTexto": 2,
+      "chars": 50,
+      "inicio": 1,
+      "fim": 1,
+      "inicioEsperado": 1,
+      "fimEsperado": 3,
+      "lacunas": "lacunas=2,3",
+      "evidencia": "[DOC Text/ch01a.xhtml]\nCapítulo 1 — O empreendedor"
+    },
+    {
+      "tipo": "minhabiblioteca",
+      "classe": "não extraível",
+      "motivos": [
+        "nenhuma-pagina-com-texto"
+      ],
+      "origemEvidencia": "fixture-sintetica",
+      "paginas": 3,
+      "comTexto": 0,
+      "semTexto": 3,
+      "chars": 0,
+      "inicio": null,
+      "fim": null,
+      "inicioEsperado": 1,
+      "fimEsperado": 3,
+      "lacunas": null,
+      "evidencia": null
+    }
+  ],
+  "results": [
+    {
+      "id": "M1",
+      "title": "Pearson clássico com 3 páginas legíveis = extraível",
+      "status": "PASS"
+    },
+    {
+      "id": "M2",
+      "title": "Pearson Beta com páginas vazias = parcialmente extraível",
+      "status": "PASS"
+    },
+    {
+      "id": "M3",
+      "title": "Minha Biblioteca sem texto consultável = não extraível nas condições testadas",
+      "status": "PASS"
+    },
+    {
+      "id": "M4",
+      "title": "cobertura aquém do intervalo esperado = parcial",
+      "status": "PASS"
+    },
+    {
+      "id": "M5",
+      "title": "ids duplicados = parcial, nunca integral",
+      "status": "PASS"
+    },
+    {
+      "id": "M5b",
+      "title": "ordem de captura quebrada (campo ordem) = parcial",
+      "status": "PASS"
+    },
+    {
+      "id": "M6",
+      "title": "repetibilidade: IDs de captura distintos e conteúdo igual",
+      "status": "PASS"
+    },
+    {
+      "id": "M7",
+      "title": "repetibilidade divergente = instável (sinalizado)",
+      "status": "PASS"
+    },
+    {
+      "id": "M8",
+      "title": "evidência é trecho curto, não conteúdo integral",
+      "status": "PASS"
+    },
+    {
+      "id": "M9",
+      "title": "lacuna interna (páginas 1 e 3, falta 2) = parcial, nunca extraível",
+      "status": "PASS"
+    },
+    {
+      "id": "M10",
+      "title": "ordem avaliada pela paginação impressa, não por ID interno",
+      "status": "PASS"
+    },
+    {
+      "id": "M11",
+      "title": "repetibilidade exige mesma quantidade, paginação e texto",
+      "status": "PASS"
+    },
+    {
+      "id": "M12",
+      "title": "origem da evidência é sempre fixture sintética nesta etapa",
+      "status": "PASS"
+    },
+    {
+      "id": "M13",
+      "title": "3 páginas consecutivas sem intervalo esperado = parcial (não extraível integral)",
+      "status": "PASS"
+    },
+    {
+      "id": "M14",
+      "title": "uma única página sem intervalo esperado = parcial",
+      "status": "PASS"
+    },
+    {
+      "id": "M15",
+      "title": "intervalo completo explicitamente informado = extraível",
+      "status": "PASS"
+    },
+    {
+      "id": "M16",
+      "title": "apenas um limite informado = parcial, sem afirmar cobertura completa",
+      "status": "PASS"
+    },
+    {
+      "id": "M17",
+      "title": "fixture não pode se declarar teste autenticado",
+      "status": "PASS"
+    },
+    {
+      "id": "M18",
+      "title": "intervalo invertido (inicio > fim) = parcial com motivo explícito",
+      "status": "PASS"
+    },
+    {
+      "id": "M19",
+      "title": "intervalo gigantesco nao trava (limite de 5000 paginas)",
+      "status": "PASS"
+    },
+    {
+      "id": "M20",
+      "title": "inteiro acima de MAX_SAFE_INTEGER e rejeitado",
+      "status": "PASS"
+    },
+    {
+      "id": "M21",
+      "title": "esperado: null e tratado de forma controlada",
+      "status": "PASS"
+    },
+    {
+      "id": "M22",
+      "title": "paginação zero/negativa nao resulta em classificação integral",
+      "status": "PASS"
+    },
+    {
+      "id": "M23",
+      "title": "captura reutilizada, sem ID ou com mesmo ID nunca prova repetibilidade",
+      "status": "PASS"
+    },
+    {
+      "id": "M24",
+      "title": "motivo explicito quando independência nao e comprovada",
+      "status": "PASS"
+    }
+  ]
+}

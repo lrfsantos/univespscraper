@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-03T00:16:41.727Z",
+  "summary": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "B1",
+      "title": "tela de escolha detectada por conteudo (PT e EN)",
+      "status": "PASS"
+    },
+    {
+      "id": "B2",
+      "title": "prompt beta detectado por conteudo",
+      "status": "PASS"
+    },
+    {
+      "id": "B3",
+      "title": "leitor normal nao dispara acao condicional",
+      "status": "PASS"
+    },
+    {
+      "id": "B4",
+      "title": "acao condicional: PDF na tela de escolha, classico no prompt beta",
+      "status": "PASS"
+    },
+    {
+      "id": "B5",
+      "title": "pageids de referencia 22,134,199,217,107 extraidos",
+      "status": "PASS"
+    },
+    {
+      "id": "B6",
+      "title": "navegacao confirmada por mudanca de URL",
+      "status": "PASS"
+    },
+    {
+      "id": "B7",
+      "title": "sem mudanca e sem saida da tela = navegacao-nao-confirmada",
+      "status": "PASS"
+    },
+    {
+      "id": "B8",
+      "title": "integracao: tela de escolha -> clique PDF -> URL final com pageid",
+      "status": "PASS"
+    },
+    {
+      "id": "B9",
+      "title": "integracao: prompt beta -> leitor classico, sem sequencia fixa",
+      "status": "PASS"
+    },
+    {
+      "id": "B10",
+      "title": "integracao: nenhuma tela -> nenhum clique",
+      "status": "PASS"
+    },
+    {
+      "id": "B11",
+      "title": "integracao: alvo de clique ausente = inaccessible",
+      "status": "PASS"
+    },
+    {
+      "id": "B12",
+      "title": "integracao: clique sem navegacao confirmada = inaccessible",
+      "status": "PASS"
+    },
+    {
+      "id": "B13",
+      "title": "cinco pageids preservados nos tres formatos de URL",
+      "status": "PASS"
+    },
+    {
+      "id": "B14",
+      "title": "leitura do DOM falha = inconclusiva, nunca confirmacao",
+      "status": "PASS"
+    },
+    {
+      "id": "B15",
+      "title": "URL de erro/autenticacao nao confirma navegacao",
+      "status": "PASS"
+    },
+    {
+      "id": "B16",
+      "title": "leitor ja aberto: extractBook nao faz goto inicial nem relaunch",
+      "status": "PASS"
+    },
+    {
+      "id": "B17",
+      "title": "URL final vazia e destino generico sem evidencia de leitor rejeitados",
+      "status": "PASS"
+    },
+    {
+      "id": "B18",
+      "title": "leitor sem mudanca de URL e confirmado pela evidencia estrutural",
+      "status": "PASS"
+    },
+    {
+      "id": "B19",
+      "title": "integracao real: formato unknown com jaAberto nao executa goto nem relaunch",
+      "status": "PASS"
+    }
+  ]
+}

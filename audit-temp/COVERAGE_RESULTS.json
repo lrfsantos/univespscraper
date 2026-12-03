@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-03T00:17:45.086Z",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "C1",
+      "title": "folha de titulo com sinais e sem corpo = capa",
+      "status": "PASS"
+    },
+    {
+      "id": "C2",
+      "title": "texto curto legítimo com paragrafo de corpo NAO e capa",
+      "status": "PASS"
+    },
+    {
+      "id": "C3",
+      "title": "so titulo curto sem sinais NAO e capa",
+      "status": "PASS"
+    },
+    {
+      "id": "C4",
+      "title": "capa com paragrafo longo depois NAO e capa",
+      "status": "PASS"
+    },
+    {
+      "id": "C5",
+      "title": "intervalo impresso extraido do titulo",
+      "status": "PASS"
+    },
+    {
+      "id": "C6",
+      "title": "titulo sem intervalo retorna null",
+      "status": "PASS"
+    },
+    {
+      "id": "C7",
+      "title": "somente capa pede avanco e permanece partial",
+      "status": "PASS"
+    },
+    {
+      "id": "C8",
+      "title": "CIN200 com calibracao 248 e ultima 248 = coberto",
+      "status": "PASS"
+    },
+    {
+      "id": "C9",
+      "title": "sem calibracao, intervalo declarado 250 e ultima 248 = incompleto",
+      "status": "PASS"
+    },
+    {
+      "id": "C10",
+      "title": "sem intervalo declarado nao presume erro",
+      "status": "PASS"
+    },
+    {
+      "id": "C11",
+      "title": "ultima pagina desconhecida = inconclusivo, nunca integral",
+      "status": "PASS"
+    },
+    {
+      "id": "C12",
+      "title": "calibracao local CIN200 = 248 (nao exigir 249-250)",
+      "status": "PASS"
+    },
+    {
+      "id": "C13",
+      "title": "avanco real: capa -> capitulo com conteudo",
+      "status": "PASS"
+    },
+    {
+      "id": "C14",
+      "title": "avanco sem conteudo ate o limite: falha honesta",
+      "status": "PASS"
+    },
+    {
+      "id": "C15",
+      "title": "ultima pagina fisica sem numero = inconclusivo, nao coberto",
+      "status": "PASS"
+    },
+    {
+      "id": "C16",
+      "title": "heuristica de capa nao dispara com termo editorial dentro do corpo",
+      "status": "PASS"
+    },
+    {
+      "id": "C17",
+      "title": "texto curto legitimo com \"universidade\" nao e capa",
+      "status": "PASS"
+    },
+    {
+      "id": "C18",
+      "title": "texto curto legitimo com \"editora\" nao e capa",
+      "status": "PASS"
+    },
+    {
+      "id": "C19",
+      "title": "sumario/indice que E conteudo solicitado nao e descartado",
+      "status": "PASS"
+    },
+    {
+      "id": "C20",
+      "title": "folha de titulo verdadeira (2 sinais) continua sendo capa",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-03T00:17:56.859Z",
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "F1",
+      "title": "Overlay fecha apos 1a navegacao: adaptador reabre o sumario e confirma fronteira",
+      "status": "PASS",
+      "detail": "openerClicks=1 confirmada=true janela=true"
+    },
+    {
+      "id": "F2",
+      "title": "1o acesso da fronteira falha: recuperacao unica reabre e confirma",
+      "status": "PASS",
+      "detail": "openerClicks=2 boundaryClicks=1 confirmada=true"
+    },
+    {
+      "id": "F3",
+      "title": "2o clique funciona: navegacao confirmada (fronteira=45 confirmada)",
+      "status": "PASS",
+      "detail": "boundaryClicks=1 confirmada=true"
+    },
+    {
+      "id": "F4",
+      "title": "2o acesso tambem falha: fronteira-nao-navegavel; janela vem do AVA",
+      "status": "PASS",
+      "detail": "attempts=[\"pagina-lida\",\"tela-selecao=selecao-ids-reais\",\"formato=pdf\",\"leitor-preferido=beta\",\"selecionar-beta=id:pdf-novo\",\"dialogo-continuar=sem-dialogo\",\"sumario-entradas=2\",\"localizar=unidade-numerica\",\"navegar-sumario=ok\",\"pagina-inicial=1\",\"fronteira-1a-tentativa-falhou motivo=clique-falhou\",\"fronteira-nao-navegavel motivo=clique-falhou\",\"janela-intervalo-ava=1..5\",\"pagina-nao-confirmada-solicitada=1\",\"paginas-extraidas=0 sem-texto=0 parada=pagina-nao-confirmada\",\"camada=unknown status=partial parada=pagina-nao-confirmada sequencia=ausentes=5,duplicadas=false fronteira=nao-alcancada\",\"retorno-tela-selecao=nao\",\"fallback-unico=classic motivo=extract-fail-falhou-no-beta\",\"selecionar-classic=nao\",\"pearson-sem-extracao-causa=select\"]"
+    },
+    {
+      "id": "F4b",
+      "title": "Sem AVA range e sem fronteira: sem-fronteira, nunca integral",
+      "status": "PASS",
+      "detail": "parada=paginas-extraidas=0 sem-texto=0 parada=sem-fronteira"
+    },
+    {
+      "id": "F5",
+      "title": "Clique sem navegacao (input/URL imutaveis): timeout e fronteira-nao-navegavel",
+      "status": "PASS",
+      "detail": "attempts=[\"pagina-lida\",\"tela-selecao=selecao-ids-reais\",\"formato=pdf\",\"leitor-preferido=beta\",\"selecionar-beta=id:pdf-novo\",\"dialogo-continuar=sem-dialogo\",\"sumario-entradas=2\",\"localizar=unidade-numerica\",\"navegar-sumario=ok\",\"pagina-inicial=1\",\"fronteira-1a-tentativa-falhou motivo=timeout-sem-mudanca\",\"fronteira-nao-navegavel motivo=timeout-sem-mudanca\",\"janela-intervalo-ava=1..5\",\"pagina-nao-confirmada-solicitada=1\",\"paginas-extraidas=0 sem-texto=0 parada=pagina-nao-confirmada\",\"camada=unknown status=partial parada=pagina-nao-confirmada sequencia=ausentes=5,duplicadas=false fronteira=nao-alcancada\",\"retorno-tela-selecao=nao\",\"fallback-unico=classic motivo=extract-fail-falhou-no-beta\",\"selecionar-classic=nao\",\"pearson-sem-extracao-causa=select\"]"
+    },
+    {
+      "id": "F6",
+      "title": "Reabertura impossivel: pagina stale nunca vira endPage (bug original)",
+      "status": "PASS",
+      "detail": "attempts=[\"pagina-lida\",\"tela-selecao=selecao-ids-reais\",\"formato=pdf\",\"leitor-preferido=beta\",\"selecionar-beta=id:pdf-novo\",\"dialogo-continuar=sem-dialogo\",\"sumario-entradas=2\",\"localizar=unidade-numerica\",\"navegar-sumario=ok\",\"pagina-inicial=1\",\"sumario-motivo=sem-sumario-beta\",\"fronteira-1a-tentativa-falhou motivo=clique-falhou\",\"sumario-motivo=sem-sumario-beta\",\"fronteira-nao-navegavel motivo=clique-falhou\",\"janela-intervalo-ava=1..5\",\"pagina-nao-confirmada-solicitada=1\",\"paginas-extraidas=0 sem-texto=0 parada=pagina-nao-confirmada\",\"camada=unknown status=partial parada=pagina-nao-confirmada sequencia=ausentes=5,duplicadas=false fronteira=nao-alcancada\",\"retorno-tela-selecao=nao\",\"fallback-unico=classic motivo=extract-fail-falhou-no-beta\",\"selecionar-classic=nao\",\"pearson-sem-extracao-causa=select\"]"
+    },
+    {
+      "id": "F6b",
+      "title": "Bug original sem AVA range: endPage nulo (nunca stale), fail-closed",
+      "status": "PASS",
+      "detail": "parada=paginas-extraidas=0 sem-texto=0 parada=sem-fronteira"
+    },
+    {
+      "id": "F7",
+      "title": "Fronteira confirmada: janela [1,6) derivada do AVA; walk fail-closed (0 paginas)",
+      "status": "PASS",
+      "detail": "confirmada=true janela=true walk=paginas-extraidas=0 sem-texto=0 parada=pagina-nao-confirmada"
+    }
+  ]
+}

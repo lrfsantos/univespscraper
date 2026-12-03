@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-03T00:16:41.788Z",
+  "summary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "RC1",
+      "title": "subdominios conhecidos reconhecidos (http e https)",
+      "status": "PASS"
+    },
+    {
+      "id": "RC2",
+      "title": "dominio desconhecido nao e confundido com falta de autorizacao",
+      "status": "PASS"
+    },
+    {
+      "id": "RC3",
+      "title": "leitor conhecido com not-authorized = sem-autorizacao",
+      "status": "PASS"
+    },
+    {
+      "id": "RC4",
+      "title": "leitor conhecido com sessao expirada = sem-autorizacao",
+      "status": "PASS"
+    },
+    {
+      "id": "RC5",
+      "title": "selecao exigida = reader-selection-required",
+      "status": "PASS"
+    },
+    {
+      "id": "RC6",
+      "title": "sem frames = iframe-inacessivel",
+      "status": "PASS"
+    },
+    {
+      "id": "RC7",
+      "title": "frames sem conteudo consultavel = motivo especifico",
+      "status": "PASS"
+    },
+    {
+      "id": "RC8",
+      "title": "frame pageid reconhecido = formato pageid e autorizacao de gravar",
+      "status": "PASS"
+    },
+    {
+      "id": "RC9",
+      "title": "frame bvirtual PDF reconhecido = bvpdf",
+      "status": "PASS"
+    },
+    {
+      "id": "RC10",
+      "title": "nenhum motivo = nenhum arquivo gravado",
+      "status": "PASS"
+    },
+    {
+      "id": "RC11",
+      "title": "VitalSource com /pages/{id}/content nao vira pageid",
+      "status": "PASS"
+    },
+    {
+      "id": "RC12",
+      "title": "hostname VitalSource sozinho nao e reader-auth",
+      "status": "PASS"
+    },
+    {
+      "id": "RC13",
+      "title": "evilunivesp.br nao e dominio institucional",
+      "status": "PASS"
+    },
+    {
+      "id": "RC14",
+      "title": "falha de leitura de evidencias e inconclusiva, nao sem-autorizacao",
+      "status": "PASS"
+    },
+    {
+      "id": "RC15",
+      "title": "autorizacao negada no DOM de dominio conhecido e detectada",
+      "status": "PASS"
+    },
+    {
+      "id": "RC16",
+      "title": "integracao: extrator inaccessible nao cria Markdown",
+      "status": "PASS"
+    },
+    {
+      "id": "RC17",
+      "title": "integracao: leitor com motivo nao persiste mesmo com texto",
+      "status": "PASS"
+    },
+    {
+      "id": "RC18",
+      "title": "DOM inacessivel: nao chama extractBook",
+      "status": "PASS"
+    },
+    {
+      "id": "RC19",
+      "title": "frames inacessiveis: nao chama extractBook",
+      "status": "PASS"
+    },
+    {
+      "id": "RC20",
+      "title": "reader-selection-required: nao chama extractBook",
+      "status": "PASS"
+    },
+    {
+      "id": "RC21",
+      "title": "sem-autorizacao: nao chama extractBook",
+      "status": "PASS"
+    },
+    {
+      "id": "RC22",
+      "title": "leitor classificado sem motivo: extrai normalmente",
+      "status": "PASS"
+    },
+    {
+      "id": "RC23",
+      "title": "iframe VitalSource com not-authorized somente no frame bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "RC24",
+      "title": "selecao pendente somente no iframe bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "RC25",
+      "title": "host vazio/ilegivel gera inconclusivo e bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "RC27",
+      "title": "frame relevante ilegivel gera inconclusivo e bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "RC26",
+      "title": "iframe VitalSource valido em pagina institucional continua extraindo",
+      "status": "PASS"
+    }
+  ]
+}

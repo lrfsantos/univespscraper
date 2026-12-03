@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-03T00:17:45.021Z",
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "G1",
+      "title": "status 404 bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "G2",
+      "title": "status 500 bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "G3",
+      "title": "content-type text/html bloqueia mesmo com status 200",
+      "status": "PASS"
+    },
+    {
+      "id": "G4",
+      "title": "assinatura invalida bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "G5",
+      "title": "buffer vazio bloqueia",
+      "status": "PASS"
+    },
+    {
+      "id": "G6",
+      "title": "PDF valido com application/pdf aceito",
+      "status": "PASS"
+    },
+    {
+      "id": "G7",
+      "title": "PDF valido com octet-stream aceito",
+      "status": "PASS"
+    },
+    {
+      "id": "G8",
+      "title": "PDF valido SEM content-type aceito como fallback documentado",
+      "status": "PASS"
+    },
+    {
+      "id": "G12",
+      "title": "text/plain com nome .pdf rejeitado (MIME puro)",
+      "status": "PASS"
+    },
+    {
+      "id": "G13",
+      "title": "application/notpdf rejeitado",
+      "status": "PASS"
+    },
+    {
+      "id": "G14",
+      "title": "application/pdfx rejeitado",
+      "status": "PASS"
+    },
+    {
+      "id": "G15",
+      "title": "status ausente e explicito: status-ausente",
+      "status": "PASS"
+    },
+    {
+      "id": "G16",
+      "title": "status invalido (199, 300, NaN, string) rejeitado",
+      "status": "PASS"
+    },
+    {
+      "id": "G9",
+      "title": "extrator: HTTP 404 nao grava arquivo e registra status/motivo",
+      "status": "PASS"
+    },
+    {
+      "id": "G10",
+      "title": "extrator: HTML 200 nao vira conteudo PDF",
+      "status": "PASS"
+    },
+    {
+      "id": "G11",
+      "title": "extrator: PDF valido e preservado em disco",
+      "status": "PASS"
+    }
+  ]
+}

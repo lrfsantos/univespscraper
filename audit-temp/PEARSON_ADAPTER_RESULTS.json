@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-22T17:15:57.733Z",
+  "date": "2026-12-03T00:17:28.504Z",
   "summary": {
     "total": 5,
     "passed": 5,
@@ -22,7 +22,7 @@
       "id": "A3",
       "title": "Adaptador real (tryPearsonAutomation): fluxo Beta completo integral",
       "status": "PASS",
-      "detail": "status=integral failure=undefined pages=5 attempts=[\"pagina-lida\",\"tela-selecao=selecao-ids-reais\",\"formato=unknown\",\"leitor-preferido=beta\",\"selecionar-beta=id:pdf-novo\",\"dialogo-continuar=sem-dialogo\",\"sumario-entradas=2\",\"localizar=unidade-numerica\",\"navegar-sumario=ok\",\"pagina-inicial=3\",\"fronteira=8\",\"paginas-extraidas=5 sem-texto=0 parada=fim-do-capitulo\",\"camada=dom status=integral parada=fim-do-capitulo sequencia=ausentes=0,duplicadas=false fronteira=alcancada\"]"
+      "detail": "status=integral failure=undefined pages=5 attempts=[\"pagina-lida\",\"tela-selecao=selecao-ids-reais\",\"formato=unknown\",\"leitor-preferido=beta\",\"selecionar-beta=id:pdf-novo\",\"dialogo-continuar=sem-dialogo\",\"sumario-entradas=2\",\"localizar=unidade-numerica\",\"navegar-sumario=ok\",\"pagina-inicial=3\",\"fronteira=8 navegacao-confirmada\",\"paginas-extraidas=5 sem-texto=0 parada=fim-do-capitulo\",\"camada=dom status=integral parada=fim-do-capitulo sequencia=ausentes=0,duplicadas=false fronteira=alcancada\"]"
     },
     {
       "id": "A4",
@@ -34,7 +34,7 @@
       "id": "A5",
       "title": "Baseline real: fecha so o popup do Beta no fallback, preserva preexistentes",
       "status": "PASS",
-      "detail": "popupClosed=true popupCalls=13 outras=2 failure=pearson-falhou-select"
+      "detail": "popupClosed=true popupCalls=17 outras=2 failure=pearson-falhou-select"
     }
   ]
 }

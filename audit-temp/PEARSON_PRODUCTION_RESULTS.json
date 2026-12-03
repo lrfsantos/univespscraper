@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-22T17:15:57.668Z",
+  "date": "2026-12-03T00:17:28.419Z",
   "summary": {
     "total": 26,
     "passed": 26,
@@ -94,7 +94,7 @@
       "id": "P15",
       "title": "Input programatico sozinho nao confirma navegacao",
       "status": "PASS",
-      "detail": "failure=pearson-falhou-select attempts=pagina-nao-confirmada-solicitada=3 | paginas-extraidas=0 sem-texto=0 parada=pagina-nao-confirmada | camada=unknown status=partial parada=pagina-nao-confirmada sequencia=ausentes=37,duplicadas=false fronteira=nao-alcancada"
+      "detail": "failure=pearson-falhou-select attempts=pagina-nao-confirmada-solicitada=3"
     },
     {
       "id": "P16",
