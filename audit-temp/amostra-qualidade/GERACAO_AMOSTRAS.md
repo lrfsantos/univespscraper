@@ -46,3 +46,19 @@ as páginas 29-~41 contêm o fechamento editorial da Unidade 1 — a janela segu
 divisão do livro, não o rótulo do recurso no AVA. Os attempts completos por recurso
 estão nos logs das corridas (`audit-temp/diag8_out.txt`, `diag11_out.txt`) e nos
 RECORDS.json das corridas em `C:\Users\luiza\Documents\univesp-f8-run{9,11,12,13,14}`.
+
+## 4. ENCERRAMENTO (2026-12-03, final)
+
+F8 ENCERRADA com ACEITE FINAL do auditor: "F8 tecnicamente aprovada e a qualidade
+textual do Beta suficientemente validada para o escopo do projeto... As limitações
+remanescentes estão identificadas e classificadas honestamente; não justificam
+prolongar a frente nem exigir outra corrida. Pode encerrar."
+
+Todas as pendências resolvidas: duplicação S1/S2 (resolvida), partials S3/S5
+(verificados, conteúdo confinado à janela), janela S2 29-66 (justificada por
+evidências independentes — TOC do livro + pouso LTI), persistência vetoada
+(corrigida 136a356), flake de renderização (corrigida 4c37d3f), repetibilidade
+run12/run14 (confirmada). Bateria final: 42 suítes, 605 casos, 0 falhas.
+
+Após o aceite, os arquivos com conteúdo acadêmico foram removidos deste diretório
+conforme autorização (preservando os relatórios sanitizados e a rastreabilidade).

@@ -15,3 +15,10 @@ Confira o relatório EXTRACTION_REPORT.md e os documentos individuais de cada re
   páginas 126-127 (sequência íntegra, ausentes=0, duplicadas=false), parada na fronteira
   128 com tag `fronteira-ambigua-item-sem-numeracao` → fail-closed → partial honesto;
   nenhum texto de outra unidade incorporado.
+
+## ENCERRAMENTO FINAL (2026-12-03)
+
+F8 aprovada pelo auditor: qualidade textual do Beta validada; limitações de formatação
+(tabelas linearizadas, marcadores, capitalização visual) registradas como limitações
+conhecidas da conversão PDF→texto, não motivo de reabertura. Amostras com conteúdo
+acadêmico removidas após o aceite, conforme autorização.

@@ -143,3 +143,22 @@ Os dois arquivos vieram de uma corrida de produção ANTERIOR à F8 (15/11/2026,
 - **Flake de leitura de página** (run13 S3 "Em síntese" 0 chars): leitura 3ms pós-navegação, sem esperar render Moodle. Corrigido (`4c37d3f`): espera por texto não-vazio (até 6s).
 
 Runs de verificação: run10/12 (semanas 1-3), run13 (semanas 1-5), run14 (demonstração do fix da flake).
+
+## 14. ACEITE FINAL DA F8 (2026-12-03)
+
+Veredicto final do auditor: **"F8 tecnicamente aprovada e a qualidade textual do Beta
+suficientemente validada para o escopo do projeto"** — "As limitações remanescentes
+estão identificadas e classificadas honestamente; não justificam prolongar a frente
+nem exigir outra corrida. **Pode encerrar.**"
+
+Todas as pendências resolvidas e aprovadas: duplicação S1/S2 (resolvida — corrida de
+captura pré-F8), partials S3/S5 (verificados, conteúdo confinado à janela), janela S2
+29-66 (justificada por evidências independentes: sumário do livro + pouso do LTI),
+persistência vetoada (corrigida `136a356`), flake de renderização (corrigida
+`4c37d3f`), repetibilidade entre sessões (run12/run14 confirmada). Bateria final:
+42 suítes, 605 casos, 0 falhas (`audit-temp/npmtest_final2.log`).
+
+Após o aceite, os arquivos com conteúdo acadêmico foram removidos de
+`audit-temp/amostra-qualidade/` conforme autorização do auditor, preservando os
+relatórios sanitizados e a rastreabilidade. Commits de fechamento: `3364724`
+(reconciliação documental) e o commit de limpeza.
