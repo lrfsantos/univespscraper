@@ -1,0 +1,91 @@
+﻿diff --git a/poc/test-frente7-fronteira-m3.js b/poc/test-frente7-fronteira-m3.js
+index 4c0494d..8a96b71 100644
+--- a/poc/test-frente7-fronteira-m3.js
++++ b/poc/test-frente7-fronteira-m3.js
+@@ -9,13 +9,18 @@ const books = require('../src/extract/books');
+ // overlay do sum├írio DESAPARECE ap├│s a primeira navega├º├úo por sum├írio; n├úo h├í
+ // #ExibicaoAtual na UI atual. Mocks stateful reproduzem isso.
+ //
+-// NOTA (limita├º├úo declarada): o WALK de p├íginas tem a regra ┬º5 (1┬¬ p├ígina exige
+-// mudan├ºa real de assinatura) ΓÇö com o leitor j├í na p├ígina inicial da unidade, a
+-// navega├º├úo do alvo ├⌐ no-op e a 1┬¬ p├ígina do walk n├úo confirma (0 p├íginas,
+-// partial). Isso ├⌐ FORA do escopo autorizado desta corre├º├úo (justificativa
+-// enviada ao auditor) e N├âO ├⌐ mascarado aqui: os testes abaixo afirmam o
+-// comportamento da FRONTEIRA (marcadores, endPage, janela do AVA) e o
+-// fail-closed do walk (nunca inventa p├íginas).
++// NOTA (atualizada pela FRENTE 8): a limita├º├úo abaixo foi RESOLVIDA pela F8 ΓÇö
++// com a refer├¬ncia walkStartSig (conte├║do assentado NO IN├ìCIO DO WALK, p├│s-
++// navega├º├úo de fronteira), a 1┬¬ p├ígina do walk passa a ser provada por
++// mudan├ºa real (TXT(1) Γëá TXT(45) da fronteira) e o walk EXTRAI. Os testes
++// F1/F3/F7 foram atualizados para o comportamento novo (extra├º├úo correta);
++// o fail-closed da FRONTEIRA (F4/F4b/F5/F6/F6b ΓÇö stale nunca vira endPage)
++// permanece intacto.
++//
++// NOTA ORIGINAL (7.4): o WALK de p├íginas tinha a regra ┬º5 (1┬¬ p├ígina exige
++// mudan├ºa real de assinatura) ΓÇö com o leitor j├í na p├ígina inicial da unidade,
++// a navega├º├úo do alvo era no-op e a 1┬¬ p├ígina do walk n├úo confirmava (0
++// p├íginas, partial).
+ 
+ const OUT = path.join(__dirname, '..', 'audit-temp', 'FRENTE7_FRONTEIRA_RESULTS.json');
+ const results = [];
+@@ -245,11 +250,12 @@ const JANELA = 'janela-intervalo-ava=1..5';
+   // F1 ΓÇö Sum├írio fecha ap├│s a primeira navega├º├úo ΓåÆ adaptador REABRE e confirma.
+   {
+     const { r, dom } = await runFlow({}, RANGE, {});
+-    const good = r && r.ok === false && String(r.failureType || '').startsWith('pearson-falhou-')
++    const good = r && r.ok === true
+       && dom.state.openerClicks >= 1
+       && has(r.attempts, CONFIRMED)
+-      && has(r.attempts, JANELA);
+-    record({ id: 'F1', title: 'Overlay fecha apos 1a navegacao: adaptador reabre o sumario e confirma fronteira', status: ok(good), detail: `openerClicks=${dom.state.openerClicks} confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)}` });
++      && has(r.attempts, JANELA)
++      && hasIn(r.attempts, 'parada=fim-do-capitulo');
++    record({ id: 'F1', title: 'Overlay fecha apos 1a navegacao: adaptador reabre o sumario e confirma fronteira (F8: walk extrai)', status: ok(good), detail: `openerClicks=${dom.state.openerClicks} confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')}` });
+   }
+ 
+   // F2 ΓÇö Primeiro acesso/clique da fronteira falha ΓåÆ UMA tentativa de recupera├º├úo.
+@@ -270,8 +276,8 @@ const JANELA = 'janela-intervalo-ava=1..5';
+     const good = r && has(r.attempts, CONFIRMED)
+       && dom.state.boundaryClicks === 1
+       && dom.state.openerClicks === 2
+-      && hasIn(r.attempts, 'parada=pagina-nao-confirmada');
+-    record({ id: 'F3', title: '2o clique funciona: navegacao confirmada (fronteira=45 confirmada)', status: ok(good), detail: `boundaryClicks=${dom.state.boundaryClicks} confirmada=${has(r.attempts, CONFIRMED)}` });
++      && hasIn(r.attempts, 'parada=fim-do-capitulo');
++    record({ id: 'F3', title: '2o clique funciona: navegacao confirmada (fronteira=45 confirmada; F8: walk extrai)', status: ok(good), detail: `boundaryClicks=${dom.state.boundaryClicks} confirmada=${has(r.attempts, CONFIRMED)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')}` });
+   }
+ 
+   // F4 ΓÇö Segundo acesso tamb├⌐m falha ΓåÆ 'fronteira-nao-navegavel'; com pageRange
+@@ -327,15 +333,17 @@ const JANELA = 'janela-intervalo-ava=1..5';
+   }
+ 
+   // F7 ΓÇö Fronteira confirmada ΓåÆ janela [1,6) do AVA preservada na deriva├º├úo
+-  // (a janela ├⌐ computada de fronteira-confirmada + reqEnd; o walk ├⌐ limitado
+-  // pela regra ┬º5 da 1┬¬ p├ígina ΓÇö fora do escopo desta corre├º├úo, ver NOTA).
++  // (a janela ├⌐ computada de fronteira-confirmada + reqEnd; com a F8 o walk
++  // EXTRAI as 5 p├íginas com o texto correto de cada uma).
+   {
+     const { r } = await runFlow({}, RANGE, {});
+     const good = r && has(r.attempts, CONFIRMED)
+       && has(r.attempts, JANELA)
+-      && has(r.attempts, 'paginas-extraidas=0')
++      && hasIn(r.attempts, 'paginas-extraidas=5')
++      && hasIn(r.attempts, 'parada=fim-do-capitulo')
++      && r.text === [TXT(1), TXT(2), TXT(3), TXT(4), TXT(5)].join('\n\n')
+       && !has(r.attempts, 'fronteira=1 ');
+-    record({ id: 'F7', title: 'Fronteira confirmada: janela [1,6) derivada do AVA; walk fail-closed (0 paginas)', status: ok(good), detail: `confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')}` });
++    record({ id: 'F7', title: 'Fronteira confirmada: janela [1,6) derivada do AVA; walk extrai 5 paginas (F8)', status: ok(good), detail: `confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')} texto-ok=${r && r.text === [TXT(1), TXT(2), TXT(3), TXT(4), TXT(5)].join('\n\n')}` });
+   }
+ 
+   const fails = results.filter((x) => x.status !== 'PASS').length;
+diff --git a/scripts/test-all.js b/scripts/test-all.js
+index 28d76f3..8df7f2c 100644
+--- a/scripts/test-all.js
++++ b/scripts/test-all.js
+@@ -53,6 +53,7 @@ const suites = [
+   { name: 'poc/test-pdfflow-m3.js', out: 'PDFFLOW_RESULTS.json' },
+   { name: 'poc/test-integrity-m3.js', out: 'INTEGRITY_RESULTS.json' },
+   { name: 'poc/test-frente7-fronteira-m3.js', out: 'FRENTE7_FRONTEIRA_RESULTS.json' },
++  { name: 'poc/test-frente8-assentamento-m3.js', out: 'FRENTE8_ASSENTAMENTO_RESULTS.json' },
+ ];
+ 
+ let failed = 0;

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T01:57:44.376Z",
+  "date": "2026-12-03T12:32:51.174Z",
   "summary": {
     "total": 26,
     "passed": 26,
@@ -34,7 +34,7 @@
       "id": "P5",
       "title": "Beta pagina vazia -> partial",
       "status": "PASS",
-      "detail": "status=partial sem-texto=1"
+      "detail": "status=partial sem-texto=18"
     },
     {
       "id": "P6",

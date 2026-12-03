@@ -1,0 +1,125 @@
+﻿diff --git a/src/extract/books.js b/src/extract/books.js
+index e480fd8..cb14b5f 100644
+--- a/src/extract/books.js
++++ b/src/extract/books.js
+@@ -416,8 +416,10 @@ async function readEpubActiveDocument(app) {
+ }
+ 
+ // Navega para um cap├¡tulo via sum├írio acess├¡vel do leitor ("Acesse Cap├¡tulo N ...").
++// F8: sum├írio da COLE├ç├âO usa "Unidade N" (achado Frente 7 ΓÇö regex /cap├¡tulo N/i
++// n├úo casava); aceita ambos.
+ async function navigateEpubViaToc(app, chapter) {
+-  const capRe = new RegExp(`cap[i├¡]tulo\\s*${chapter}\\b`, 'i');
++  const capRe = new RegExp(`(?:cap[i├¡]tulo|unidade)\\s*${chapter}\\b`, 'i');
+   for (const w of allWindows(app)) {
+     try {
+       const ok = await w.evaluate((re) => {
+@@ -2054,10 +2056,10 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
+   const extractPearsonRange = async (reader, toc, entry) => {
+     // 8) Navega pelo SUM├üRIO at├⌐ o cap├¡tulo e descobre a fronteira final
+     //    (pr├│ximo item de MESMO n├¡vel estrutural). NUNCA "pr├│xima p├ígina".
+-    // ┬º5: assinatura do conte├║do ANTES de qualquer navega├º├úo (refer├¬ncia para
+-    // provar a PRIMEIRA p├ígina por mudan├ºa real, n├úo por conte├║do antigo).
+-    const beforeNavAlts = await driver.readPageAlts();
+-    const beforeFirstSig = (beforeNavAlts || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
++    // ┬º5/F8: a refer├¬ncia de conte├║do antigo para a 1┬¬ p├ígina ├⌐ capturada NO
++    // IN├ìCIO DO WALK (abaixo) ΓÇö ap├│s a navega├º├úo de fronteira, que ├⌐ o estado
++    // real de partida. A p├ígina da fronteira nunca pode ser capturada como
++    // conte├║do do cap├¡tulo (corrida constatada na expans├úo Beta).
+     const clickedTarget = await driver.clickTocEntry(reader, reader === 'beta' ? entry.summaryItemIndex : entry.dataPagina);
+     attempts.push('navegar-sumario=' + (clickedTarget ? 'ok' : 'nao'));
+     await driver.waitFor(2000);
+@@ -2148,6 +2150,24 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
+       if (endPage == null) stoppedBy = 'sem-fronteira';
+       const lastPage = endPage != null ? Math.min(endPage - 1, startPage + maxPages - 1) : (startPage + maxPages - 1);
+       if (reader === 'beta') {
++        // F8: assenta o conte├║do AP├ôS a navega├º├úo de fronteira antes de us├í-lo
++        // como refer├¬ncia de stale (o walk parte da p├ígina da fronteira; conte├║do
++        // em transi├º├úo n├úo serve de refer├¬ncia). Estabilidade por ΓëÑ2 leituras
++        // ap├│s ΓëÑ3 polls (~1,2s) elimina o lag de render da fronteira. A p├ígina
++        // f├¡sica de partida distingue "leitor j├í na p├ígina inicial" (conte├║do
++        // igual = leg├¡timo) de "walk parte de OUTRA p├ígina" (igual = stale,
++        // nunca capturar).
++        const sigOf = (a) => (a || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
++        let stableSig = sigOf(await driver.readPageAlts());
++        for (let j = 1; j <= 8; j++) {
++          await driver.waitFor(400);
++          const s = sigOf(await driver.readPageAlts());
++          if (j >= 3 && s === stableSig) break;
++          stableSig = s;
++        }
++        const walkStartSig = stableSig;
++        const walkStartPage = await driver.readCurrentPage();
++        const walkFromOtherPage = !!(walkStartPage && walkStartPage.page != null && Number(walkStartPage.page) !== startPage);
+         // Beta: navega pelo campo de p├ígina; a p├ígina s├│ ├⌐ aceita quando o
+         // ESTADO do leitor confirma a navega├º├úo (valor do input == p├ígina
+         // solicitada; #ExibicaoAtual quando presente) e o conte├║do ├⌐ DISTINTO
+@@ -2164,24 +2184,43 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
+             await driver.waitFor(300);
+             const st = await driver.readNavState();
+             // ┬º5: o input ├⌐ preenchido por N├ôS (program├ítico) ΓÇö nunca ├⌐ prova
+-            // sozinha. Confirma├º├úo exige evid├¬ncia INDEPENDENTE (#ExibicaoAtual
+-            // mostrando a p├ígina) ou mudan├ºa REAL de conte├║do (assinatura Γëá
+-            // assinatura de refer├¬ncia ΓÇö na 1┬¬ p├ígina, capturada ANTES da
+-            // navega├º├úo; nas seguintes, a da p├ígina anterior).
+-            if (st && st.shown === p) { confirmed = true; break; }
+-            if (st && st.shown == null && st.input === p) {
++            // sozinha. Confirma├º├úo exige evid├¬ncia INDEPENDENTE: #ExibicaoAtual
++            // (leitor cl├íssico) OU aria-label do pr├│prio leitor (leitor Beta
++            // novo ΓÇö F8) OU mudan├ºa REAL de conte├║do (assinatura Γëá assinatura
++            // de refer├¬ncia ΓÇö na 1┬¬ p├ígina, capturada ANTES da navega├º├úo; nas
++            // seguintes, a da p├ígina anterior).
++            if (st && (st.shown === p || st.ariaPage === p)) { confirmed = true; break; }
++            if (st && st.shown == null && st.ariaPage == null && st.input === p) {
+               const altsNow = await driver.readPageAlts();
+               const sigNow = (altsNow || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
+-              const refSig = prevAltsSig !== null ? prevAltsSig : beforeFirstSig;
++              const refSig = prevAltsSig !== null ? prevAltsSig : walkStartSig;
+               if (sigNow !== '<vazio>' && sigNow !== refSig) { confirmed = true; break; }
+             }
+           }
+           if (!confirmed) { attempts.push('pagina-nao-confirmada-solicitada=' + p); stoppedBy = stoppedBy || 'pagina-nao-confirmada'; break; }
+-          const alts = await driver.readPageAlts();
+-          const t = (alts || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim();
+-          // Conte├║do antigo/repetido: assinatura id├¬ntica ├á p├ígina anterior.
+-          const sig = t || '<vazio>';
+-          if (prevAltsSig !== null && sig === prevAltsSig) {
++          // F8 ΓÇö assentamento: o ESTADO do leitor confirma a navega├º├úo, mas o
++          // conte├║do pode ainda estar em transi├º├úo (corrida constatada na
++          // expans├úo Beta: captura p├│s-salto pegou conte├║do da p├ígina anterior
++          // mesmo com navega├º├úo correta). Captura s├│ quando 2 leituras
++          // consecutivas do alt s├úo IGUAIS E Γëá assinatura da p├ígina anterior
++          // (stale); ao esgotar o limite, captura a ├║ltima leitura e a guarda
++          // `conteudo-repetido` abaixo segue fail-closed ΓÇö conte├║do velho
++          // nunca entra na sa├¡da.
++          const staleRef = prevAltsSig !== null ? prevAltsSig : walkStartSig;
++          let alts = await driver.readPageAlts();
++          let sig = sigOf(alts);
++          for (let j = 0; j < 8; j++) {
++            await driver.waitFor(400);
++            alts = await driver.readPageAlts();
++            const sig2 = sigOf(alts);
++            const settled = sig2 === sig && sig2 !== staleRef;
++            sig = sig2;
++            if (settled) break;
++          }
++          const t = sig === '<vazio>' ? '' : sig;
++          // Conte├║do antigo/repetido: assinatura id├¬ntica ├á p├ígina anterior
++          // (pode ocorrer ao esgotar o assentamento ΓÇö nunca entra na sa├¡da).
++          if (sig === staleRef && (prevAltsSig !== null || walkFromOtherPage)) {
+             attempts.push('conteudo-repetido-pagina=' + p);
+             stoppedBy = stoppedBy || 'conteudo-repetido';
+             break;
+@@ -2486,7 +2525,11 @@ async function tryPearsonAutomation({ app, win, expected = {}, opts = {} }) {
+         const v = inp ? parseInt(inp.value, 10) : NaN;
+         const ex = document.getElementById('ExibicaoAtual');
+         const s = ex ? parseInt((ex.textContent || '').replace(/\D+/g, ''), 10) : NaN;
+-        return { input: Number.isFinite(v) ? v : null, shown: Number.isFinite(s) ? s : null };
++        // F8: aria-label do PR├ôPRIO leitor ("Atualmente na p├ígina X de N") ΓÇö
++        // declara├º├úo do leitor sobre a p├ígina efetiva; independente do input
++        // program├ítico (┬º5) e presente no leitor Beta novo (sem #ExibicaoAtual).
++        const m = inp ? (inp.getAttribute('aria-label') || '').match(/p[a├í]gina\s+(\d+)/i) : null;
++        return { input: Number.isFinite(v) ? v : null, shown: Number.isFinite(s) ? s : null, ariaPage: m ? parseInt(m[1], 10) : null };
+       }).catch(() => null),
+       // 7.4: sinal observ├ível de navega├º├úo independente do input program├ítico ΓÇö
+       // p├ígina corrente na URL /pdf/N (navega├º├úo por sum├írio ├⌐ dirigida por URL).

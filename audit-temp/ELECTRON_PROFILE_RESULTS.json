@@ -1,23 +1,23 @@
 {
-  "ts": "2026-12-03T01:55:12.882Z",
+  "ts": "2026-12-03T12:31:02.158Z",
   "results": [
     {
       "id": "E-1",
       "title": "Perfil criado em %TEMP% exclusivo (prefixo univesp-profile-)",
       "status": "PASS",
-      "detail": "dir=<TEMP>\\univesp-profile-1796262911757-1aab75d6 tmp=<TEMP>"
+      "detail": "dir=<TEMP>\\univesp-profile-1796301061796-f81b6527 tmp=<TEMP>"
     },
     {
       "id": "E-2",
       "title": "installTempProfile configura userData/sessionData no diretório temporário exclusivo",
       "status": "PASS",
-      "detail": "userData=<TEMP>\\univesp-profile-1796262911780-f6552293"
+      "detail": "userData=<TEMP>\\univesp-profile-1796301061799-a343627c"
     },
     {
       "id": "E-3",
       "title": "Isolamento: cada execução usa um diretório de perfil DISTINTO",
       "status": "PASS",
-      "detail": "a=<TEMP>\\univesp-profile-1796262911784-5a8328f7 b=<TEMP>\\univesp-profile-1796262911786-93c6d696"
+      "detail": "a=<TEMP>\\univesp-profile-1796301061801-2e20ddaf b=<TEMP>\\univesp-profile-1796301061802-5eb6f07d"
     },
     {
       "id": "E-4",
@@ -41,7 +41,7 @@
       "id": "E-7",
       "title": "B2: perfil tem lock OWNER.json com o PID do processo dono",
       "status": "PASS",
-      "detail": "ownerPid=6168 esperado=6168"
+      "detail": "ownerPid=10816 esperado=10816"
     },
     {
       "id": "E-8",

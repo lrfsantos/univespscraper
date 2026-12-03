@@ -2146,34 +2146,44 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
     // 9) Extração do intervalo [startPage, endPage) com limites estruturais duros.
     const pages = [];
     let stoppedBy = null;
+    // F8 (auditoria A): o walk do Beta só começa com a fronteira ASSENTADA —
+    // timeout de assentamento NUNCA é aprovação. O Clássico não depende disto.
+    let fronteiraAssentada = true;
+    let walkStartAlts = null; // referência posicional para a 1ª página (F8)
+    let prevAlts = null;      // alts posicionais da página anterior (F8)
+    let sigOf = null;         // assinatura POSICIONAL (posição vazia = '<vazio>')
     if (startPage != null) {
       if (endPage == null) stoppedBy = 'sem-fronteira';
       const lastPage = endPage != null ? Math.min(endPage - 1, startPage + maxPages - 1) : (startPage + maxPages - 1);
       if (reader === 'beta') {
+        // F8 (auditoria B): assinatura POSICIONAL — cada imagem ocupa sempre a
+        // sua posição (alt vazio = '<vazio>'); spread incompleto nunca parece
+        // estável (o .filter(Boolean) antigo escondia a metade pendente).
+        sigOf = (a) => ((a || []).map((s) => { const v = String(s || '').trim(); return v || '<vazio>'; }).join('\n')) || '<vazio>';
         // F8: assenta o conteúdo APÓS a navegação de fronteira antes de usá-lo
-        // como referência de stale (o walk parte da página da fronteira; conteúdo
-        // em transição não serve de referência). Estabilidade por ≥2 leituras
-        // após ≥3 polls (~1,2s) elimina o lag de render da fronteira. A página
-        // física de partida distingue "leitor já na página inicial" (conteúdo
-        // igual = legítimo) de "walk parte de OUTRA página" (igual = stale,
-        // nunca capturar).
-        const sigOf = (a) => (a || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
-        let stableSig = sigOf(await driver.readPageAlts());
+        // como referência (o walk parte da página da fronteira; conteúdo em
+        // transição não serve de referência). Estável por ≥2 leituras após
+        // ≥3 polls (~1,2s) elimina o lag de render da fronteira. Sem
+        // estabilidade → falha explícita, o walk NÃO começa.
+        walkStartAlts = await driver.readPageAlts();
+        let prevRead = sigOf(walkStartAlts);
+        fronteiraAssentada = false;
         for (let j = 1; j <= 8; j++) {
           await driver.waitFor(400);
-          const s = sigOf(await driver.readPageAlts());
-          if (j >= 3 && s === stableSig) break;
-          stableSig = s;
+          walkStartAlts = await driver.readPageAlts();
+          const s = sigOf(walkStartAlts);
+          if (j >= 3 && s === prevRead) { fronteiraAssentada = true; break; }
+          prevRead = s;
         }
-        const walkStartSig = stableSig;
-        const walkStartPage = await driver.readCurrentPage();
-        const walkFromOtherPage = !!(walkStartPage && walkStartPage.page != null && Number(walkStartPage.page) !== startPage);
+        if (!fronteiraAssentada) {
+          attempts.push('assentamento-fronteira-nao-concluido');
+          stoppedBy = stoppedBy || 'assentamento-fronteira';
+        }
         // Beta: navega pelo campo de página; a página só é aceita quando o
         // ESTADO do leitor confirma a navegação (valor do input == página
         // solicitada; #ExibicaoAtual quando presente) e o conteúdo é DISTINTO
         // do anterior (auditoria §5 — disparar input/change não prova navegação).
-        let prevAltsSig = null;
-        for (let p = startPage; p <= lastPage; p++) {
+        for (let p = startPage; fronteiraAssentada && p <= lastPage; p++) {
           const nav = await driver.navigateToPage(p);
           if (!nav) { attempts.push('navegacao-falhou-pagina=' + p); stoppedBy = stoppedBy || 'falha-de-navegacao'; break; }
           // Espera o estado REAL do leitor confirmar a página solicitada
@@ -2187,45 +2197,56 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
             // sozinha. Confirmação exige evidência INDEPENDENTE: #ExibicaoAtual
             // (leitor clássico) OU aria-label do próprio leitor (leitor Beta
             // novo — F8) OU mudança REAL de conteúdo (assinatura ≠ assinatura
-            // de referência — na 1ª página, capturada ANTES da navegação; nas
+            // de referência — na 1ª página, a do início do walk; nas
             // seguintes, a da página anterior).
             if (st && (st.shown === p || st.ariaPage === p)) { confirmed = true; break; }
             if (st && st.shown == null && st.ariaPage == null && st.input === p) {
               const altsNow = await driver.readPageAlts();
-              const sigNow = (altsNow || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
-              const refSig = prevAltsSig !== null ? prevAltsSig : walkStartSig;
+              const sigNow = sigOf(altsNow);
+              const refSig = prevAlts !== null ? sigOf(prevAlts) : sigOf(walkStartAlts);
               if (sigNow !== '<vazio>' && sigNow !== refSig) { confirmed = true; break; }
             }
           }
           if (!confirmed) { attempts.push('pagina-nao-confirmada-solicitada=' + p); stoppedBy = stoppedBy || 'pagina-nao-confirmada'; break; }
-          // F8 — assentamento: o ESTADO do leitor confirma a navegação, mas o
-          // conteúdo pode ainda estar em transição (corrida constatada na
-          // expansão Beta: captura pós-salto pegou conteúdo da página anterior
-          // mesmo com navegação correta). Captura só quando 2 leituras
-          // consecutivas do alt são IGUAIS E ≠ assinatura da página anterior
-          // (stale); ao esgotar o limite, captura a última leitura e a guarda
-          // `conteudo-repetido` abaixo segue fail-closed — conteúdo velho
-          // nunca entra na saída.
-          const staleRef = prevAltsSig !== null ? prevAltsSig : walkStartSig;
+          // F8 (auditoria A/B) — assentamento POR IMAGEM: o ESTADO do leitor
+          // confirma a navegação, NUNCA o conteúdo (corrida da expansão Beta:
+          // captura pós-salto pegou a página anterior). Captura só quando
+          // TODAS as posições estão presentes (mesma contagem da referência),
+          // estáveis por 2 leituras consecutivas e DIFERENTES das suas
+          // referências posicionais (início do walk / página anterior).
+          // Timeout NUNCA é aprovação: sem assentamento, nada é capturado.
+          const refAlts = prevAlts !== null ? prevAlts : walkStartAlts;
           let alts = await driver.readPageAlts();
           let sig = sigOf(alts);
+          let settled = false;
           for (let j = 0; j < 8; j++) {
             await driver.waitFor(400);
             alts = await driver.readPageAlts();
             const sig2 = sigOf(alts);
-            const settled = sig2 === sig && sig2 !== staleRef;
+            // Página genuinamente vazia (TODAS as posições vazias, estável):
+            // captura como sem-texto — a sequência vira partial (nunca
+            // integral). Spread PENDENTE (só algumas posições vazias) NÃO
+            // entra aqui: a assinatura posicional difere de '<vazio>'.
+            if (sig2 === '<vazio>' && sig2 === sig) { settled = true; break; }
+            const allFresh = Array.isArray(alts) && alts.length > 0
+              && alts.length === (refAlts || []).length
+              && alts.every((s, i) => {
+                const v = String(s || '').trim();
+                return !!v && v !== String((refAlts || [])[i] || '').trim();
+              });
+            settled = sig2 === sig && allFresh;
             sig = sig2;
             if (settled) break;
           }
-          const t = sig === '<vazio>' ? '' : sig;
-          // Conteúdo antigo/repetido: assinatura idêntica à página anterior
-          // (pode ocorrer ao esgotar o assentamento — nunca entra na saída).
-          if (sig === staleRef && (prevAltsSig !== null || walkFromOtherPage)) {
-            attempts.push('conteudo-repetido-pagina=' + p);
-            stoppedBy = stoppedBy || 'conteudo-repetido';
+          if (!settled) {
+            // esgotado sem assentamento: NADA é capturado (fail-closed)
+            const stale = sig === sigOf(refAlts);
+            attempts.push((stale ? 'conteudo-repetido-pagina=' : 'assentamento-incompleto-pagina=') + p);
+            stoppedBy = stoppedBy || (stale ? 'conteudo-repetido' : 'assentamento-incompleto');
             break;
           }
-          prevAltsSig = sig;
+          prevAlts = alts;
+          const t = (alts || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim();
           pages.push({ page: p, text: t });
           if (pages.reduce((acc, x) => acc + (x.text || '').length, 0) > maxChars) { stoppedBy = stoppedBy || 'limite-de-caracteres'; break; }
         }

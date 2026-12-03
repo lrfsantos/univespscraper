@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T01:57:44.776Z",
+  "date": "2026-12-03T12:32:51.263Z",
   "summary": {
     "total": 5,
     "passed": 5,
@@ -34,7 +34,7 @@
       "id": "A5",
       "title": "Baseline real: fecha so o popup do Beta no fallback, preserva preexistentes",
       "status": "PASS",
-      "detail": "popupClosed=true popupCalls=26 outras=2 failure=pearson-falhou-select"
+      "detail": "popupClosed=true popupCalls=34 outras=2 failure=pearson-falhou-select"
     }
   ]
 }

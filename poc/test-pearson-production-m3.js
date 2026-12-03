@@ -38,7 +38,9 @@ function betaDriver({ toc, entryPages, failNavFrom, repeatFrom, blankFrom, uncon
       return readerInput != null ? { input: readerInput, shown: readerInput } : null;
     },
     readPageAlts: async () => {
-      if (requested == null) return [];
+      // F8: como no leitor REAL, o clique no sumário RENDERIZA a página —
+      // alts refletem a página atual (entry/TOC), não só o navigate programático.
+      if (requested == null) return currentIdx != null ? [TXT(entryPages[currentIdx])] : [];
       if (repeatFrom != null && requested >= repeatFrom) return [TXT(repeatFrom - 1)];
       if (blankFrom != null && requested >= blankFrom) return [''];
       return [TXT(requested)];
@@ -293,7 +295,7 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
     d.readNavState = async () => (lastReq != null
       ? { input: lastReq, shown: lastReq > 3 ? lastReq - 1 : null } // shown defasado no walk
       : baseNav()); // fronteira: comportamento real (clique no sumário atualiza o input)
-    d.readPageAlts = async () => (lastReq != null ? [TXT(lastReq)] : []); // conteúdo REAL atualizou
+    d.readPageAlts = async () => (lastReq != null ? [TXT(lastReq)] : [TXT(40)]); // conteúdo REAL atualizou (fronteira: clique no sumário renderizou a pág. 40)
     const r = await books.extractPearsonViaDriver(d, { chapter: 1 }, { maxPages: 20, format: 'pdf' });
     const good = r.status === 'partial' && r.stoppedBy === 'pagina-nao-confirmada'
       && r.attempts.some((a) => a.startsWith('pagina-nao-confirmada-solicitada=4'));
