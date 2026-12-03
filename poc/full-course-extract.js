@@ -146,12 +146,20 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
   const out = { id: r.id, title, kind: cls.kind, sub: cls.subKind || null, status: 'partial', chars: 0, detail: null, file: null };
   try {
     if (cls.kind === 'page' || cls.kind === 'unknown') {
-      // Leitura direta da página JÁ aberta pelo clique (sem novo goto/espera).
-      const res = await withTimeout(win.evaluate(() => {
-        const scope = document.querySelector('.ava-scope') || document.querySelector('[role="main"]') || document.body;
-        return { text: scope ? scope.innerText : '', title: document.title };
-      }), 10000, 'page');
-      const text = String(res && res.text || '');
+      // Leitura da página JÁ aberta pelo clique. Moodle renderiza o conteúdo
+      // APÓS o clique (run13: leitura 3ms pós-navegação => 0 chars => partial
+      // falso) — esperar texto não-vazio antes de classificar.
+      let text = '';
+      const prazoPagina = Date.now() + 6000;
+      for (;;) {
+        const res = await withTimeout(win.evaluate(() => {
+          const scope = document.querySelector('.ava-scope') || document.querySelector('[role="main"]') || document.body;
+          return { text: scope ? scope.innerText : '', title: document.title };
+        }), 10000, 'page');
+        text = String(res && res.text || '');
+        if (text.trim().length >= 100 || Date.now() >= prazoPagina) break;
+        await win.waitForTimeout(500).catch(() => {});
+      }
       // Frente 1: recurso URL — a página mod/url do AVA só contém instrução de
       // clique. Nunca salvar esse texto como conteúdo; exigir aba de destino.
       if (cls.subKind === 'url') {
