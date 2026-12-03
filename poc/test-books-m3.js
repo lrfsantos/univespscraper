@@ -165,6 +165,21 @@ const OPF_XML = `<?xml version="1.0"?><package><metadata xmlns:dc="http://purl.o
     record({ id: G + '-10', title: '5: documento do livro traz metadados reais, origem, faixa e páginas capturadas/duplicadas', status: ok ? 'PASS' : 'FAIL', detail: ok ? '' : 'camposAusentes=true' });
   }
 
+  // B-12: status not_found com conteúdo capturado → corpo PRESERVADO como
+  // evidência, mas com rótulo explícito de que pode não ser o capítulo pedido
+  // (achado da amostra real: cap. 2 pedido, chapter01 capturado, status not_found).
+  {
+    const base = { id: 'BOOK_02', text: 'Texto-base - X', url: 'u', expected: { chapter: 2, hasChapter: true, book: 'Livro X' }, format: 'epub', bookText: '[DOC Text/chapter01.xhtml]\nConteúdo do capítulo 1.' };
+    const mdNf = renderReadingDocument({ entry: { ...base, status: 'not_found' }, course: { code: 'M1' }, week: { name: 'Semana 2' }, meta: {} });
+    const mdOk = renderReadingDocument({ entry: { ...base, status: 'integral' }, course: { code: 'M1' }, week: { name: 'Semana 2' }, meta: {} });
+    const ok = mdNf.includes('NÃO confirmado — o texto pode não ser o capítulo pedido')
+      && mdNf.includes('[DOC Text/chapter01.xhtml]')
+      && !mdNf.includes('## Conteúdo acadêmico extraído')
+      && mdOk.includes('## Conteúdo acadêmico extraído')
+      && !mdOk.includes('NÃO confirmado');
+    record({ id: G + '-12', title: '5: not_found com conteúdo → corpo preservado com rótulo de capítulo não confirmado', status: ok ? 'PASS' : 'FAIL', detail: ok ? '' : 'rotuloIncorreto=true' });
+  }
+
   // B-11: janelas auxiliares abertas pelo leitor são fechadas, janela anterior é preservada.
   {
     let primaryClosed = 0;

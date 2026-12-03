@@ -158,7 +158,15 @@ function renderReadingDocument({ entry, course, week, meta = {} }) {
   ];
   const body = (entry.bookText || '').trim();
   if (body) {
-    rows.push('## Conteúdo acadêmico extraído', '');
+    // Qualidade: status not_found com conteúdo = capítulo solicitado NÃO
+    // confirmado (o texto capturado pode não ser o capítulo pedido — achado da
+    // amostra real r6: cap. 2 pedido, chapter01.xhtml capturado). O corpo é
+    // preservado como evidência, com rótulo explícito (nunca parece o pedido).
+    if (entry.status === 'not_found') {
+      rows.push('## Conteúdo capturado (capítulo solicitado NÃO confirmado — o texto pode não ser o capítulo pedido)', '');
+    } else {
+      rows.push('## Conteúdo acadêmico extraído', '');
+    }
     rows.push(body, '');
   } else {
     rows.push('_Conteúdo não extraído integralmente._', '');
