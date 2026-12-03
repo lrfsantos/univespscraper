@@ -267,7 +267,8 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
         if (!res || res.status !== 'integral' || !(res.text || '').trim()) {
           const sanA = (res.attempts || []).map(String)
             .filter((x) => !/(code=|token|senha|password|wantsurl|login_hint)/i.test(x));
-          log(`    attempts id=${r.id} ` + sanA.join(' | '));
+          const ws = ((res.validation && res.validation.warnings) || []).map(String);
+          log(`    attempts id=${r.id} ` + sanA.concat(ws).join(' | '));
         }
         const text = String(res && (res.text || '') || '');
         out.chars = text.length;
@@ -278,8 +279,12 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
           out.detail += ' falha=sem-conteudo-para-gravar';
           out.file = null;
         } else {
+          // O texto de res já passou pela validação fail-closed do extractBook
+          // (F8: assentamento, sequência, repetições, camada). O motivo da
+          // heurística F5 (iframe) não pode vetar conteúdo validado — run8/run9:
+          // livro INTEGRAL 56.358 chars não era gravado (leitor novo sem iframes).
           const persistencia = persistirMarkdownBook({
-            resultado: res, classificacao: clsLeitor || { motivo: null },
+            resultado: res, classificacao: { leitor: (clsLeitor && clsLeitor.leitor) || res.format || null, motivo: null },
             caminhoBase: base, titulo: title, detalhe: out.detail,
           });
           out.file = persistencia.arquivo;
