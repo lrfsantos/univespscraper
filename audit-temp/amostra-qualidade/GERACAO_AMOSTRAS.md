@@ -32,11 +32,17 @@ Geradas pela corrida completa do curso no extrator ATUAL (pós commits `63716c0`
 leitor Beta novo `leitor.bvirtual.com.br`, captura PDF com walk F8, assentamento
 posicional e fail-closed):
 
-| Arquivo | Recurso | Leitor | Status | Páginas |
+| Arquivo | Recurso | Leitor | Status | Janela extraída |
 |---|---|---|---|---|
-| `amostra-beta-adm270-s1-unidade1.md` | 263475 (mod/lti) | Beta (leitor.bvirtual) | integral | ver cabeçalho |
-| `amostra-beta-adm270-s2-unidade2.md` | 263486 (mod/lti) | Beta (leitor.bvirtual) | integral | ver cabeçalho |
+| `amostra-beta-adm270-s1-unidade1.md` | 263475 (mod/lti) | Beta (leitor.bvirtual) | integral | p.1-28 (fronteira 29 confirmada) |
+| `amostra-beta-adm270-s2-unidade2.md` | 263486 (mod/lti) | Beta (leitor.bvirtual) | integral | p.29-66 (fronteira 67 confirmada) |
 
-Cada arquivo traz no cabeçalho: commit do extrator, corrida (UNIVESP_OUT), URL de
-origem, intervalo declarado pelo AVA, attempts sanitizados do walk e status. São
-as primeiras amostras do texto Beta capturado pelo pipeline F8.
+Cada arquivo traz no cabeçalho: commit do extrator, corrida (UNIVESP_OUT/runId), URL de
+origem, status, **intervalo extraído (pouso do LTI + fronteira confirmada no sumário),
+attempts sanitizados do walk** e observação de conteúdo. Nota registrada: a janela 29-66
+da amostra S2 é a que o sumário do PRÓPRIO livro atribui à entrada "Unidade 2"
+(unidade dividida em 2 partes, 1ª parte começa na p.29, que é também o pouso do LTI);
+as páginas 29-~41 contêm o fechamento editorial da Unidade 1 — a janela segue a
+divisão do livro, não o rótulo do recurso no AVA. Os attempts completos por recurso
+estão nos logs das corridas (`audit-temp/diag8_out.txt`, `diag11_out.txt`) e nos
+RECORDS.json das corridas em `C:\Users\luiza\Documents\univesp-f8-run{9,11,12,13,14}`.

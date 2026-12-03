@@ -1,5 +1,4 @@
 # Amostra Beta pós-F8 (captura PDF, leitor Beta novo)
-
 - Disciplina: Empreendedorismo e Inovação Turma 002 (ADM270)
 - Semana: Semana 1
 - Recurso AVA: S1 - Texto-base - Empreendedorismo (Leia a Unidade 1 "Empreendedorismo") (mod/lti/view.php?id=263475)
@@ -8,10 +7,11 @@
 - Extrator: univespscraper integration/pearson-ocr-master, commit 136a356
 - Corrida: run12 (2026-12-03, run-2026-12-03T18-54-04-211Z)
 - Status da extração: integral — 56358 caracteres, formato=pdf status=integral falha=-
+- Intervalo declarado pelo AVA: não declarado no título; a janela é a que o PRÓPRIO livro atribui à unidade no sumário (TOC), com início no pouso do LTI e fim na fronteira confirmada
+- Intervalo extraído: páginas 1-28 (28 páginas; pouso do LTI na p.1; fronteira p.29 navegada e confirmada no sumário)
+- Attempts sanitizados do walk (fonte: sonda isolada v8/v11, reproduzidos na run12): pagina-lida | tela-selecao=selecao-ids-reais | formato=pdf | leitor-preferido=beta | selecionar-beta=id:pdf-novo | dialogo-continuar=pagina-atual | sumario-entradas=22 | localizar=unidade-numerica | referencia-pre-salto=ok | navegar-sumario=ok | pagina-inicial=1 | fronteira=29 navegacao-confirmada | paginas-extraidas=28 sem-texto=0 parada=fim-do-capitulo | camada=dom status=integral sequencia=ausentes=0,duplicadas=false fronteira=alcancada
 - Sanitização: sem token/senha nos attempts; conteúdo acadêmico UNIVESP — amostra TEMPORÁRIA de auditoria, remover após avaliação
-
 ## Conteúdo acadêmico extraído
-
 UnIDADE 1
 EMPREENDEDORISMO
 CONHEÇA
