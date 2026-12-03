@@ -1,0 +1,5 @@
+﻿[2026-12-03T14:00:55.353Z] LOGIN=OK
+[2026-12-03T14:01:22.973Z] ITEM 3 clicado=true pagina-destino=29
+[2026-12-03T14:01:28.510Z] ITEM 4 clicado=true pagina-destino=41
+[2026-12-03T14:01:34.056Z] ITEM 5 clicado=true pagina-destino=67
+[2026-12-03T14:01:39.596Z] ITEM 6 clicado=true pagina-destino=79

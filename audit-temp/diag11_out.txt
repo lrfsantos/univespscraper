@@ -1,0 +1,27 @@
+﻿[2026-12-03T16:30:40.545Z] LOGIN=OK
+[2026-12-03T16:30:40.546Z] === RECURSO 263475 ===
+[2026-12-03T16:30:46.958Z] POS-POPUP 3s url=middleware-bv.bvirtual.com.br/LTI/Launch
+[2026-12-03T16:30:49.566Z] LOOP-PDF achou em 6s
+[2026-12-03T16:30:49.569Z] TELA[antes] url=plataforma.bvirtual.com.br/Leitor/Experimente
+[2026-12-03T16:30:49.569Z] TELA[antes] texto="Be the first to explore our new PDF reader!\n\nWe're excited to invite you to try out our new PDF book reader, which is currently in beta!\n\nTry NowBETA\n\nBe a pioneer and explore the new reader.\n\nContinue in Current Reader\n\nPrefer the classic?\nGo back to the previous reader.\n\nTo go back\n\nBeta features are functionalities under development, which means they may undergo adjustments or even be modified "
+[2026-12-03T16:30:49.569Z] TELA[antes] botoes=["Cookie Statement","About Cookies","#pdf-novoTry NowBETA\n\nBe a pioneer and explore th","#pdfContinue in Current Reader\n\nPrefer the c","To go back"]
+[2026-12-03T16:30:49.569Z] TELA[antes] iframes=["blank"]
+[2026-12-03T16:31:39.219Z] RESULT status=integral formato=pdf chars=56358 failureType=-
+[2026-12-03T16:31:39.220Z] ATTEMPTS=["pagina-lida","tela-selecao=selecao-ids-reais","formato=pdf","leitor-preferido=beta","selecionar-beta=id:pdf-novo","dialogo-continuar=pagina-atual","sumario-entradas=22","localizar=unidade-numerica","referencia-pre-salto=ok","navegar-sumario=ok","pagina-inicial=1","fronteira=29 navegacao-confirmada","paginas-extraidas=28 sem-texto=0 parada=fim-do-capitulo","camada=dom status=integral parada=fim-do-capitulo sequencia=ausentes=0,duplicadas=false fronteira=alcancada"]
+[2026-12-03T16:31:39.222Z] TELA[depois] url=leitor.bvirtual.com.br/reader/173412/pdf/28
+[2026-12-03T16:31:39.222Z] TELA[depois] texto="Empreendedorismo\nEmpreendedorismo\nEmpreendedorismo\nProgresso da leitura: 18%, p├ígina 28.\n\nUnidade 1: Empreendedorismo\nUnidade 1: EmpreendedorismoΓÇó21%"
+[2026-12-03T16:31:39.222Z] TELA[depois] botoes=["Pular para conte├║do do livro","Pular para navega├º├úo do livro","#summary-btn","#btn-search-book","#pdf-zoom-btn","#audio-btn","#config-reader-btn","#menu-hamburguer-btn","#my-profile-btn","#page-prev","#page-next","#btn-marcadores","Destaques e Notas","Marcadores de P├ígina","Cart├╡es de Estudo"]
+[2026-12-03T16:31:39.222Z] TELA[depois] iframes=["","","blank"]
+[2026-12-03T16:31:39.230Z] === RECURSO 263486 ===
+[2026-12-03T16:31:44.558Z] POS-POPUP 2s url=middleware-bv.bvirtual.com.br/LTI/Launch
+[2026-12-03T16:31:46.974Z] LOOP-PDF achou em 5s
+[2026-12-03T16:31:46.976Z] TELA[antes] url=plataforma.bvirtual.com.br/Leitor/Experimente
+[2026-12-03T16:31:46.976Z] TELA[antes] texto="Be the first to explore our new PDF reader!\n\nWe're excited to invite you to try out our new PDF book reader, which is currently in beta!\n\nTry NowBETA\n\nBe a pioneer and explore the new reader.\n\nContinue in Current Reader\n\nPrefer the classic?\nGo back to the previous reader.\n\nTo go back\n\nBeta features are functionalities under development, which means they may undergo adjustments or even be modified "
+[2026-12-03T16:31:46.976Z] TELA[antes] botoes=["Cookie Statement","About Cookies","#pdf-novoTry NowBETA\n\nBe a pioneer and explore th","#pdfContinue in Current Reader\n\nPrefer the c","To go back"]
+[2026-12-03T16:31:46.976Z] TELA[antes] iframes=["blank"]
+[2026-12-03T16:32:36.829Z] RESULT status=integral formato=pdf chars=56358 failureType=-
+[2026-12-03T16:32:36.829Z] ATTEMPTS=["pagina-lida","tela-selecao=selecao-ids-reais","formato=pdf","leitor-preferido=beta","selecionar-beta=id:pdf-novo","dialogo-continuar=pagina-atual","sumario-entradas=22","localizar=unidade-numerica","referencia-pre-salto=ok","navegar-sumario=ok","pagina-inicial=1","fronteira=29 navegacao-confirmada","paginas-extraidas=28 sem-texto=0 parada=fim-do-capitulo","camada=dom status=integral parada=fim-do-capitulo sequencia=ausentes=0,duplicadas=false fronteira=alcancada"]
+[2026-12-03T16:32:36.832Z] TELA[depois] url=leitor.bvirtual.com.br/reader/173412/pdf/28
+[2026-12-03T16:32:36.832Z] TELA[depois] texto="Empreendedorismo\nEmpreendedorismo\nEmpreendedorismo\nProgresso da leitura: 18%, p├ígina 28.\n\nUnidade 1: Empreendedorismo\nUnidade 1: EmpreendedorismoΓÇó21%"
+[2026-12-03T16:32:36.832Z] TELA[depois] botoes=["Pular para conte├║do do livro","Pular para navega├º├úo do livro","#summary-btn","#btn-search-book","#pdf-zoom-btn","#audio-btn","#config-reader-btn","#menu-hamburguer-btn","#my-profile-btn","#page-prev","#page-next","#btn-marcadores","Destaques e Notas","Marcadores de P├ígina","Cart├╡es de Estudo"]
+[2026-12-03T16:32:36.832Z] TELA[depois] iframes=["","","blank"]

@@ -1,0 +1,160 @@
+﻿[2026-12-03T13:57:52.765Z] LOGIN=OK
+[2026-12-03T13:58:06.098Z] ALVO=plataforma.bvirtual.com.br/Leitor/Experimente
+[2026-12-03T13:58:15.136Z] SUMARIO-ABRIU=true
+[2026-12-03T13:58:17.642Z] SUMARIO-ITENS=[
+ {
+  "i": 0,
+  "id": "summary-item-0",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Capa"
+ },
+ {
+  "i": 1,
+  "id": "summary-item-1",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Sum├írio"
+ },
+ {
+  "i": 2,
+  "id": "summary-item-2",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Unidade 1: Empreendedorismo"
+ },
+ {
+  "i": 3,
+  "id": "summary-item-3",
+  "aria": "Unidade 2: Identificar e Validar o Futuro Empreendimento",
+  "dataPage": null,
+  "texto": "Unidade 2: Identificar e Validar o Fu..."
+ },
+ {
+  "i": 4,
+  "id": "summary-item-4",
+  "aria": "Unidade 2: Identificar e Validar o Futuro Empreendimento, se├º├úo atual",
+  "dataPage": null,
+  "texto": "Unidade 2: Identificar e Validar o Fu..."
+ },
+ {
+  "i": 5,
+  "id": "summary-item-5",
+  "aria": "Unidade 3: Gest├úo de Marcas, Produtos e Servi├ºos, Precifica├º├úo e Plane",
+  "dataPage": null,
+  "texto": "Unidade 3: Gest├úo de Marcas, Produtos..."
+ },
+ {
+  "i": 6,
+  "id": "summary-item-6",
+  "aria": "Unidade 3: Gest├úo de Marcas, Produtos e Servi├ºos, Precifica├º├úo e Plane",
+  "dataPage": null,
+  "texto": "Unidade 3: Gest├úo de Marcas, Produtos..."
+ },
+ {
+  "i": 7,
+  "id": "summary-item-7",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Ciclo de Vida do Produto"
+ },
+ {
+  "i": 8,
+  "id": "summary-item-8",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Produtos e Servi├ºos"
+ },
+ {
+  "i": 9,
+  "id": "summary-item-9",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Ciclo de Vida do Produto"
+ },
+ {
+  "i": 10,
+  "id": "summary-item-10",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Diferencia├º├úo Entre Produto e Servi├ºo"
+ },
+ {
+  "i": 11,
+  "id": "summary-item-11",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Precifica├º├úo"
+ },
+ {
+  "i": 12,
+  "id": "summary-item-12",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Unidade 4: Plano de Neg├│cios"
+ },
+ {
+  "i": 13,
+  "id": "summary-item-13",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Fundamentos do Plano de Neg├│cios"
+ },
+ {
+  "i": 14,
+  "id": "summary-item-14",
+  "aria": "Qual ├ë o Conte├║do de um Plano de Neg├│cios?",
+  "dataPage": null,
+  "texto": "Qual ├ë o Conte├║do de um Plano de Neg├│..."
+ },
+ {
+  "i": 15,
+  "id": "summary-item-15",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Partes Interessadas"
+ },
+ {
+  "i": 16,
+  "id": "summary-item-16",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Caracter├¡sticas"
+ },
+ {
+  "i": 17,
+  "id": "summary-item-17",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Escreva um Plano de Neg├│cios!"
+ },
+ {
+  "i": 18,
+  "id": "summary-item-18",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Estrutura do Plano de Neg├│cios"
+ },
+ {
+  "i": 19,
+  "id": "summary-item-19",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Estrat├⌐gias do Plano de Neg├│cios"
+ },
+ {
+  "i": 20,
+  "id": "summary-item-20",
+  "aria": "",
+  "dataPage": null,
+  "texto": "Ferramentas Estrat├⌐gicas"
+ },
+ {
+  "i": 21,
+  "id": "summary-item-21",
+  "aria": "Estrat├⌐gia de Marketing Voltada ao Cliente",
+  "dataPage": null,
+  "texto": "Estrat├⌐gia de Marketing Voltada ao Cl..."
+ }
+]
+[2026-12-03T13:58:17.644Z] ESTADO={"input":"41","aria":"Atualmente na p├ígina 41 de 183. Digite um n├║mero e pressione"}

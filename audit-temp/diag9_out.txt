@@ -1,0 +1,14 @@
+﻿[2026-12-03T15:20:27.559Z] LOGIN=OK
+[2026-12-03T15:20:27.559Z] === RECURSO 263475 ===
+[2026-12-03T15:20:40.500Z] ESTAVEL em 8s url=plataforma.bvirtual.com.br/Leitor/Experimente
+[2026-12-03T15:20:40.500Z]   JANELA ava.univesp.br/mod/lti/view.php
+[2026-12-03T15:20:40.500Z]   JANELA plataforma.bvirtual.com.br/Leitor/Experimente
+[2026-12-03T15:21:17.859Z] RESULT status=partial formato=pdf chars=41766 failureType=-
+[2026-12-03T15:21:17.859Z] ATTEMPTS=["pagina-lida","tela-selecao=selecao-ids-reais","formato=pdf","leitor-preferido=beta","selecionar-beta=id:pdf-novo","dialogo-continuar=pagina-atual","sumario-entradas=22","localizar=unidade-dividida-no-sumario inicio=primeira (partes=2)","referencia-pre-salto=ok","navegar-sumario=ok","pagina-inicial=29","fronteira=67 navegacao-confirmada","pagina-nao-confirmada-solicitada=47","paginas-extraidas=18 sem-texto=0 parada=pagina-nao-confirmada","camada=dom status=partial parada=pagina-nao-confirmada sequencia=ausentes=20,duplicadas=false fronteira=nao-alcancada"]
+[2026-12-03T15:21:17.859Z] === RECURSO 263486 ===
+[2026-12-03T15:21:27.406Z] ESTAVEL em 5s url=plataforma.bvirtual.com.br/Leitor/Experimente
+[2026-12-03T15:21:27.407Z]   JANELA ava.univesp.br/mod/lti/view.php
+[2026-12-03T15:21:27.407Z]   JANELA leitor.bvirtual.com.br/reader/173412/pdf/47
+[2026-12-03T15:21:27.407Z]   JANELA plataforma.bvirtual.com.br/Leitor/Experimente
+[2026-12-03T15:22:30.365Z] RESULT status=integral formato=pdf chars=83893 failureType=-
+[2026-12-03T15:22:30.365Z] ATTEMPTS=["pagina-lida","tela-selecao=selecao-ids-reais","formato=pdf","leitor-preferido=beta","selecionar-beta=id:pdf-novo","dialogo-continuar=pagina-atual","sumario-entradas=22","localizar=unidade-dividida-no-sumario inicio=primeira (partes=2)","referencia-pre-salto=ok","navegar-sumario=ok","pagina-inicial=29","fronteira=67 navegacao-confirmada","paginas-extraidas=38 sem-texto=0 parada=fim-do-capitulo","camada=dom status=integral parada=fim-do-capitulo sequencia=ausentes=0,duplicadas=false fronteira=alcancada"]

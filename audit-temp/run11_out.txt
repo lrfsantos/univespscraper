@@ -1,0 +1,27 @@
+﻿[2026-12-03T18:49:52.097Z] LOGIN=OK
+[2026-12-03T18:49:56.183Z] CURSOS=10
+[2026-12-03T18:49:56.185Z] INICIO disciplina=ADM270 id=19942
+[2026-12-03T18:49:58.818Z] SEMANA 1 recursos=8
+[2026-12-03T18:50:03.871Z]     clique-caminho id=263473 via=navegacao-mesma-janela
+[2026-12-03T18:50:03.882Z]   1/S1 - In├¡cio P├ígina => integral chars=4219 
+[2026-12-03T18:50:09.125Z]     clique-caminho id=263474 via=navegacao-mesma-janela
+[2026-12-03T18:50:09.134Z]   1/S1 - Videoaulas P├ígina => integral chars=386 
+[2026-12-03T18:50:14.707Z]     clique-caminho id=263475 via=popup alvo=middleware-bv.bvirtual.com.br/LTI/Launch
+[2026-12-03T18:51:06.945Z]     extracao id=undefined win=leitor.bvirtual.com.br/reader/173412/pdf/28 janelas=2
+[2026-12-03T18:51:06.949Z]   1/S1 - Texto-base - Empreendedorismo (Leia a Un => integral chars=56358 formato=pdf status=integral falha=-
+[2026-12-03T18:51:14.677Z]     clique-caminho id=263476 via=popup alvo=app.minhabiblioteca.com.br/reader/books/9788597028089/pageid/7
+[2026-12-03T18:51:37.797Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788597028089/pageid/7 janelas=2
+[2026-12-03T18:51:37.798Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T18:51:37.865Z]   1/S1 - Texto-base - Empreendedorismo: dando asa => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T18:51:44.560Z]     clique-caminho id=263477 via=popup alvo=app.minhabiblioteca.com.br/reader/books/9788580553338/pageid/22
+[2026-12-03T18:51:49.231Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788580553338/pageid/22 janelas=2
+[2026-12-03T18:51:49.231Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=reader-auth
+[2026-12-03T18:51:49.603Z]   1/S1 - Texto-base - Empreendedorismo (leia o ca => inaccessible chars=0 formato=reader-auth status=inaccessible falha=reader-auth falha=sem-conteudo-para-gravar
+[2026-12-03T18:51:53.977Z]     clique-caminho id=263478 via=popup alvo=www.youtube.com/watch
+[2026-12-03T18:51:54.005Z]   1/S1 - V├¡deo-base - Palestra empreendedorismo e => partial chars=14 destino=https://www.youtube.com/watch origem=https://ava.univesp.br/course/view.php
+[2026-12-03T18:51:59.155Z]     clique-caminho id=263481 via=navegacao-mesma-janela
+[2026-12-03T18:51:59.165Z]   1/S1 - Aprofundando o tema P├ígina => integral chars=508 
+[2026-12-03T18:52:04.065Z]     clique-caminho id=263482 via=navegacao-mesma-janela
+[2026-12-03T18:52:04.075Z]   1/S1 - Em s├¡ntese P├ígina => integral chars=1152 
+[2026-12-03T18:52:04.080Z] FIM disciplina=ADM270 total=8 {"total":8,"integral":5,"partial":1,"no_text":0,"failed":2,"unclassified":0}
+[2026-12-03T18:52:04.084Z] CONCLUIDO=[{"disciplina":"ADM270","total":8,"groups":{"total":8,"integral":5,"partial":1,"no_text":0,"failed":2,"unclassified":0},"status":"REVIEW"}]

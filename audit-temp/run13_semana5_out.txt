@@ -1,0 +1,131 @@
+﻿[2026-12-03T19:02:35.813Z] LOGIN=OK
+[2026-12-03T19:02:40.081Z] CURSOS=10
+[2026-12-03T19:02:40.083Z] INICIO disciplina=ADM270 id=19942
+[2026-12-03T19:02:42.689Z] SEMANA 1 recursos=8
+[2026-12-03T19:02:47.431Z]     clique-caminho id=263473 via=navegacao-mesma-janela
+[2026-12-03T19:02:47.439Z]   1/S1 - In├¡cio P├ígina => integral chars=4219 
+[2026-12-03T19:02:52.730Z]     clique-caminho id=263474 via=navegacao-mesma-janela
+[2026-12-03T19:02:52.736Z]   1/S1 - Videoaulas P├ígina => integral chars=386 
+[2026-12-03T19:02:57.816Z]     clique-caminho id=263475 via=popup alvo=middleware-bv.bvirtual.com.br/LTI/Launch
+[2026-12-03T19:03:49.857Z]     extracao id=undefined win=leitor.bvirtual.com.br/reader/173412/pdf/28 janelas=2
+[2026-12-03T19:03:49.860Z]   1/S1 - Texto-base - Empreendedorismo (Leia a Un => integral chars=56358 formato=pdf status=integral falha=-
+[2026-12-03T19:03:56.729Z]     clique-caminho id=263476 via=popup alvo=app.minhabiblioteca.com.br/reader/books/9788597028089/pageid/7
+[2026-12-03T19:04:15.117Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788597028089/pageid/7 janelas=2
+[2026-12-03T19:04:15.118Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=reader-auth
+[2026-12-03T19:04:15.432Z]   1/S1 - Texto-base - Empreendedorismo: dando asa => inaccessible chars=0 formato=reader-auth status=inaccessible falha=reader-auth falha=sem-conteudo-para-gravar
+[2026-12-03T19:04:26.353Z]     clique-caminho id=263477 via=popup alvo=app.minhabiblioteca.com.br/reader/books/9788580553338/pageid/22
+[2026-12-03T19:04:36.915Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788580553338/pageid/22 janelas=2
+[2026-12-03T19:04:36.916Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=reader-auth
+[2026-12-03T19:04:38.864Z]   1/S1 - Texto-base - Empreendedorismo (leia o ca => inaccessible chars=0 formato=reader-auth status=inaccessible falha=reader-auth falha=sem-conteudo-para-gravar
+[2026-12-03T19:04:43.330Z]     clique-caminho id=263478 via=popup alvo=www.youtube.com/watch
+[2026-12-03T19:04:43.344Z]   1/S1 - V├¡deo-base - Palestra empreendedorismo e => partial chars=14 destino=https://www.youtube.com/watch origem=https://ava.univesp.br/course/view.php
+[2026-12-03T19:04:48.400Z]     clique-caminho id=263481 via=navegacao-mesma-janela
+[2026-12-03T19:04:48.406Z]   1/S1 - Aprofundando o tema P├ígina => integral chars=508 
+[2026-12-03T19:04:53.495Z]     clique-caminho id=263482 via=navegacao-mesma-janela
+[2026-12-03T19:04:53.501Z]   1/S1 - Em s├¡ntese P├ígina => integral chars=1152 
+[2026-12-03T19:04:53.504Z] SEMANA 2 recursos=10
+[2026-12-03T19:04:58.444Z]     clique-caminho id=263484 via=navegacao-mesma-janela
+[2026-12-03T19:04:58.448Z]   2/S2 - In├¡cio P├ígina => integral chars=4983 
+[2026-12-03T19:05:03.465Z]     clique-caminho id=263485 via=navegacao-mesma-janela
+[2026-12-03T19:05:03.470Z]   2/S2 - Videoaulas P├ígina => integral chars=417 
+[2026-12-03T19:05:10.144Z]     clique-caminho id=263486 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:06:15.713Z]     extracao id=undefined win=leitor.bvirtual.com.br/reader/173412/pdf/66 janelas=2
+[2026-12-03T19:06:15.714Z]   2/S2 - Texto-base - Empreendedorismo (Leia a Un => integral chars=83893 formato=pdf status=integral falha=-
+[2026-12-03T19:06:22.083Z]     clique-caminho id=263487 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:07:27.352Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788597028089/pageid/25 janelas=2
+[2026-12-03T19:07:27.352Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:07:27.354Z]   2/S2 - Texto-base - Empreendedorismo: dando asa => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:07:34.230Z]     clique-caminho id=263488 via=janela-aberta alvo=www.contabilizei.com.br/contabilidade-online/entenda-quais-sao-os-tipos-de-empresa-para-abrir-no-brasil/
+[2026-12-03T19:07:34.236Z]   2/S2 - Texto-base - Entenda quais s├úo os tipos  => inaccessible chars=0 destino-sem-texto-consultavel
+[2026-12-03T19:07:39.951Z]     clique-caminho id=263489 via=janela-aberta alvo=www.finep.gov.br/images/apoio-e-financiamento/manualoslo.pdf
+[2026-12-03T19:07:40.032Z]   2/S2 - Texto-base - Manual de Oslo: diretrizes  => inaccessible chars=0 pagina-de-erro
+[2026-12-03T19:07:46.334Z]     clique-caminho id=263490 via=janela-aberta alvo=www.finep.gov.br/images/apoio-e-financiamento/manualoslo.pdf
+[2026-12-03T19:07:46.469Z]   2/S2- Texto-base - Manual de Oslo: diretrizes p => inaccessible chars=0 page.evaluate: Execution context was destroyed, most likely because of a navigation
+[2026-12-03T19:07:53.413Z]     clique-caminho id=263491 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:08:53.643Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788595154414/pageid/59 janelas=2
+[2026-12-03T19:08:53.643Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=reader-auth
+[2026-12-03T19:08:54.009Z]   2/S2 - Texto-base - Introdu├º├úo ao Empreendedori => inaccessible chars=0 formato=reader-auth status=inaccessible falha=reader-auth falha=sem-conteudo-para-gravar
+[2026-12-03T19:09:00.998Z]     clique-caminho id=263494 via=navegacao-mesma-janela
+[2026-12-03T19:09:01.006Z]   2/S2 - Aprofundando o tema P├ígina => integral chars=838 
+[2026-12-03T19:09:08.212Z]     clique-caminho id=263495 via=navegacao-mesma-janela
+[2026-12-03T19:09:08.218Z]   2/S2 - Em s├¡ntese P├ígina => integral chars=1477 
+[2026-12-03T19:09:08.222Z] SEMANA 3 recursos=8
+[2026-12-03T19:09:15.643Z]     clique-caminho id=291910 via=navegacao-mesma-janela
+[2026-12-03T19:09:15.650Z]   3/S3 - In├¡cio P├ígina => integral chars=5563 
+[2026-12-03T19:09:22.551Z]     clique-caminho id=291911 via=navegacao-mesma-janela
+[2026-12-03T19:09:22.555Z]   3/S3 - Videoaulas P├ígina => integral chars=384 
+[2026-12-03T19:09:29.801Z]     clique-caminho id=291912 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:09:39.763Z]     extracao id=undefined win=plataforma.bvirtual.com.br/Leitor/Publicacao/173412/pdf/138 janelas=2
+[2026-12-03T19:09:39.764Z]     attempts id=undefined pagina-lida | tela-selecao=selecao-ids-reais | formato=pdf | leitor-preferido=classic | selecionar-classic=id:pdf | dialogo-continuar=sem-dialogo | sumario-entradas=22 | localizar=unidade-numerica | navegar-sumario=ok | pagina-inicial=126 | fronteira=128 | paginas-extraidas=2 sem-texto=0 parada=fim-do-capitulo | camada=dom status=partial parada=fim-do-capitulo sequencia=ausentes=0,duplicadas=false fronteira=alcancada | fronteira-ambigua-item-sem-numeracao
+[2026-12-03T19:09:39.768Z]   3/S3 - Texto-base - Empreendedorismo (Leia a Un => partial chars=3545 formato=pdf status=partial falha=-
+[2026-12-03T19:09:46.134Z]     clique-caminho id=291913 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:10:39.693Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9786587052045/pageid/69 janelas=2
+[2026-12-03T19:10:39.694Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=reader-auth
+[2026-12-03T19:10:40.041Z]   3/S3 - Texto-base - Empreendedorismo corporativ => inaccessible chars=0 formato=reader-auth status=inaccessible falha=reader-auth falha=sem-conteudo-para-gravar
+[2026-12-03T19:10:46.496Z]     clique-caminho id=291914 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:11:42.220Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788597028089/pageid/137 janelas=2
+[2026-12-03T19:11:42.220Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:11:42.225Z]   3/S3 - Texto-base - Empreendedorismo: dando asa => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:11:50.079Z]     clique-caminho id=291915 via=navegacao-mesma-janela
+[2026-12-03T19:12:39.939Z]     extracao id=undefined win=ava.univesp.br/mod/lti/view.php janelas=2
+[2026-12-03T19:12:39.939Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:12:39.941Z]   3/S3 - Texto-base - Empreendedorismo: dando asa => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:12:44.920Z]     clique-caminho id=291917 via=navegacao-mesma-janela
+[2026-12-03T19:12:44.926Z]   3/S3 - Aprofundando o tema P├ígina => integral chars=1277 
+[2026-12-03T19:12:52.321Z]     clique-caminho id=291918 via=navegacao-mesma-janela
+[2026-12-03T19:12:52.324Z]   3/S3 - Em s├¡ntese P├ígina => partial chars=0 
+[2026-12-03T19:12:52.328Z] SEMANA 4 recursos=9
+[2026-12-03T19:13:01.755Z]     clique-caminho id=292514 via=navegacao-mesma-janela
+[2026-12-03T19:13:01.760Z]   4/S4 - In├¡cio P├ígina => integral chars=4015 
+[2026-12-03T19:13:09.425Z]     clique-caminho id=292515 via=navegacao-mesma-janela
+[2026-12-03T19:13:09.429Z]   4/S4 - Videoaulas P├ígina => integral chars=428 
+[2026-12-03T19:13:15.948Z]     clique-caminho id=292516 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:14:09.416Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788580553338/pageid/170 janelas=2
+[2026-12-03T19:14:09.416Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:14:09.446Z]   4/S4 - Texto-base - Empreendedorismo (Leia o Ca => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:14:15.876Z]     clique-caminho id=292517 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:15:09.365Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9786587052045/pageid/106 janelas=2
+[2026-12-03T19:15:09.365Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:15:09.367Z]   4/S4 - Texto-base - Empreendedorismo corporativ => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:15:16.501Z]     clique-caminho id=292518 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:15:49.222Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9788566103144/pageid/11 janelas=2
+[2026-12-03T19:15:49.222Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=reader-auth
+[2026-12-03T19:15:49.564Z]   4/S4 - Texto-base - Plano de neg├│cios: exemplos => inaccessible chars=0 formato=reader-auth status=inaccessible falha=reader-auth falha=sem-conteudo-para-gravar
+[2026-12-03T19:15:55.551Z]     clique-caminho id=292519 via=janela-aberta alvo=www.youtube.com/watch
+[2026-12-03T19:15:55.556Z]   4/S4 - V├¡deo-base - Como fazer um plano de neg├│ => inaccessible chars=0 destino-sem-texto-consultavel
+[2026-12-03T19:16:01.463Z]     clique-caminho id=292520 via=janela-aberta alvo=www.youtube.com/watch
+[2026-12-03T19:16:01.470Z]   4/S4 - V├¡deo-base - Planejamento estrat├⌐gico de => inaccessible chars=0 destino-sem-texto-consultavel
+[2026-12-03T19:16:08.989Z]     clique-caminho id=292522 via=navegacao-mesma-janela
+[2026-12-03T19:16:08.998Z]   4/S4 - Aprofundando o tema P├ígina => integral chars=1457 
+[2026-12-03T19:16:15.979Z]     clique-caminho id=292523 via=navegacao-mesma-janela
+[2026-12-03T19:16:15.985Z]   4/S4 - Em s├¡ntese P├ígina => integral chars=1989 
+[2026-12-03T19:16:15.991Z] SEMANA 5 recursos=9
+[2026-12-03T19:16:22.928Z]     clique-caminho id=292906 via=navegacao-mesma-janela
+[2026-12-03T19:16:22.934Z]   5/S5 - In├¡cio P├ígina => integral chars=5004 
+[2026-12-03T19:16:30.497Z]     clique-caminho id=292907 via=navegacao-mesma-janela
+[2026-12-03T19:16:30.502Z]   5/S5 - Videoaulas P├ígina => integral chars=448 
+[2026-12-03T19:16:37.716Z]     clique-caminho id=292909 via=navegacao-mesma-janela
+[2026-12-03T19:17:32.247Z]     extracao id=undefined win=ava.univesp.br/mod/lti/view.php janelas=2
+[2026-12-03T19:17:32.247Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:17:32.251Z]   5/S5 - Texto-base - Empreendedorismo: dando asa => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:17:39.015Z]     clique-caminho id=292910 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:17:52.749Z]     extracao id=undefined win=plataforma.bvirtual.com.br/Leitor/Publicacao/173412/pdf/90 janelas=2
+[2026-12-03T19:17:52.749Z]     attempts id=undefined pagina-lida | tela-selecao=selecao-ids-reais | formato=pdf | leitor-preferido=classic | selecionar-classic=id:pdf | dialogo-continuar=sem-dialogo | sumario-entradas=22 | localizar=unidade-dividida-no-sumario inicio=primeira (partes=2) | navegar-sumario=ok | pagina-inicial=78 | fronteira=94 | janela-intervalo-ava=79..93 | paginas-extraidas=15 sem-texto=0 parada=fim-do-capitulo | camada=dom status=partial parada=fim-do-capitulo sequencia=ausentes=0,duplicadas=false fronteira=alcancada | fronteira-ambigua-item-sem-numeracao
+[2026-12-03T19:17:52.753Z]   5/S5 - Texto-base - Empreendedorismo (Leia a un => partial chars=29097 formato=pdf status=partial falha=-
+[2026-12-03T19:17:59.239Z]     clique-caminho id=292912 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:19:00.925Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9786559774517/pageid/34 janelas=2
+[2026-12-03T19:19:00.925Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:19:00.926Z]   5/S5 - Texto-base - Plano de neg├│cios: seu guia => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:19:07.154Z]     clique-caminho id=292914 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:20:01.242Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9786559774517/pageid/57 janelas=2
+[2026-12-03T19:20:01.242Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:20:01.243Z]   5/S5 - Texto-base - Plano de neg├│cios: seu guia => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:20:08.015Z]     clique-caminho id=292921 via=janela-aberta alvo=ava.univesp.br/mod/lti/launch.php
+[2026-12-03T19:20:58.957Z]     extracao id=undefined win=app.minhabiblioteca.com.br/reader/books/9786559774517/pageid/69 janelas=2
+[2026-12-03T19:20:58.957Z]     attempts id=undefined leitor-ja-aberto-sem-goto | classificacao=pageid | leitor-nao-carregou
+[2026-12-03T19:20:58.959Z]   5/S5 - Texto-base - Plano de neg├│cios: seu guia => inaccessible chars=0 formato=pageid status=inaccessible falha=no-text falha=sem-conteudo-para-gravar
+[2026-12-03T19:21:11.487Z]     clique-caminho id=292923 via=navegacao-mesma-janela
+[2026-12-03T19:21:11.492Z]   5/S5 - Aprofundando o tema P├ígina => integral chars=326 
+[2026-12-03T19:22:32.291Z]   5/S5 - Em s├¡ntese P├ígina => integral chars=1722 
+[2026-12-03T19:22:32.292Z] FIM disciplina=ADM270 total=44 {"total":44,"integral":21,"partial":3,"no_text":0,"failed":19,"unclassified":1}
+[2026-12-03T19:22:32.294Z] CONCLUIDO=[{"disciplina":"ADM270","total":44,"groups":{"total":44,"integral":21,"partial":3,"no_text":0,"failed":19,"unclassified":1},"status":"REVIEW"}]

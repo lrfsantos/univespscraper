@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-03T14:36:41.372Z",
+  "date": "2026-12-03T19:43:23.823Z",
   "summary": {
-    "total": 9,
-    "passed": 9,
+    "total": 12,
+    "passed": 12,
     "failed": 0
   },
   "results": [
@@ -53,6 +53,24 @@
       "title": "ExibicaoAtual (leitor classico-style): caminho shown preservado",
       "status": "PASS",
       "detail": "paginas=3 parada=paginas-extraidas=3 sem-texto=0 parada=fim-do-capitulo"
+    },
+    {
+      "id": "F8-7",
+      "title": "Fronteira existe, navegacao falhou, sem janela AVA: walk nao comeca (fail-closed)",
+      "status": "PASS",
+      "detail": "parada=paginas-extraidas=0 sem-texto=0 parada=sem-fronteira falha=pearson-falhou-select"
+    },
+    {
+      "id": "F8-7b",
+      "title": "Fronteira existe, navegacao falhou, COM janela AVA: extrai limitado com ref pre-salto",
+      "status": "PASS",
+      "detail": "paginas=2 texto-ok=true ok=true"
+    },
+    {
+      "id": "F8-8",
+      "title": "Fronteira ausente (ultima unidade): tag distinta e walk com ref pre-salto",
+      "status": "PASS",
+      "detail": "paginas=3 texto-ok=true ok=false"
     },
     {
       "id": "F8-6",
