@@ -16,7 +16,7 @@ const markdown = require('../src/extract/markdown');
 const learning = require('./lib/reader-learning');
 const reconcile = require('./lib/reconcile');
 const urlCapture = require('./lib/url-capture');
-const { seguirDestinoUrl, aguardarPopupFinal } = require('./lib/url-navigation');
+const { seguirDestinoUrl, aguardarPopupFinal, urlDe } = require('./lib/url-navigation');
 const { seguirBvirtual } = require('./lib/bvirtual-nav');
 const { classificarLeitor, avaliarEvidenciasLeitor, hostnameDe, deveGravarConteudo, ehDominioInstitucional, devePersistirBook, persistirMarkdownBook, decidirExtracaoLeitor } = require('./lib/reader-classifier');
 const pdfFlow = require('./lib/pdf-flow');
@@ -70,6 +70,7 @@ const RESOURCE_RE = /\/mod\/(page|url|resource|lti|book)\/view\.php\?|\.pdf($|[?
 // (poc/lib/url-navigation.js) clica no link real e escolhe a aba final.
 //
 // Clique REAL no link do recurso dentro da página da disciplina (como usuário).
+const urlPath = (u) => { try { const x = new URL(u); return x.host + x.pathname; } catch { return String(u || '').slice(0, 60); } };
 async function clickResource(app, win, courseUrl, id, resourceUrl) {
   if (!RESOURCE_RE.test(String(resourceUrl || ''))) return null;
   if (!(await gotoSafe(win, courseUrl))) return null;
@@ -105,20 +106,35 @@ async function clickResource(app, win, courseUrl, id, resourceUrl) {
   if (!clicked) return null;
   const popup = await popupPromise;
   if (popup) {
-    return await aguardarPopupFinal(app, popup, courseUrl, (m) => log(`    popup-sem-destino id=${id} motivo=${m}`));
+    // O popup nasce no view LTI do AVA (intermediária) e REDIRECIONA sozinho
+    // (middleware bvirtual → leitor). Chamar seguirDestinoUrl aqui clica em
+    // links de uma página de redirect e quebra o estado (run7: alvo=null →
+    // goto na janela principal errada → tela de seleção nunca reconhecida).
+    // Espera o popup SAIR do AVA antes de decidir o destino (prova v11).
+    const prazoRedirect = Date.now() + 30000;
+    while (Date.now() < prazoRedirect) {
+      const up = urlDe(popup);
+      if (up && !/ava\.univesp\.br/i.test(up)) break;
+      await popup.waitForTimeout(500).catch(() => {});
+    }
+    const t = await aguardarPopupFinal(app, popup, courseUrl, (m) => log(`    popup-sem-destino id=${id} motivo=${m}`));
+    log(`    clique-caminho id=${id} via=popup alvo=${t ? urlPath(typeof t.url === 'function' ? t.url() : '') : 'null'}`);
+    return t;
   }
   await win.waitForTimeout(700);
   // Moodle abre materiais em nova aba; seguir a janela criada pelo clique.
   const opened = app.windows().filter((w) => !baseline.has(w));
   if (opened.length === 1) {
     const u = typeof opened[0].url === 'function' ? opened[0].url() : '';
-    return urlCapture.AVA_URL_VIEW_RE.test(String(u)) ? (await seguirDestinoUrl(app, opened[0], courseUrl) || null) : opened[0];
+    const t = urlCapture.AVA_URL_VIEW_RE.test(String(u)) ? (await seguirDestinoUrl(app, opened[0], courseUrl) || null) : opened[0];
+    log(`    clique-caminho id=${id} via=janela-aberta alvo=${t ? urlPath(typeof t.url === 'function' ? t.url() : '') : 'null'}`);
+    return t;
   }
-  if (opened.length > 1) return null; // ambiguidade: falha conservadora
+  if (opened.length > 1) { log(`    clique-caminho id=${id} via=ambiguo janelas=${opened.length}`); return null; } // ambiguidade: falha conservadora
   await win.waitForTimeout(700);
   const after = win.url();
-  if (urlCapture.AVA_URL_VIEW_RE.test(String(after))) return await seguirDestinoUrl(app, win, courseUrl) || null;
-  if (after !== before && (String(after).includes('id=' + id) || String(after).includes('assets.univesp.br'))) return win;
+  if (urlCapture.AVA_URL_VIEW_RE.test(String(after))) { const t = await seguirDestinoUrl(app, win, courseUrl) || null; log(`    clique-caminho id=${id} via=destino-url-mesma-janela alvo=${t ? urlPath(typeof t.url === 'function' ? t.url() : '') : 'null'}`); return t; }
+  if (after !== before && (String(after).includes('id=' + id) || String(after).includes('assets.univesp.br'))) { log(`    clique-caminho id=${id} via=navegacao-mesma-janela`); return win; }
   log(`    clique-sem-navegacao id=${id} antes=${books.sanitizeUrlForReport(before)} depois=${books.sanitizeUrlForReport(after)} janelas=${app.windows().length}`);
   return null;
 }
@@ -245,6 +261,7 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
         // jaAberto: a janela foi aberta pelo clique e JÁ contém o recurso —
         // re-goto destruiria o estado do leitor (achado do diagnóstico real v4).
         const res = await withTimeout(books.extractBook({ app, win, launchUrl: r.url, expected, opts: { ...opts, jaAberto: true } }), 300000, 'book');
+        log(`    extracao id=${r.id} win=${urlPath(typeof win.url === 'function' ? win.url() : '')} janelas=${app.windows().length}`);
         // Diagnóstico: attempts sanitizados em TODA falha de livro (sem isso,
         // corridas completas não deixam rastro do walk — achado run3/run4).
         if (!res || res.status === 'inaccessible' || res.status === 'failed' || !(res.text || '').trim()) {

@@ -108,7 +108,7 @@ function mkEl(tag, props = {}) {
 function betaF8Dom(knobs = {}) {
   const Trender = knobs.renderMs != null ? knobs.renderMs : 700;
   const spread = !!knobs.spread;
-  const entryPages = { 0: 1, 1: 45 };
+  const entryPages = knobs.entryPages || { 0: 1, 1: 45 };
   const state = { page: 1, prevPage: 1, overlayOpen: true, openerClicks: 0, boundaryClicks: 0 };
   let vClock = 0;
   let navClock = -1e9;
@@ -154,13 +154,16 @@ function betaF8Dom(knobs = {}) {
       this.clicked = true;
       state.overlayOpen = false;
       attachItems();
+      // knob: a fronteira EXISTE no sumário, mas a navegação falha (sem
+      // mudança de página — navFronteira esgota e confirma false).
+      if (knobs.fronteiraNaoNavega && i === 1) return;
       navigate(entryPages[i]);
     };
     items.push(it);
     return it;
   };
   mkItem(0);
-  mkItem(1);
+  if (!knobs.semFronteira) mkItem(1);
 
   const opener = mkEl('button', { id: 'summary-btn', text: 'Sumário' });
   opener.click = function () {
@@ -318,6 +321,40 @@ const joined = (arr) => arr.join('\n\n');
     const good = r && r.pagesExtracted === 3
       && textOf(r) === joined([TXT(1), TXT(2), TXT(3)]);
     record({ id: 'F8-5', title: 'ExibicaoAtual (leitor classico-style): caminho shown preservado', status: ok(good), detail: `paginas=${r && r.pagesExtracted} parada=${(r.attempts.find((a) => a.includes('parada=')) || '')}` });
+  }
+
+  // F8-7 — Ressalva do auditor: fronteira EXISTE no sumário, navegação FALHA,
+  // SEM janela do AVA → fim desconhecido, walk NÃO começa (fail-closed; não
+  // invadiria a unidade seguinte). Cenário distinto da última unidade.
+  {
+    const { r } = await runFlow({ fronteiraNaoNavega: true }, { chapter: 'Unidade 1: Fundamentos' }, {});
+    const good = r && r.ok === false
+      && hasIn(r.attempts, 'walk-bloqueado-fronteira-existente-nao-navegada')
+      && hasIn(r.attempts, 'fronteira-nao-navegavel')
+      && hasIn(r.attempts, 'paginas-extraidas=0');
+    record({ id: 'F8-7', title: 'Fronteira existe, navegacao falhou, sem janela AVA: walk nao comeca (fail-closed)', status: ok(good), detail: `parada=${(r.attempts.find((a) => a.includes('parada=')) || '')} falha=${r.failureType || ''}` });
+  }
+
+  // F8-7b — Mesmo cenário COM janela do AVA (pageRange): walk limitado ao
+  // intervalo declarado com referência pré-salto (o pouso é a 1ª página).
+  {
+    const { r } = await runFlow({ fronteiraNaoNavega: true, entryPages: { 0: 2, 1: 45 } }, { chapter: 'Unidade 1: Fundamentos', hasPageRange: true, pageRange: { start: 1, end: 3 } }, {});
+    const expect = joined([TXT(2), TXT(3)]);
+    const good = r && r.pagesExtracted === 2 && textOf(r) === expect
+      && hasIn(r.attempts, 'fronteira-nao-navegavel')
+      && hasIn(r.attempts, 'referencia-pre-salto=ok');
+    record({ id: 'F8-7b', title: 'Fronteira existe, navegacao falhou, COM janela AVA: extrai limitado com ref pre-salto', status: ok(good), detail: `paginas=${r && r.pagesExtracted} texto-ok=${r && textOf(r) === expect} ok=${r && r.ok}` });
+  }
+
+  // F8-8 — Fronteira AUSENTE no sumário (última unidade): cenário DISTINTO —
+  // walk permitido com referência pré-salto e tag explícita.
+  {
+    const { r } = await runFlow({ semFronteira: true, entryPages: { 0: 2, 1: 45 } }, { chapter: 'Unidade 1: Fundamentos' }, { pearsonMaxPages: 3 });
+    const expect = joined([TXT(2), TXT(3), TXT(4)]);
+    const good = r && r.pagesExtracted === 3 && textOf(r) === expect
+      && hasIn(r.attempts, 'fronteira-ausente-no-sumario=ultima-unidade')
+      && hasIn(r.attempts, 'referencia-pre-salto=ok');
+    record({ id: 'F8-8', title: 'Fronteira ausente (ultima unidade): tag distinta e walk com ref pre-salto', status: ok(good), detail: `paginas=${r && r.pagesExtracted} texto-ok=${r && textOf(r) === expect} ok=${r && r.ok}` });
   }
 
   // F8-6 — Regex do sumário da COLEÇÃO: "Unidade N" agora navega (achado Frente

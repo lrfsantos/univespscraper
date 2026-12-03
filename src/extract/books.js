@@ -2076,6 +2076,9 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
     const boundary = pearson.chapterEndBoundary(toc, entry);
     let startPage = null;
     let endPage = null;
+    // Ressalva do auditor (F8): fronteira EXISTENTE no sumário com navegação
+    // falhada ≠ última unidade (fronteira ausente) — cenários distintos.
+    let fronteiraExisteMasFalhou = false;
 
     if (reader === 'beta') {
       const cur = await driver.readCurrentPage();
@@ -2124,7 +2127,13 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
           // janela indefinida aqui; com pageRange do AVA o fim vem dele (§2).
           endPage = null;
           attempts.push('fronteira-nao-navegavel motivo=' + (nav.reason || 'indefinido'));
+          fronteiraExisteMasFalhou = true;
         }
+      } else {
+        // Ressalva do auditor (F8): fronteira AUSENTE no sumário = última
+        // unidade (walk permitido, referência pré-salto) — cenário distinto
+        // da fronteira existente com navegação falhada (flag acima).
+        attempts.push('fronteira-ausente-no-sumario=ultima-unidade');
       }
     } else {
       startPage = entry.dataPagina != null ? entry.dataPagina : null;
@@ -2188,12 +2197,21 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
           attempts.push('assentamento-fronteira-nao-concluido');
           stoppedBy = stoppedBy || 'assentamento-fronteira';
         }
+        // Ressalva do auditor (F8): fronteira EXISTENTE no sumário com
+        // navegação falhada e SEM janela do AVA — fim desconhecido, o walk
+        // poderia invadir a unidade seguinte → fail-closed (não começa).
+        if (fronteiraExisteMasFalhou && !endFromAva) {
+          fronteiraAssentada = false;
+          attempts.push('walk-bloqueado-fronteira-existente-nao-navegada');
+          stoppedBy = stoppedBy || 'fronteira-existente-nao-navegada';
+        }
         // Referência da 1ª página: no ramo SEM fronteira navegável (última
-        // unidade) o walk parte da própria página de pouso — exigir diferença
-        // do walkStart (= o pouso) rejeitaria sempre; usa o conteúdo PRÉ-salto.
-        // Com fronteira confirmada, walkStart (= página da fronteira) prevalece
-        // (regra F8 aprovada: a página da fronteira nunca vira conteúdo).
-        const refPrimeira = endPage == null && preJumpAlts && preJumpAlts.length ? preJumpAlts : walkStartAlts;
+        // unidade) E quando a fronteira EXISTE mas a navegação falhou (o pouso
+        // é a própria 1ª página nos dois casos) — exigir diferença do walkStart
+        // rejeitaria sempre; usa o conteúdo PRÉ-salto. Com fronteira confirmada,
+        // walkStart (= página da fronteira) prevalece (regra F8 aprovada: a
+        // página da fronteira nunca vira conteúdo).
+        const refPrimeira = (endPage == null || fronteiraExisteMasFalhou) && preJumpAlts && preJumpAlts.length ? preJumpAlts : walkStartAlts;
         // Beta: navega pelo campo de página; a página só é aceita quando o
         // ESTADO do leitor confirma a navegação (valor do input == página
         // solicitada; #ExibicaoAtual quando presente) e o conteúdo é DISTINTO

@@ -234,10 +234,16 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
   // sem mudança de conteúdo → página não confirmada).
   {
     const toc = ['Unidade 1: Fundamentos', 'Unidade 2: Prática'];
-    const d = betaDriver({ toc, entryPages: { 0: 3, 1: 40 } });
-    d.readNavState = async () => ({ input: d._req != null ? d._req : null, shown: null });
+    const ep15 = { 0: 3, 1: 40 };
+    const d = betaDriver({ toc, entryPages: ep15 });
+    // Fronteira CONFIRMA (como no real, o clique muda o estado); o walk que
+    // falha na confirmação da página (conteúdo travado, §5).
+    let inputNow15 = 3;
+    const origClick15 = d.clickTocEntry;
+    d.clickTocEntry = async (reader, n) => { const okR = await origClick15(reader, n); if (okR && n != null) inputNow15 = ep15[n]; return okR; };
+    d.readNavState = async () => ({ input: inputNow15, shown: null });
     const origNav = d.navigateToPage;
-    d.navigateToPage = async (p) => { d._req = p; return origNav(p); };
+    d.navigateToPage = async (p) => { inputNow15 = p; return origNav(p); };
     d.readPageAlts = async () => [TXT(3)]; // conteúdo TRAVADO: leitor não navegou
     const r = await books.extractPearsonViaDriver(d, { chapter: 1 }, { maxPages: 20, format: 'pdf' });
     const good = r.ok === false
@@ -365,8 +371,14 @@ function classicDriver({ toc, entryPages, failFrom, failReason }) {
   // conteúdo antigo (não vazio) permanece → partial (pagina não confirmada).
   {
     const toc = ['Unidade 1: Fundamentos', 'Unidade 2: Prática'];
-    const d = betaDriver({ toc, entryPages: { 0: 3, 1: 8 } });
-    d.readNavState = async () => ({ input: 3, shown: null }); // input programático
+    const ep25 = { 0: 3, 1: 8 };
+    const d = betaDriver({ toc, entryPages: ep25 });
+    // Fronteira CONFIRMA (clique muda o estado); o walk falha: conteúdo
+    // antigo, não vazio, permanece (§5 — nunca confirmar por input sozinho).
+    let inputNow25 = 3;
+    const origClick25 = d.clickTocEntry;
+    d.clickTocEntry = async (reader, n) => { const okR = await origClick25(reader, n); if (okR && n != null) inputNow25 = ep25[n]; return okR; };
+    d.readNavState = async () => ({ input: inputNow25, shown: null });
     d.readPageAlts = async () => [TXT(2)]; // conteúdo antigo, não vazio, travado
     const r = await books.extractPearsonViaDriver(d, { chapter: 'Unidade 1: Fundamentos' }, { maxPages: 20, format: 'pdf' });
     const good = r.ok === false
