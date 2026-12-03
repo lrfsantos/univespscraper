@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-03T00:16:41.076Z",
+  "ts": "2026-12-03T01:56:51.780Z",
   "results": [
     {
       "id": "V-1",
@@ -29,7 +29,7 @@
       "id": "V-5",
       "title": "3: timeout aborta a requisição subjacente (AbortSignal), status video-registrado com motivo",
       "status": "PASS",
-      "detail": "status=video-registrado note=transcrição não obtida: timeout (a requisição foi abortada) ms=747"
+      "detail": "status=video-registrado note=transcrição não obtida: timeout (a requisição foi abortada) ms=808"
     },
     {
       "id": "V-6",

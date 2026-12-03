@@ -416,8 +416,10 @@ async function readEpubActiveDocument(app) {
 }
 
 // Navega para um capítulo via sumário acessível do leitor ("Acesse Capítulo N ...").
+// F8: sumário da COLEÇÃO usa "Unidade N" (achado Frente 7 — regex /capítulo N/i
+// não casava); aceita ambos.
 async function navigateEpubViaToc(app, chapter) {
-  const capRe = new RegExp(`cap[ií]tulo\\s*${chapter}\\b`, 'i');
+  const capRe = new RegExp(`(?:cap[ií]tulo|unidade)\\s*${chapter}\\b`, 'i');
   for (const w of allWindows(app)) {
     try {
       const ok = await w.evaluate((re) => {
@@ -2054,10 +2056,10 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
   const extractPearsonRange = async (reader, toc, entry) => {
     // 8) Navega pelo SUMÁRIO até o capítulo e descobre a fronteira final
     //    (próximo item de MESMO nível estrutural). NUNCA "próxima página".
-    // §5: assinatura do conteúdo ANTES de qualquer navegação (referência para
-    // provar a PRIMEIRA página por mudança real, não por conteúdo antigo).
-    const beforeNavAlts = await driver.readPageAlts();
-    const beforeFirstSig = (beforeNavAlts || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
+    // §5/F8: a referência de conteúdo antigo para a 1ª página é capturada NO
+    // INÍCIO DO WALK (abaixo) — após a navegação de fronteira, que é o estado
+    // real de partida. A página da fronteira nunca pode ser capturada como
+    // conteúdo do capítulo (corrida constatada na expansão Beta).
     const clickedTarget = await driver.clickTocEntry(reader, reader === 'beta' ? entry.summaryItemIndex : entry.dataPagina);
     attempts.push('navegar-sumario=' + (clickedTarget ? 'ok' : 'nao'));
     await driver.waitFor(2000);
@@ -2148,6 +2150,24 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
       if (endPage == null) stoppedBy = 'sem-fronteira';
       const lastPage = endPage != null ? Math.min(endPage - 1, startPage + maxPages - 1) : (startPage + maxPages - 1);
       if (reader === 'beta') {
+        // F8: assenta o conteúdo APÓS a navegação de fronteira antes de usá-lo
+        // como referência de stale (o walk parte da página da fronteira; conteúdo
+        // em transição não serve de referência). Estabilidade por ≥2 leituras
+        // após ≥3 polls (~1,2s) elimina o lag de render da fronteira. A página
+        // física de partida distingue "leitor já na página inicial" (conteúdo
+        // igual = legítimo) de "walk parte de OUTRA página" (igual = stale,
+        // nunca capturar).
+        const sigOf = (a) => (a || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
+        let stableSig = sigOf(await driver.readPageAlts());
+        for (let j = 1; j <= 8; j++) {
+          await driver.waitFor(400);
+          const s = sigOf(await driver.readPageAlts());
+          if (j >= 3 && s === stableSig) break;
+          stableSig = s;
+        }
+        const walkStartSig = stableSig;
+        const walkStartPage = await driver.readCurrentPage();
+        const walkFromOtherPage = !!(walkStartPage && walkStartPage.page != null && Number(walkStartPage.page) !== startPage);
         // Beta: navega pelo campo de página; a página só é aceita quando o
         // ESTADO do leitor confirma a navegação (valor do input == página
         // solicitada; #ExibicaoAtual quando presente) e o conteúdo é DISTINTO
@@ -2164,24 +2184,43 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
             await driver.waitFor(300);
             const st = await driver.readNavState();
             // §5: o input é preenchido por NÓS (programático) — nunca é prova
-            // sozinha. Confirmação exige evidência INDEPENDENTE (#ExibicaoAtual
-            // mostrando a página) ou mudança REAL de conteúdo (assinatura ≠
-            // assinatura de referência — na 1ª página, capturada ANTES da
-            // navegação; nas seguintes, a da página anterior).
-            if (st && st.shown === p) { confirmed = true; break; }
-            if (st && st.shown == null && st.input === p) {
+            // sozinha. Confirmação exige evidência INDEPENDENTE: #ExibicaoAtual
+            // (leitor clássico) OU aria-label do próprio leitor (leitor Beta
+            // novo — F8) OU mudança REAL de conteúdo (assinatura ≠ assinatura
+            // de referência — na 1ª página, capturada ANTES da navegação; nas
+            // seguintes, a da página anterior).
+            if (st && (st.shown === p || st.ariaPage === p)) { confirmed = true; break; }
+            if (st && st.shown == null && st.ariaPage == null && st.input === p) {
               const altsNow = await driver.readPageAlts();
               const sigNow = (altsNow || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim() || '<vazio>';
-              const refSig = prevAltsSig !== null ? prevAltsSig : beforeFirstSig;
+              const refSig = prevAltsSig !== null ? prevAltsSig : walkStartSig;
               if (sigNow !== '<vazio>' && sigNow !== refSig) { confirmed = true; break; }
             }
           }
           if (!confirmed) { attempts.push('pagina-nao-confirmada-solicitada=' + p); stoppedBy = stoppedBy || 'pagina-nao-confirmada'; break; }
-          const alts = await driver.readPageAlts();
-          const t = (alts || []).map((s) => String(s || '').trim()).filter(Boolean).join('\n').trim();
-          // Conteúdo antigo/repetido: assinatura idêntica à página anterior.
-          const sig = t || '<vazio>';
-          if (prevAltsSig !== null && sig === prevAltsSig) {
+          // F8 — assentamento: o ESTADO do leitor confirma a navegação, mas o
+          // conteúdo pode ainda estar em transição (corrida constatada na
+          // expansão Beta: captura pós-salto pegou conteúdo da página anterior
+          // mesmo com navegação correta). Captura só quando 2 leituras
+          // consecutivas do alt são IGUAIS E ≠ assinatura da página anterior
+          // (stale); ao esgotar o limite, captura a última leitura e a guarda
+          // `conteudo-repetido` abaixo segue fail-closed — conteúdo velho
+          // nunca entra na saída.
+          const staleRef = prevAltsSig !== null ? prevAltsSig : walkStartSig;
+          let alts = await driver.readPageAlts();
+          let sig = sigOf(alts);
+          for (let j = 0; j < 8; j++) {
+            await driver.waitFor(400);
+            alts = await driver.readPageAlts();
+            const sig2 = sigOf(alts);
+            const settled = sig2 === sig && sig2 !== staleRef;
+            sig = sig2;
+            if (settled) break;
+          }
+          const t = sig === '<vazio>' ? '' : sig;
+          // Conteúdo antigo/repetido: assinatura idêntica à página anterior
+          // (pode ocorrer ao esgotar o assentamento — nunca entra na saída).
+          if (sig === staleRef && (prevAltsSig !== null || walkFromOtherPage)) {
             attempts.push('conteudo-repetido-pagina=' + p);
             stoppedBy = stoppedBy || 'conteudo-repetido';
             break;
@@ -2486,7 +2525,11 @@ async function tryPearsonAutomation({ app, win, expected = {}, opts = {} }) {
         const v = inp ? parseInt(inp.value, 10) : NaN;
         const ex = document.getElementById('ExibicaoAtual');
         const s = ex ? parseInt((ex.textContent || '').replace(/\D+/g, ''), 10) : NaN;
-        return { input: Number.isFinite(v) ? v : null, shown: Number.isFinite(s) ? s : null };
+        // F8: aria-label do PRÓPRIO leitor ("Atualmente na página X de N") —
+        // declaração do leitor sobre a página efetiva; independente do input
+        // programático (§5) e presente no leitor Beta novo (sem #ExibicaoAtual).
+        const m = inp ? (inp.getAttribute('aria-label') || '').match(/p[aá]gina\s+(\d+)/i) : null;
+        return { input: Number.isFinite(v) ? v : null, shown: Number.isFinite(s) ? s : null, ariaPage: m ? parseInt(m[1], 10) : null };
       }).catch(() => null),
       // 7.4: sinal observável de navegação independente do input programático —
       // página corrente na URL /pdf/N (navegação por sumário é dirigida por URL).

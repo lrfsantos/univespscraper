@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T00:17:56.859Z",
+  "date": "2026-12-03T01:58:28.249Z",
   "summary": {
     "total": 9,
     "passed": 9,
@@ -8,9 +8,9 @@
   "results": [
     {
       "id": "F1",
-      "title": "Overlay fecha apos 1a navegacao: adaptador reabre o sumario e confirma fronteira",
+      "title": "Overlay fecha apos 1a navegacao: adaptador reabre o sumario e confirma fronteira (F8: walk extrai)",
       "status": "PASS",
-      "detail": "openerClicks=1 confirmada=true janela=true"
+      "detail": "openerClicks=1 confirmada=true janela=true walk=paginas-extraidas=5 sem-texto=0 parada=fim-do-capitulo"
     },
     {
       "id": "F2",
@@ -20,9 +20,9 @@
     },
     {
       "id": "F3",
-      "title": "2o clique funciona: navegacao confirmada (fronteira=45 confirmada)",
+      "title": "2o clique funciona: navegacao confirmada (fronteira=45 confirmada; F8: walk extrai)",
       "status": "PASS",
-      "detail": "boundaryClicks=1 confirmada=true"
+      "detail": "boundaryClicks=1 confirmada=true walk=paginas-extraidas=5 sem-texto=0 parada=fim-do-capitulo"
     },
     {
       "id": "F4",
@@ -56,9 +56,9 @@
     },
     {
       "id": "F7",
-      "title": "Fronteira confirmada: janela [1,6) derivada do AVA; walk fail-closed (0 paginas)",
+      "title": "Fronteira confirmada: janela [1,6) derivada do AVA; walk extrai 5 paginas (F8)",
       "status": "PASS",
-      "detail": "confirmada=true janela=true walk=paginas-extraidas=0 sem-texto=0 parada=pagina-nao-confirmada"
+      "detail": "confirmada=true janela=true walk=paginas-extraidas=5 sem-texto=0 parada=fim-do-capitulo texto-ok=true"
     }
   ]
 }

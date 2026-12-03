@@ -9,13 +9,18 @@ const books = require('../src/extract/books');
 // overlay do sumário DESAPARECE após a primeira navegação por sumário; não há
 // #ExibicaoAtual na UI atual. Mocks stateful reproduzem isso.
 //
-// NOTA (limitação declarada): o WALK de páginas tem a regra §5 (1ª página exige
-// mudança real de assinatura) — com o leitor já na página inicial da unidade, a
-// navegação do alvo é no-op e a 1ª página do walk não confirma (0 páginas,
-// partial). Isso é FORA do escopo autorizado desta correção (justificativa
-// enviada ao auditor) e NÃO é mascarado aqui: os testes abaixo afirmam o
-// comportamento da FRONTEIRA (marcadores, endPage, janela do AVA) e o
-// fail-closed do walk (nunca inventa páginas).
+// NOTA (atualizada pela FRENTE 8): a limitação abaixo foi RESOLVIDA pela F8 —
+// com a referência walkStartSig (conteúdo assentado NO INÍCIO DO WALK, pós-
+// navegação de fronteira), a 1ª página do walk passa a ser provada por
+// mudança real (TXT(1) ≠ TXT(45) da fronteira) e o walk EXTRAI. Os testes
+// F1/F3/F7 foram atualizados para o comportamento novo (extração correta);
+// o fail-closed da FRONTEIRA (F4/F4b/F5/F6/F6b — stale nunca vira endPage)
+// permanece intacto.
+//
+// NOTA ORIGINAL (7.4): o WALK de páginas tinha a regra §5 (1ª página exige
+// mudança real de assinatura) — com o leitor já na página inicial da unidade,
+// a navegação do alvo era no-op e a 1ª página do walk não confirmava (0
+// páginas, partial).
 
 const OUT = path.join(__dirname, '..', 'audit-temp', 'FRENTE7_FRONTEIRA_RESULTS.json');
 const results = [];
@@ -245,11 +250,12 @@ const JANELA = 'janela-intervalo-ava=1..5';
   // F1 — Sumário fecha após a primeira navegação → adaptador REABRE e confirma.
   {
     const { r, dom } = await runFlow({}, RANGE, {});
-    const good = r && r.ok === false && String(r.failureType || '').startsWith('pearson-falhou-')
+    const good = r && r.ok === true
       && dom.state.openerClicks >= 1
       && has(r.attempts, CONFIRMED)
-      && has(r.attempts, JANELA);
-    record({ id: 'F1', title: 'Overlay fecha apos 1a navegacao: adaptador reabre o sumario e confirma fronteira', status: ok(good), detail: `openerClicks=${dom.state.openerClicks} confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)}` });
+      && has(r.attempts, JANELA)
+      && hasIn(r.attempts, 'parada=fim-do-capitulo');
+    record({ id: 'F1', title: 'Overlay fecha apos 1a navegacao: adaptador reabre o sumario e confirma fronteira (F8: walk extrai)', status: ok(good), detail: `openerClicks=${dom.state.openerClicks} confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')}` });
   }
 
   // F2 — Primeiro acesso/clique da fronteira falha → UMA tentativa de recuperação.
@@ -270,8 +276,8 @@ const JANELA = 'janela-intervalo-ava=1..5';
     const good = r && has(r.attempts, CONFIRMED)
       && dom.state.boundaryClicks === 1
       && dom.state.openerClicks === 2
-      && hasIn(r.attempts, 'parada=pagina-nao-confirmada');
-    record({ id: 'F3', title: '2o clique funciona: navegacao confirmada (fronteira=45 confirmada)', status: ok(good), detail: `boundaryClicks=${dom.state.boundaryClicks} confirmada=${has(r.attempts, CONFIRMED)}` });
+      && hasIn(r.attempts, 'parada=fim-do-capitulo');
+    record({ id: 'F3', title: '2o clique funciona: navegacao confirmada (fronteira=45 confirmada; F8: walk extrai)', status: ok(good), detail: `boundaryClicks=${dom.state.boundaryClicks} confirmada=${has(r.attempts, CONFIRMED)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')}` });
   }
 
   // F4 — Segundo acesso também falha → 'fronteira-nao-navegavel'; com pageRange
@@ -327,15 +333,17 @@ const JANELA = 'janela-intervalo-ava=1..5';
   }
 
   // F7 — Fronteira confirmada → janela [1,6) do AVA preservada na derivação
-  // (a janela é computada de fronteira-confirmada + reqEnd; o walk é limitado
-  // pela regra §5 da 1ª página — fora do escopo desta correção, ver NOTA).
+  // (a janela é computada de fronteira-confirmada + reqEnd; com a F8 o walk
+  // EXTRAI as 5 páginas com o texto correto de cada uma).
   {
     const { r } = await runFlow({}, RANGE, {});
     const good = r && has(r.attempts, CONFIRMED)
       && has(r.attempts, JANELA)
-      && has(r.attempts, 'paginas-extraidas=0')
+      && hasIn(r.attempts, 'paginas-extraidas=5')
+      && hasIn(r.attempts, 'parada=fim-do-capitulo')
+      && r.text === [TXT(1), TXT(2), TXT(3), TXT(4), TXT(5)].join('\n\n')
       && !has(r.attempts, 'fronteira=1 ');
-    record({ id: 'F7', title: 'Fronteira confirmada: janela [1,6) derivada do AVA; walk fail-closed (0 paginas)', status: ok(good), detail: `confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')}` });
+    record({ id: 'F7', title: 'Fronteira confirmada: janela [1,6) derivada do AVA; walk extrai 5 paginas (F8)', status: ok(good), detail: `confirmada=${has(r.attempts, CONFIRMED)} janela=${has(r.attempts, JANELA)} walk=${(r.attempts.find((a) => a.startsWith('paginas-extraidas=')) || '')} texto-ok=${r && r.text === [TXT(1), TXT(2), TXT(3), TXT(4), TXT(5)].join('\n\n')}` });
   }
 
   const fails = results.filter((x) => x.status !== 'PASS').length;

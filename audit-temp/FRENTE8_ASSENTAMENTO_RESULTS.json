@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-03T01:58:29.081Z",
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "F8-1",
+      "title": "Corrida de captura: assentamento captura o texto FINAL (nunca stale/parcial)",
+      "status": "PASS",
+      "detail": "paginas=3 texto-ok=true parada=paginas-extraidas=3 sem-texto=0 parada=fim-do-capitulo"
+    },
+    {
+      "id": "F8-2",
+      "title": "Spread de 2 imgs: captura só com as duas metades assentadas",
+      "status": "PASS",
+      "detail": "paginas=3 texto-ok=true"
+    },
+    {
+      "id": "F8-3",
+      "title": "Aria-label confirma a navegação (leitor Beta novo, sem ExibicaoAtual)",
+      "status": "PASS",
+      "detail": "paginas=3 ok=true parada=paginas-extraidas=3 sem-texto=0 parada=fim-do-capitulo"
+    },
+    {
+      "id": "F8-3b",
+      "title": "Input sozinho nunca confirma (§5): sem aria e sem mudanca de conteudo",
+      "status": "PASS",
+      "detail": "parada=paginas-extraidas=0 sem-texto=0 parada=pagina-nao-confirmada falha=pearson-falhou-select"
+    },
+    {
+      "id": "F8-3c",
+      "title": "Fallback §5: mudanca real de conteudo confirma (lag finito rejeitado)",
+      "status": "PASS",
+      "detail": "paginas=3 ok=true parada=paginas-extraidas=3 sem-texto=0 parada=fim-do-capitulo"
+    },
+    {
+      "id": "F8-4",
+      "title": "Conteudo nunca sai da pagina da fronteira: walk para na 1a pagina (fail-closed)",
+      "status": "PASS",
+      "detail": "parada=paginas-extraidas=0 sem-texto=0 parada=conteudo-repetido falha=pearson-falhou-select"
+    },
+    {
+      "id": "F8-4b",
+      "title": "Conteudo congela no meio do walk: guarda conteudo-repetido para (fail-closed)",
+      "status": "PASS",
+      "detail": "paginas=1 parada=paginas-extraidas=1 sem-texto=0 parada=conteudo-repetido"
+    },
+    {
+      "id": "F8-5",
+      "title": "ExibicaoAtual (leitor classico-style): caminho shown preservado",
+      "status": "PASS",
+      "detail": "paginas=3 parada=paginas-extraidas=3 sem-texto=0 parada=fim-do-capitulo"
+    },
+    {
+      "id": "F8-6",
+      "title": "Regex do sumario: Unidade N navega, Capitulo N preservado, sem-match=false",
+      "status": "PASS",
+      "detail": "unidade3=true semmatch9=false capitulo2=true"
+    }
+  ]
+}
