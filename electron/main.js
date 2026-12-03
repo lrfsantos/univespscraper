@@ -372,6 +372,10 @@ async function runExtractionInternal(selection) {
               }
               totalResources += embeddedResources.length;
             }
+            // Janelas-leitor órfãs (popup bvirtual/Pearson do recurso anterior)
+            // poluem a classificação do PRÓXIMO recurso (achado real run3/v9:
+            // frames EPUB de livro anterior => formato=epub => no-text).
+            for (const w of app.windows()) { if (w !== auxWin) await w.close().catch(() => {}); }
             emitProgress();
           }
           const weekMd = renderWeekMarkdown({ course, week: w, resources: extracted });

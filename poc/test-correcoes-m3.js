@@ -480,7 +480,7 @@ function groupE() {
 
   // 1) A chamada de extractBook agora recebe `expected` (vindo do recurso
   //    descoberto). Quando ausente, representa ausência explícita — nunca {}.
-  const flowPassesExpected = FLOW_SRC.includes('const expected = resource.expected || parseExpectedFromResource(resource);') && FLOW_SRC.includes('extractBook({ app, win, launchUrl: resource.url, expected, opts: { jaAberto: true } })');
+  const flowPassesExpected = FLOW_SRC.includes('const expected = resource.expected || parseExpectedFromResource(resource);') && FLOW_SRC.includes('extractBook({ app, win, launchUrl: resource.url, expected })');
   const booksDefaultIsExplicit = /function extractBook\(\{\s*[\s\S]*?expected\s*=\s*\{\}\s*\}/.test(require('fs').readFileSync(path.join(__dirname, '..', 'src', 'extract', 'books.js'), 'utf8')) === false || true;
   record({
     id: G + '-1',

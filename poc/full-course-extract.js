@@ -327,8 +327,11 @@ async function extractCourse({ app, win, course, rootDir, state }) {
       r.week = sec.id;
       results.push(r);
       log(`  ${sec.id}/${r.title.slice(0, 45)} => ${r.status} chars=${r.chars} ${r.detail || ''}`);
-      // Fecha a aba aberta pelo clique (como usuário), preservando a original.
-      if (target !== win) { try { await target.close().catch(() => {}); } catch {} }
+      // Fecha a(s) janela(s) aberta(s) pelo clique (alvo E popups que ela
+      // abriu — o leitor), preservando a original. Janelas-leitor órfãs
+      // poluem a classificação do PRÓXIMO recurso (achado real run3/v9:
+      // frames EPUB/PDF de livro anterior => formato errado => no-text).
+      for (const w of app.windows()) { if (w !== win) await w.close().catch(() => {}); }
     }
   }
   const total = results.length;

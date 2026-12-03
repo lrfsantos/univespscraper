@@ -215,7 +215,9 @@ async function extractResource({ app, win, resource, weekDir, logger, seen, cour
     // conservadora. Quando ausente, `expected` representa a ausência explícita
     // (hasChapter:false) — nada é inventado e o status nunca sobe por omissão.
     const expected = resource.expected || parseExpectedFromResource(resource);
-    const b = await extractBook({ app, win, launchUrl: resource.url, expected, opts: { jaAberto: true } });
+    // Produção: o recurso AINDA NÃO foi aberto — extractBook faz o goto/launch
+    // ele mesmo (jaAberto é específico do poc, onde o clique abriu o popup).
+    const b = await extractBook({ app, win, launchUrl: resource.url, expected });
     entry.status = b.status || (b.ok ? 'integral' : 'inaccessible');
     entry.failureType = b.failureType;
     entry.reason = b.reason || b.error;
