@@ -57,3 +57,29 @@ A NOTA da 7.4 declarava limitação: com o leitor já na página inicial, a 1ª 
 ## 7. Verificação de sanitização
 
 Nenhum arquivo desta frente contém credenciais, token, URL assinada ou texto integral de livro. Os textos de mock são fictícios; os `attempts` registram apenas razões/marcadores estruturais.
+
+## 8. Correções exigidas pela auditoria (implementadas — commit `0261145`)
+
+| Ponto | Exigência | Implementação |
+|---|---|---|
+| **A** | Timeout de assentamento ≠ aprovação | O assentamento pré-walk AGORA TEM que concluir: esgotadas as 8 tentativas sem estabilidade → `assentamento-fronteira-nao-concluido`, `stoppedBy='assentamento-fronteira'`, o walk **não começa** (`fronteiraAssentada=false` condiciona todo o loop) |
+| **B** | Assentamento POSICIONAL por imagem | `sigOf` mantém posição (alt vazio = `<vazio>`); captura exige `alts.length === refAlts.length`, todas as posições presentes e ≠ às referências posicionais (`walkStartAlts` na 1ª página; `prevAlts` nas seguintes), estáveis por 2 leituras. Spread incompleto **nunca** parece estável (o `filter(Boolean)` antigo escondia a metade pendente). `walkFromOtherPage` foi removido — subsumido pela regra posicional |
+| B-derivado | Página genuinamente vazia | TODAS as posições vazias e estáveis (2 leituras) → capturada como sem-texto (a sequência vira partial, **nunca** integral); spread PENDENTE (só algumas posições vazias) tem assinatura posicional ≠ `<vazio>` e não entra nesse caminho |
+| B-derivado | Timeout de página | sem assentamento: `assentamento-incompleto-pagina=` (nada capturado) ou `conteudo-repetido-pagina=` (stale) — fail-closed preservado; rótulo `conteudo-repetido` mantido (assertado por pearson-production e vitalsource) |
+
+Mocks da suíte pearson-production corrigidos (2 artefatos): `readPageAlts` agora reflete a página renderizada pelo clique no sumário (como no leitor real) — o artefato `[]` ocultava o walkStart real e mascarava a regra de contagem. Suíte F8: 9/9; pearson-production: 26/26; **npm test: 42 suítes, 599 casos, 0 falhas**.
+
+## 9. Amostra de qualidade da saída real (pedido do responsável — commit `52051ad`)
+
+`audit-temp/amostra-qualidade/` (temporário, REMOVER após avaliação): saída REAL da execução de 2026-11-15 — 2 leituras longas de ADM270 (47 KB cada), 1 de SOC200, estudo consolidado ADM290, relatório com statuses honestos. Encoding verificado byte a byte (UTF-8 correto).
+
+**Achados da amostra:**
+
+1. **`not_found` com conteúdo do capítulo ERRADO** (r6: cap. 2 pedido, `chapter01.xhtml` capturado): o markdown escrevia o corpo sem aviso no corpo. **Corrigido** (`2a8a8fd`): corpo preservado como evidência com rótulo "capítulo solicitado NÃO confirmado — o texto pode não ser o capítulo pedido"; teste B-12.
+2. **Classificador do poc bloqueava o Pearson** (`86ee0ed`): leitores Beta/Clássico rodam DENTRO da janela institucional (sem host externo) — o classificador de hosts externos (Frente 5) retornava `inconclusivo`/`dominio-desconhecido` e os 25 texto-base da execução real de 2026-12-03 falharam ANTES de chamar `extractBook`. Corrigido no poc: sem host externo → decisão passa ao `extractBook` (produção, fail-closed por si só); espera de carregamento LTI (30s); timeout de book 30s→300s.
+3. ENOENT (60 das 91 inacessíveis da execução antiga): causa raiz já corrigida anteriormente.
+
+## 10. Validação em leitor real (autorizada pelo responsável — login automatizado via `login.env`, 2026-12-03)
+
+Execuções reais do curso ADM270 (id 19942) com `poc/full-course-extract.js`. Resultados e comparação old-vs-new registrados quando da conclusão (seção a complementar).
+
