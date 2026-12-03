@@ -2188,10 +2188,12 @@ async function extractPearsonViaDriver(driver, expected, opts = {}) {
           attempts.push('assentamento-fronteira-nao-concluido');
           stoppedBy = stoppedBy || 'assentamento-fronteira';
         }
-        // Referência da 1ª página: conteúdo PRÉ-salto (o pouso É a 1ª página —
-        // exigir diferença do próprio pouso rejeitaria sempre, ramo sem
-        // fronteira); indisponível → walkStart (comportamento anterior).
-        const refPrimeira = preJumpAlts && preJumpAlts.length ? preJumpAlts : walkStartAlts;
+        // Referência da 1ª página: no ramo SEM fronteira navegável (última
+        // unidade) o walk parte da própria página de pouso — exigir diferença
+        // do walkStart (= o pouso) rejeitaria sempre; usa o conteúdo PRÉ-salto.
+        // Com fronteira confirmada, walkStart (= página da fronteira) prevalece
+        // (regra F8 aprovada: a página da fronteira nunca vira conteúdo).
+        const refPrimeira = endPage == null && preJumpAlts && preJumpAlts.length ? preJumpAlts : walkStartAlts;
         // Beta: navega pelo campo de página; a página só é aceita quando o
         // ESTADO do leitor confirma a navegação (valor do input == página
         // solicitada; #ExibicaoAtual quando presente) e o conteúdo é DISTINTO
