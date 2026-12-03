@@ -92,3 +92,33 @@ Execuções reais do curso ADM270 (id 19942) com `poc/full-course-extract.js`. D
 
 Bateria pós-fix: **42 suítes, 602 casos, 0 falhas** (`audit-temp/npmtest_posfix2.log`). Corrida completa do curso (57 recursos) em andamento — números finais a complementar.
 
+
+## 11. Ressalva da auditoria implementada (commit `63716c0`, 2026-12-03)
+
+O auditor exigiu que os três cenários de fronteira fossem TESTADAMENTE distintos (antes, (i) e (ii) caíam no mesmo estado `endPage=null`):
+
+- **(i) Fronteira AUSENTE no sumário** (última unidade): tag `fronteira-ausente-no-sumario=ultima-unidade`; walk permitido com referência pré-salto.
+- **(ii) Fronteira EXISTENTE, navegação FALHOU**: com janela declarada do AVA (pageRange) → walk limitado ao intervalo com referência pré-salto; SEM janela → **fail-closed** (`walk-bloqueado-fronteira-existente-nao-navegada`, 0 páginas — o walk não pode invadir a unidade seguinte).
+- **(iii) Navegada mas NÃO assentada**: walk não começa (`assentamento-fronteira`) — já existente.
+
+Testes novos: F8-7 (fail-closed), F8-7b (limitado com pageRange), F8-8 (última unidade, tag distinta). Bateria: **42 suítes, 605 casos, 0 falhas** (`audit-temp/npmtest_final.log`). P15/P25 do pearson-production tiveram mocks atualizados (fronteira confirma como no real; a falha §5 fica no walk).
+
+## 12. Causa raiz adicional do caminho curso (run7/run8) e corrida completa final (run9)
+
+**Defeito do poc (run7)**: o clique do poc seguia o popup com `seguirDestinoUrl`, que tentava clicar links na página de REDIRECT do LTI (middleware-bv.bvirtual) e desistia (`alvo=null`) → `goto` na janela PRINCIPAL errada → tela de seleção nunca reconhecida (`reader-selection-required`/`hint-sem-botoes` das runs 3-6). **Correção**: esperar o popup SAIR do AVA (redirect próprio do leitor, prova v11) antes de decidir o destino. Suíte urlflow 22/22.
+
+**Run8 (validação semana 1, 8 recursos)**: 5 integral / 1 partial / 2 failed — livro "Leia a Unidade 1" **INTEGRAL 56.358 chars** (nunca antes extraído em corrida).
+
+**Run9 (corrida completa, 57 recursos, `univesp-f8-run9`)**:
+
+| | run3 (antes) | run9 (pós-fix) |
+|---|---|---|
+| integral | 29 | **31** |
+| partial | 5 | 5 |
+| inaccessible | 23 | **21** |
+
+- Melhorias: S1 "Leia a Unidade 1" e S2 "Leia a Unidade 2" inaccessible→**integral** (leitor novo `leitor.bvirtual`); S3 "Unidade 4" e S5 "unidade 3" inaccessible→partial (leitor clássico `plataforma.bvirtual`).
+- Diferenças restantes são honestas: S4/S6 vídeo YouTube e S6 book Minha Biblioteca eram `partial`-junk (12-14 chars) em run3 → `inaccessible` (classificação correta).
+- **21 falhas, todas com attempts logados** (poc): 12 `pageid|no-text` + 6 `reader-auth` (Minha Biblioteca — canal externo, limitação declarada) + 3 `destino-sem-texto-consultavel` (YouTube sem texto consultável).
+- **Limpeza de janelas não interfere no recurso seguinte**: `janelas=2` constante em TODAS as 57 extrações (sem acúmulo); S1 integral 56.358 chars seguido de S2 integral na mesma corrida (sem contaminação cruzada).
+- Partials Pearson S3 (3.545 chars) e S5 (29.097 chars): pousaram no leitor clássico (`ExibicaoAtual`); walk limitado por design fail-closed — attempts agora logados também em partial (run10 de verificação semana 1-3).

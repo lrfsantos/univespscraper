@@ -262,9 +262,9 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
         // re-goto destruiria o estado do leitor (achado do diagnóstico real v4).
         const res = await withTimeout(books.extractBook({ app, win, launchUrl: r.url, expected, opts: { ...opts, jaAberto: true } }), 300000, 'book');
         log(`    extracao id=${r.id} win=${urlPath(typeof win.url === 'function' ? win.url() : '')} janelas=${app.windows().length}`);
-        // Diagnóstico: attempts sanitizados em TODA falha de livro (sem isso,
-        // corridas completas não deixam rastro do walk — achado run3/run4).
-        if (!res || res.status === 'inaccessible' || res.status === 'failed' || !(res.text || '').trim()) {
+        // Diagnóstico: attempts sanitizados em TODA falha OU parcial de livro
+        // (partial sem rastro de walk não é auditável — achado run9 S3/S5).
+        if (!res || res.status !== 'integral' || !(res.text || '').trim()) {
           const sanA = (res.attempts || []).map(String)
             .filter((x) => !/(code=|token|senha|password|wantsurl|login_hint)/i.test(x));
           log(`    attempts id=${r.id} ` + sanA.join(' | '));
