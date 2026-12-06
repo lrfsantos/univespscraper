@@ -171,7 +171,23 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
           out.status = cap.status; out.detail = cap.detail; out.chars = 0; out.file = null;
           return out;
         }
-        if (cap.acao === 'destino') out.detail = cap.detail;
+        if (cap.acao === 'destino') {
+          out.detail = cap.detail;
+          // Vídeo em DESTINO de mod/url (YouTube/Vimeo): a watch page tem só
+          // chrome (12-14 chars nas corridas) — puxar a TRANSCRIÇÃO real
+          // (módulo F-vídeos: nunca inventa; indisponível fica registrado).
+          const destino = typeof win.url === 'function' ? win.url() : '';
+          if (/(youtube\.com|youtu\.be|youtube-nocookie|vimeo\.com)/i.test(destino)) {
+            const v = await withTimeout(videos.extractVideo({ url: destino, title, fetchFn: globalThis.fetch, timeoutMs: 15000 }), 20000, 'video');
+            const tr = String(v && (v.transcript || v.text || '') || '');
+            out.chars = tr.length;
+            out.status = tr.length >= 80 ? 'integral' : 'partial';
+            out.detail += ' transcricao=' + (v && v.transcriptAvailable ? 'disponivel(' + (v.transcriptLang || '?') + ',' + tr.length + '-chars)' : ((v && v.transcriptNote) || 'indisponivel'));
+            out.file = path.basename(base) + '.md';
+            fs.writeFileSync(base + '.md', `# ${title}\n\n${tr}\n`);
+            return out;
+          }
+        }
       }
       out.chars = text.length;
       out.status = text.length >= 100 ? 'integral' : 'partial';
