@@ -189,6 +189,28 @@ async function extractResource({ app, win, r, dir, seq, state, course, week, cou
           }
         }
       }
+      // Videoaula embedada (iframe YouTube/Vimeo na página): o innerText não
+      // contém a fala — puxar a transcrição do vídeo embedado (F-vídeos).
+      const embeds = await win.evaluate(() => {
+        const urls = new Set();
+        document.querySelectorAll('iframe[src], embed[src], object[data]').forEach((el) => {
+          const u = el.getAttribute('src') || el.getAttribute('data') || '';
+          if (/(youtube\.com|youtu\.be|youtube-nocookie\.com|vimeo\.com)/i.test(u)) urls.add(u);
+        });
+        return [...urls];
+      }).catch(() => []);
+      let transcritos = 0;
+      for (const u of embeds.slice(0, 3)) {
+        const v = await withTimeout(videos.extractVideo({ url: u, title, fetchFn: globalThis.fetch, timeoutMs: 15000 }), 20000, 'video');
+        const tr = String(v && (v.transcript || v.text || '') || '');
+        if (tr.length >= 80) {
+          text += `\n\n## Transcrição do vídeo (${u})\n\n${tr}\n`;
+          out.detail = (out.detail ? out.detail + ' ' : '') + `transcricao-embed=disponivel(${v.transcriptLang || '?'},${tr.length}-chars)`;
+          transcritos++;
+        } else if (!transcritos) {
+          out.detail = (out.detail ? out.detail + ' ' : '') + 'transcricao-embed=' + ((v && v.transcriptNote) || 'indisponivel');
+        }
+      }
       out.chars = text.length;
       out.status = text.length >= 100 ? 'integral' : 'partial';
       out.file = path.basename(base) + '.md';
