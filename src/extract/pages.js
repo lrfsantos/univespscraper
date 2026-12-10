@@ -98,7 +98,7 @@ async function extractPage(win, url) {
     if (YT_RE.test(atualUrl)) {
       const { extractVideo } = require('./videos');
       try {
-        const v = extractVideo({ url: atualUrl, title: data.title || '', fetchFn: globalThis.fetch });
+        const v = await extractVideo({ url: atualUrl, title: data.title || '', fetchFn: globalThis.fetch });
         if (v && v.transcriptAvailable) {
           result.text = v.transcript || '';
           result.pageStatus = result.text.length >= 80 ? 'integral' : 'partial';
@@ -107,9 +107,10 @@ async function extractPage(win, url) {
           result.transcriptLang = v.transcriptLang;
           result.transcriptNote = 'transcrição capturada via extractVideo';
           result.isVideo = true;
+          result.segments = v.segments || [];
           return result;
         } else {
-          result.transcriptNote = v && v.transcriptNote ? v.transcriptNote : 'vídeo sem transcrição disponível';
+          result.transcriptNote = (v && v.transcriptNote) ? v.transcriptNote : 'vídeo sem transcrição disponível';
         }
       } catch {}
     }

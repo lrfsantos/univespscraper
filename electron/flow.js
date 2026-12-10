@@ -170,14 +170,27 @@ async function extractResource({ app, win, resource, weekDir, logger, seen, cour
 
   if (cls.kind === 'page') {
     const p = await extractPage(win, resource.url);
-    entry.status = p.pageStatus;
+    entry.status = p.isVideo ? 'video-com-transcricao' : p.pageStatus;
     entry.title = p.title;
     entry.textLen = p.text.length;
     entry.hasScope = p.hasScope;
     entry.httpStatus = p.httpStatus;
     entry.loadWarnings = p.loadWarnings || [];
     entry.pageContent = p.text;
-    if (p.pageStatus === 'integral' && p.text) {
+    // Quando extractPage detectou YouTube redirect, os campos de transcrição
+    // ficam em p.isVideo / transcriptAvailable / transcriptLang / transcriptNote.
+    if (p.isVideo) {
+      entry.isYoutube = true;
+      entry.transcriptAvailable = p.transcriptAvailable || false;
+      entry.transcriptLang = p.transcriptLang || null;
+      entry.transcriptNote = p.transcriptNote || (p.transcriptAvailable ? 'transcrição capturada' : 'transcrição não disponível');
+      entry.segments = p.segments || [];
+      if (p.transcriptAvailable && p.text) {
+        fs.writeFileSync(path.join(weekDir, `${entry.id}.txt`), p.text, 'utf8');
+        entry.savedTextFile = `${entry.id}.txt`;
+        entry.transcriptChars = p.text.length;
+      }
+    } else if (p.pageStatus === 'integral' && p.text) {
       fs.writeFileSync(path.join(weekDir, `${entry.id}.txt`), p.text, 'utf8');
       entry.savedTextFile = `${entry.id}.txt`;
     }
