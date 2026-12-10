@@ -76,8 +76,6 @@ async function extractPage(win, url) {
       const scopeEl = document.querySelector('.ava-scope') || document.querySelector('[role="main"]');
       const hasScope = !!scopeEl;
       const scope = scopeEl || document.body;
-      // Serializa o HTML REAL do escopo principal (não o innerText) para a
-      // conversão ESTRUTURAL → Markdown em Node (seção 4).
       const html = scope ? scope.outerHTML : '';
       const title = document.title || '';
       const links = [];
@@ -93,6 +91,28 @@ async function extractPage(win, url) {
       (scope ? scope.querySelectorAll('iframe') : []).forEach((f) => { if (f.src) iframes.push(f.src); });
       return { html, title, hasScope, links, iframes };
     });
+
+    // Routing: se a navegação terminou no YouTube (redirect de mod/url), extrair
+    // a TRANCRIÇÃO real — a watch page não tem texto consultável (~12 chars chrome).
+    const atualUrl = win.url() || '';
+    if (YT_RE.test(atualUrl)) {
+      const { extractVideo } = require('./videos');
+      try {
+        const v = extractVideo({ url: atualUrl, title: data.title || '', fetchFn: globalThis.fetch });
+        if (v && v.transcriptAvailable) {
+          result.text = v.transcript || '';
+          result.pageStatus = result.text.length >= 80 ? 'integral' : 'partial';
+          result.status = 'video-com-transcricao';
+          result.transcriptAvailable = true;
+          result.transcriptLang = v.transcriptLang;
+          result.transcriptNote = 'transcrição capturada via extractVideo';
+          result.isVideo = true;
+          return result;
+        } else {
+          result.transcriptNote = v && v.transcriptNote ? v.transcriptNote : 'vídeo sem transcrição disponível';
+        }
+      } catch {}
+    }
 
     result.title = data.title || '';
     result.hasScope = data.hasScope;
