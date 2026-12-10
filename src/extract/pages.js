@@ -67,6 +67,31 @@ async function extractPage(win, url) {
     iframes: [],
     resources: { pdfs: [], videos: [], status: 'pending' }, // recursos têm status próprio (Módulos 2-4)
   };
+
+  // OPTIMIZAÇÃO: no fluxo de produção (electron/flow.js), navigateToResource
+  // já pode ter chegado ao YouTube antes de extractPage ser chamada.  Evitar
+  // navegação redundante: se win.url() já é YouTube, extrair transcrição directo.
+  const preUrl = win.url() || '';
+  const isPreYoutube = YT_RE.test(preUrl);
+  if (isPreYoutube) {
+    const { extractVideo } = require('./videos');
+    try {
+      const v = await extractVideo({ url: preUrl, title: '', fetchFn: globalThis.fetch });
+      if (v && v.transcriptAvailable) {
+        result.text = v.transcript || '';
+        result.pageStatus = result.text.length >= 80 ? 'integral' : 'partial';
+        result.status = 'video-com-transcricao';
+        result.transcriptAvailable = true;
+        result.transcriptLang = v.transcriptLang;
+        result.transcriptNote = 'transcrição capturada via extractVideo';
+        result.isVideo = true;
+        result.segments = v.segments || [];
+        return result;
+      }
+    } catch {}
+    // YouTube sem transcrição disponível — cai para o fluxo normal (não YouTube).
+  }
+
   try {
     const resp = await win.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     result.httpStatus = resp && resp.status ? resp.status() : null;
